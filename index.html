@@ -3137,7 +3137,7 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
   function parsePaymentQr(text) {
     const t = String(text || '').trim();
     if (/^upi:/i.test(t)) {
-      const q = new URLSearchParams(t.slice(t.indexOf('?') + 1));
+      const q = new Map([...new URLSearchParams(t.slice(t.indexOf('?') + 1))].map(([k, v]) => [k.toLowerCase(), v]));
       return { kind: 'UPI', mcc: q.get('mc') || '', name: q.get('pn') || q.get('pa') || '', amount: Number(q.get('am')) || 0 };
     }
     if (/^0002\d\d/.test(t)) {
@@ -3160,20 +3160,29 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
     return jsqrLoad;
   }
 
-  async function decodeSource(src, w, h) {
-    if (detector) {
-      const codes = await detector.detect(src);
-      return codes[0]?.rawValue || '';
-    }
-    await loadJsQr();
-    const scale = Math.min(1, 800 / Math.max(w, h));
-    const cw = Math.round(w * scale), ch = Math.round(h * scale);
-    const c = decodeSource.canvas || (decodeSource.canvas = document.createElement('canvas'));
+  function jsqrRegion(src, sx, sy, sw, sh, max) {
+    const scale = Math.min(1, max / Math.max(sw, sh));
+    const cw = Math.round(sw * scale), ch = Math.round(sh * scale);
+    const c = jsqrRegion.canvas || (jsqrRegion.canvas = document.createElement('canvas'));
     c.width = cw; c.height = ch;
     const ctx = c.getContext('2d', { willReadFrequently: true });
-    ctx.drawImage(src, 0, 0, cw, ch);
-    const r = window.jsQR(ctx.getImageData(0, 0, cw, ch).data, cw, ch);
+    ctx.drawImage(src, sx, sy, sw, sh, 0, 0, cw, ch);
+    const r = window.jsQR(ctx.getImageData(0, 0, cw, ch).data, cw, ch, { inversionAttempts: 'attemptBoth' });
     return r ? r.data : '';
+  }
+
+  async function decodeSource(src, w, h) {
+    if (detector) {
+      try {
+        const codes = await detector.detect(src);
+        if (codes[0]?.rawValue) return codes[0].rawValue;
+      } catch (_) {}
+    }
+    await loadJsQr();
+    const side = Math.round(Math.min(w, h) * 0.8);
+    const center = jsqrRegion(src, Math.round((w - side) / 2), Math.round((h - side) / 2), side, side, 720);
+    if (center) return center;
+    return jsqrRegion(src, 0, 0, w, h, 1200);
   }
 
   function stopScan() {
@@ -3208,13 +3217,15 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
   async function scanLoop() {
     const v = $('#scan-video');
     if (!scanStream) return;
-    if (v.readyState >= 2) {
+    if (v.readyState >= 2 && v.videoWidth) {
       try {
         const text = await decodeSource(v, v.videoWidth, v.videoHeight);
         if (text && showScan(text)) return;
-      } catch (_) {}
+      } catch (_) {
+        $('#scan-status').textContent = 'Couldn\'t load the QR reader. Check your internet, or upload a photo';
+      }
     }
-    scanTimer = setTimeout(scanLoop, 250);
+    if (scanStream) scanTimer = setTimeout(scanLoop, 200);
   }
 
   async function openScan() {
@@ -3232,7 +3243,7 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
     }
     $('#scan-status').textContent = 'Point the camera at the QR';
     try {
-      scanStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' }, audio: false });
+      scanStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' }, width: { ideal: 1920 }, height: { ideal: 1080 } }, audio: false });
       const v = $('#scan-video');
       v.srcObject = scanStream;
       await v.play();
@@ -3252,8 +3263,14 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
     if (!file) return;
     $('#scan-status').textContent = 'Reading photo…';
     try {
-      const img = await createImageBitmap(file);
-      const text = await decodeSource(img, img.width, img.height);
+      let img;
+      try { img = await createImageBitmap(file); } catch (_) {
+        img = new Image();
+        img.src = URL.createObjectURL(file);
+        await img.decode();
+      }
+      const w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+      const text = await decodeSource(img, w, h);
       if (!text) $('#scan-status').textContent = 'No QR found. Try a closer photo';
       else showScan(text);
     } catch (_) {
