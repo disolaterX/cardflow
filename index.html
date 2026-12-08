@@ -264,8 +264,6 @@ abbr { text-decoration: none; }
   background: linear-gradient(135deg, #E5E7EB, #9CA3AF);
 }
 .minicard[data-card="liveplus"] { box-shadow: inset 0 0 0 1px var(--line-strong); }
-.minicard[data-card="liveplus"]::after { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--cacc); }
-.minicard[data-card="premier"]::after { content: ""; position: absolute; top: 0; right: 0; width: 28%; height: 45%; background: var(--cacc); clip-path: polygon(0 0, 100% 0, 100% 100%); }
 .minicard--xs { width: 30px; height: 20px; border-radius: 4px; }
 .minicard--lg { width: 66px; height: 42px; border-radius: 7px; }
 
@@ -297,14 +295,6 @@ abbr { text-decoration: none; }
   color: var(--cfg, #F8FAFC);
   box-shadow: inset 0 0 0 1px rgba(255,255,255,.07);
 }
-.cardart::before {
-  content: ""; position: absolute; inset: 0; z-index: -1;
-  background: linear-gradient(112deg, transparent 32%, rgba(255,255,255,.11) 47%, transparent 62%);
-}
-.cardart[data-finish="metal"]::after {
-  content: ""; position: absolute; inset: 0; z-index: -1;
-  background: repeating-linear-gradient(90deg, rgba(255,255,255,.028) 0 1px, transparent 1px 3px);
-}
 [data-card="liveplus"] .cardart { box-shadow: inset 0 0 0 1px var(--line); }
 .cardart__bank { position: absolute; left: 12px; top: 10px; font-size: 10px; font-weight: 750; letter-spacing: .1em; text-transform: uppercase; opacity: .88; }
 .cardart__chip {
@@ -315,8 +305,6 @@ abbr { text-decoration: none; }
 .cardart__chip::after { content: ""; position: absolute; inset: 5px 4px; border: 1px solid rgba(15,23,42,.22); border-radius: 2px; }
 .cardart__mark { position: absolute; left: 12px; right: 40px; bottom: 9px; font-size: 11px; font-weight: 650; opacity: .94; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .cardart__accent { display: none; position: absolute; }
-[data-card="premier"] .cardart__accent { display: block; top: 0; right: 0; width: 26px; height: 26px; background: var(--cacc); clip-path: polygon(0 0, 100% 0, 100% 100%); }
-[data-card="liveplus"] .cardart__accent { display: block; top: 0; left: 0; bottom: 0; width: 4px; background: var(--cacc); }
 .wcard__check {
   position: absolute; right: 9px; bottom: 9px; width: 22px; height: 22px; border-radius: 50%;
   display: grid; place-items: center; color: transparent;
@@ -632,12 +620,11 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
   .topbar__inner {
     height: auto; padding-top: 10px; padding-bottom: 10px;
     display: grid; grid-template-columns: minmax(0, 1fr) auto;
-    grid-template-areas: "brand wallet" "tabs val"; row-gap: 10px; column-gap: 8px;
+    grid-template-areas: "brand wallet" "tabs tabs"; row-gap: 10px; column-gap: 8px;
   }
   .brand { grid-area: brand; }
   .wallet-pill { grid-area: wallet; justify-self: end; }
   .navtabs { grid-area: tabs; margin-left: 0; }
-  #valuation-toggle { grid-area: val; justify-self: end; }
   .navtab .lbl-long { display: none; }
   .navtab .lbl-short { display: inline; }
   .wgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
@@ -651,9 +638,8 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
   .ctx__pair { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 480px) {
-  #valuation-toggle .lbl-long, .wallet-pill .lbl-long, .onb__bar .lbl-long { display: none; }
-  #valuation-toggle .lbl-short, .wallet-pill .lbl-short, .onb__bar .lbl-short { display: inline; }
-  #valuation-toggle [role="radio"] { padding: 0 10px; }
+  .wallet-pill .lbl-long, .onb__bar .lbl-long { display: none; }
+  .wallet-pill .lbl-short, .onb__bar .lbl-short { display: inline; }
   .navtab { padding: 0 10px; }
   .wallet-pill { padding-left: 11px; }
   .wcard__body { padding: 10px 6px 6px; }
@@ -683,11 +669,31 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
   *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
   .press:active:not(:disabled), .seg [role="radio"]:active { transform: none; }
 }
+
+@media (min-width: 961px) {
+  .catgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .cat { flex-direction: row; align-items: center; justify-content: flex-start; min-height: 44px; padding: 8px 26px 8px 10px; gap: 8px; }
+  .cat .ico { width: 18px; height: 18px; flex: none; }
+  .cat__flag { top: 50%; right: 10px; transform: translateY(-50%); }
+  .step { padding: 14px 22px; gap: 10px; }
+  .inputs__head { padding: 18px 22px 2px; }
+}
+@media (max-width: 960px) {
+  .catgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .cat { min-height: 66px; padding: 9px 9px 8px; gap: 6px; font-size: 12px; }
+  .cat .ico { width: 18px; height: 18px; }
+  .cat__flag { top: 9px; right: 9px; }
+  .step { padding: 14px 16px; gap: 10px; }
+  .inputs__head { padding: 16px 16px 2px; }
+  #currency-group, #amount-presets { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 -16px; padding: 0 16px 2px; }
+  #currency-group::-webkit-scrollbar, #amount-presets::-webkit-scrollbar { display: none; }
+  #currency-group > *, #amount-presets > * { flex: none; }
+}
 </style>
 </head>
 <body
   data-view="onboarding"
-  data-valuation="transfer"
+  data-valuation="portal"
   data-payment-mode="card"
   data-currency="inr"
   data-category="everyday"
@@ -754,11 +760,6 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
         <svg class="ico"><use href="#i-book"/></svg><span class="lbl-long">Devaluations &amp; Rules</span><span class="lbl-short">Rules</span>
       </button>
     </nav>
-
-    <div class="seg" id="valuation-toggle" role="radiogroup" aria-label="How to value points" data-group="valuation">
-      <button type="button" role="radio" aria-checked="false" data-value="portal"><span class="lbl-long">₹1 Portal</span><span class="lbl-short mono">₹1/pt</span></button>
-      <button type="button" role="radio" aria-checked="true" data-value="transfer"><span class="lbl-long">Transfer <span class="mono">~₹2.2</span></span><span class="lbl-short mono">~₹2.2/pt</span></button>
-    </div>
 
     <button class="wallet-pill press" id="wallet-btn" type="button" data-nav="onboarding" aria-controls="view-onboarding">
       <svg class="ico"><use href="#i-wallet"/></svg>
@@ -1189,6 +1190,7 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
               <span class="rank-badge" id="verdict-rank"><svg class="ico"><use href="#i-trophy"/></svg><span id="verdict-rank-label">#1 Best pick</span></span>
               <span class="route" id="verdict-route"><svg class="ico ico--sm"><use href="#i-route"/></svg><span id="verdict-route-label"></span></span>
             </div>
+            </div>
 
             <div class="verdict__card">
               <span class="minicard minicard--lg" id="verdict-card-chip" data-card="" aria-hidden="true"></span>
@@ -1422,10 +1424,10 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
   ];
 
   const VOUCHER_BRANDS = [
-    { id: 'swiggy', label: 'Swiggy', dcbMult: 5, dcbFeePct: 0, epmMult: 6, epmFeePct: 0, note: 'SmartBuy Swiggy shows up to 5X with ₹0 service charge (₹10,000 order limit). Confirm EPM iShop rate at checkout.' },
-    { id: 'myntra', label: 'Myntra', dcbMult: 5, dcbFeePct: 0, epmMult: 6, epmFeePct: 0, note: 'SmartBuy Myntra link earns 5X until 31 Dec 2026 (₹0 fee). Live+ reportedly excludes Myntra from 10%.' },
-    { id: 'flipkart', label: 'Flipkart', dcbMult: 3, dcbFeePct: 2.95, epmMult: 6, epmFeePct: 4.13, note: 'SmartBuy charges 2.5%+GST (2.95%); iShop Flipkart fee ~4.13%. Live+ reportedly excludes Flipkart from 10%.' },
-    { id: 'amazon', label: 'Amazon / Pay', dcbMult: 3, dcbFeePct: 2.95, epmMult: 6, epmFeePct: 4.13, note: 'Amazon Pay vouchers carry ~2.95% fee on SmartBuy and ~4.13% on iShop. Cannot be spent over UPI.' },
+    { id: 'swiggy', label: 'Swiggy', dcbMult: 5, dcbFeePct: 0, epmMult: 1, epmFeePct: 0, note: 'SmartBuy Swiggy shows up to 5X with ₹0 service charge (₹10,000 order limit). SmartBuy voucher bonus is capped at 3,000 pts/month across all brands since 1 Jul 2026. iShop Swiggy reportedly lost 6X in Jan 2026.' },
+    { id: 'myntra', label: 'Myntra', dcbMult: 5, dcbFeePct: 0, epmMult: 6, epmFeePct: 0, note: 'SmartBuy Myntra link earns 5X until 30 Jun 2027 (₹0 fee). Live+ excludes Myntra from 10% (HSBC guide).' },
+    { id: 'flipkart', label: 'Flipkart', dcbMult: 3, dcbFeePct: 2.95, epmMult: 6, epmFeePct: 4.13, note: 'SmartBuy charges 2.5%+GST (2.95%); iShop Flipkart fee ~4.13%. Live+ excludes Flipkart from 10% (HSBC guide).' },
+    { id: 'amazon', label: 'Amazon / Pay', dcbMult: 3, dcbFeePct: 2.95, epmMult: 1, epmFeePct: 4.13, note: 'Amazon Pay vouchers carry ~2.95% fee on SmartBuy and ~4.13% on iShop; iShop Amazon Pay reportedly lost 6X in Jan 2026. Cannot be spent over UPI.' },
     { id: 'other', label: 'Other Brand', dcbMult: 3, dcbFeePct: 0, epmMult: 6, epmFeePct: 0, note: 'Always pick "Accelerated Rewards" on SmartBuy, never "Insta Deal". Confirm iShop checkout fee.' }
   ];
 
@@ -1699,7 +1701,8 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
           const brandId = cat === 'food_delivery' ? 'swiggy' : (tx.voucherBrand || 'swiggy');
           const brand = VOUCHER_BRANDS.find(b => b.id === brandId) || VOUCHER_BRANDS[0];
           mult = brand.dcbMult;
-          bonusCapPts = 10000;
+          bonusCapPts = 3000;
+          res.warnings.push('Since 1 Jul 2026 SmartBuy brand-voucher bonus is capped at 3,000 pts/month across all brands (news reports; HDFC terms page not readable). Above that, vouchers earn base 3.33%.');
           route = `SmartBuy Gyftr (${brand.label}) → Accelerated Rewards`;
           if (brand.dcbFeePct > 0) {
             res.feeInr += amt * (brand.dcbFeePct / 100);
@@ -1732,7 +1735,7 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
           res.statusBadges.push({ type: 'warning', label: `Cap Hit (${fmt(catCapPts)} pts/mo)` });
         } else if (rawBonus > bonusCapPts) {
           res.capHit = true;
-          res.statusBadges.push({ type: 'warning', label: '10k/mo SmartBuy Cap' });
+          res.statusBadges.push({ type: 'warning', label: `${fmt(bonusCapPts)}/mo SmartBuy cap` });
         }
         if (amt < 150) {
           res.warnings.push('Below ₹150 slab: DCB floors per ₹150 and earns 0 points on spends under ₹150.');
@@ -1833,6 +1836,7 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
           res.statusBadges.push({ type: 'warning', label: '18k/mo Hopper Cap' });
         }
         res.reasons.push(`Earns 18 pts/₹100 on Hopper flights${isTransfer ? ' (~₹2.2/pt via Accor 1:1)' : ' (₹1/pt on portal)'}. Verify Hopper fare matches airline direct.`);
+        res.warnings.push('HSBC offer page says Hopper 6x flights / 12x hotels expires 31 Dec 2026. Re-check in the HSBC app after that.');
         return finalize(res, amt);
       }
 
@@ -1851,6 +1855,7 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
           res.statusBadges.push({ type: 'warning', label: '18k/mo Hopper Cap' });
         }
         res.reasons.push('Earns 36 pts/₹100 on Hopper hotels (bonus capped at 18,000 pts/month).');
+        res.warnings.push('HSBC offer page says Hopper 6x flights / 12x hotels expires 31 Dec 2026. Re-check in the HSBC app after that.');
         return finalize(res, amt);
       }
 
@@ -1920,15 +1925,15 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
         const brand = VOUCHER_BRANDS.find(b => b.id === brandId) || VOUCHER_BRANDS[0];
         mult = brand.epmMult;
         bonusCap = 18000;
-        route = `ICICI iShop (${brand.label} · up to 6X)`;
+        route = mult > 1 ? `ICICI iShop (${brand.label} · up to 6X)` : `ICICI iShop (${brand.label} · base points)`;
         if (brand.epmFeePct > 0) {
           res.feeInr += amt * (brand.epmFeePct / 100);
           res.feeLabel = `~${brand.epmFeePct}% iShop processing fee`;
         }
-        res.statusBadges.push({ type: 'success', label: 'iShop up to 6X' });
-        if (brand.id === 'swiggy') {
+        if (mult > 1) res.statusBadges.push({ type: 'success', label: 'iShop up to 6X' });
+        if (brand.id === 'swiggy' || brand.id === 'amazon') {
           res.statusBadges.push({ type: 'warning', label: 'Verify iShop Rate' });
-          res.warnings.push('Not checked live: confirm on iShop whether Swiggy is currently listed at 6X and check its fee.');
+          res.warnings.push(`${brand.label} vouchers reportedly lost 6X on iShop in Jan 2026 (user report). Treated as base points; check iShop before buying.`);
         }
         res.reasons.push(`iShop vouchers earn up to 6X (~18% before fee). Confirm ${brand.label} stock & fee at checkout.`);
       } else if (['grocery', 'utilities', 'education'].includes(cat)) {
@@ -2010,7 +2015,7 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
         res.route = left > 0 ? 'Pay Direct on HSBC Live+ (10% CB)' : 'Pay Direct on Live+ (1.5% — Cap Used)';
 
         if (cat === 'shopping') {
-          res.warnings.push('Third-party reports (not verified in HSBC PDF): Amazon, Flipkart & Myntra earn only 1.5% on Live+, not 10%. Use Brand Vouchers for those.');
+          res.warnings.push('HSBC Live+ guide: Amazon, Flipkart & Myntra earn 1.5%, not 10%. Use Brand Vouchers for those.');
         }
 
         if (left <= 0) {
@@ -2258,7 +2263,6 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
       view: body.dataset.view,
       selectedCardIds: [...owned(), ...ownedUpi()],
       tx: {
-        valuation: body.dataset.valuation,
         paymentMode: body.dataset.paymentMode,
         currency: body.dataset.currency,
         category: body.dataset.category || 'everyday',
@@ -2278,7 +2282,6 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
       const s = getState();
       localStorage.setItem(STORAGE_KEY, JSON.stringify({
         selectedCardIds: s.selectedCardIds,
-        valuation: s.tx.valuation,
         trackers: s.trackers,
         atlasEra: body.dataset.atlasEra
       }));
@@ -2295,7 +2298,6 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
       $$('input[name="wallet"], input[name="wallet-upi"]').forEach(i => {
         i.checked = saved.selectedCardIds.includes(i.value);
       });
-      if (saved.valuation) select('valuation', saved.valuation, true);
       if (saved.atlasEra) select('atlas-era', saved.atlasEra, true);
       if (saved.trackers) {
         $$('[data-tracker]').forEach(el => {
