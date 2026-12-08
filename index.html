@@ -95,6 +95,9 @@
 [data-card="liveplus"]      { --c1: #FFFFFF; --c2: #EDF0F4; --cfg: #0B1220; --cacc: #DB0011; }
 [data-card="atlas"]         { --c1: #2A2E35; --c2: #705C48; --cfg: #F2EEE9; }
 [data-card="magnus"]        { --c1: #3A0F1E; --c2: #8A2340; --cfg: #FBEFF3; }
+[data-card="infinia"]       { --c1: #0B0D12; --c2: #3A3F4A; --cfg: #E9ECF2; }
+[data-card="tataneu"]       { --c1: #2A0B3D; --c2: #6B2A8C; --cfg: #F4ECF9; }
+[data-card="tataneu_upi"]   { --c1: #2A0B3D; --c2: #6B2A8C; --cfg: #F4ECF9; }
 [data-card="regalia"]       { --c1: #4A4741; --c2: #8F8776; --cfg: #F7F4EE; }
 [data-card="travelone"]     { --c1: #0C2A31; --c2: #1F5965; --cfg: #E6F1F3; }
 [data-card="kotak_airplus"] { --c1: #0D1938; --c2: #4B1729; --cfg: #EEF0F7; }
@@ -459,13 +462,27 @@ body[data-payment-mode="upi"] .step--currency .step__note { display: flex; }
 body[data-category="dining"] .ctxrow,
 body[data-category="food_delivery"] .ctxrow,
 body[data-category="vouchers"] .ctxrow,
-body[data-category="flights"] .ctxrow { display: block; }
+body[data-category="flights"] .ctxrow,
+body[data-tata="yes"][data-category="everyday"] .ctxrow,
+body[data-tata="yes"][data-category="shopping"] .ctxrow,
+body[data-tata="yes"][data-category="grocery"] .ctxrow,
+body[data-tata="yes"][data-category="flights"] .ctxrow,
+body[data-tata="yes"][data-category="hotels"] .ctxrow,
+body[data-tata="yes"][data-category="jewellery"] .ctxrow,
+body[data-tata="yes"][data-category="utilities"] .ctxrow { display: block; }
 .ctxrow__inner { display: grid; gap: 12px; padding: 14px; border-radius: var(--r-ctl); background: var(--surface-2); border: 1px solid var(--line); }
 .ctx { display: none; gap: 12px; }
 body[data-category="dining"] .ctx[data-ctx-for="dining"],
 body[data-category="food_delivery"] .ctx[data-ctx-for="food_delivery"],
 body[data-category="vouchers"] .ctx[data-ctx-for="vouchers"],
-body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
+body[data-category="flights"] .ctx[data-ctx-for="flights"],
+body[data-tata="yes"][data-category="everyday"] .ctx[data-ctx-for="tata"],
+body[data-tata="yes"][data-category="shopping"] .ctx[data-ctx-for="tata"],
+body[data-tata="yes"][data-category="grocery"] .ctx[data-ctx-for="tata"],
+body[data-tata="yes"][data-category="flights"] .ctx[data-ctx-for="tata"],
+body[data-tata="yes"][data-category="hotels"] .ctx[data-ctx-for="tata"],
+body[data-tata="yes"][data-category="jewellery"] .ctx[data-ctx-for="tata"],
+body[data-tata="yes"][data-category="utilities"] .ctx[data-ctx-for="tata"] { display: grid; }
 .ctx__label { font-size: 12.5px; font-weight: 600; color: var(--ink-2); }
 .ctx__pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .ctx__pair .seg { width: 100%; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
@@ -1035,6 +1052,38 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
           </span>
         </label>
 
+        <label class="wcard press" data-card="infinia">
+          <input class="visually-hidden" type="checkbox" name="wallet" value="infinia">
+          <span class="cardart" data-finish="metal" aria-hidden="true">
+            <span class="cardart__accent"></span>
+            <span class="cardart__bank">HDFC Bank</span>
+            <span class="cardart__chip"></span>
+            <span class="cardart__mark">Infinia</span>
+            <span class="wcard__check"><svg class="ico"><use href="#i-check"/></svg></span>
+          </span>
+          <span class="wcard__body">
+            <span class="wcard__name">HDFC Infinia</span>
+            <span class="wcard__meta">HDFC Bank · Reward points</span>
+            <span class="wcard__note" data-slot="tagline">3.3% everywhere · up to 10X on SmartBuy</span>
+          </span>
+        </label>
+
+        <label class="wcard press" data-card="tataneu">
+          <input class="visually-hidden" type="checkbox" name="wallet" value="tataneu">
+          <span class="cardart" aria-hidden="true">
+            <span class="cardart__accent"></span>
+            <span class="cardart__bank">HDFC Bank</span>
+            <span class="cardart__chip"></span>
+            <span class="cardart__mark">Tata Neu</span>
+            <span class="wcard__check"><svg class="ico"><use href="#i-check"/></svg></span>
+          </span>
+          <span class="wcard__body">
+            <span class="wcard__name">Tata Neu Infinity</span>
+            <span class="wcard__meta">HDFC Bank · NeuCoins</span>
+            <span class="wcard__note" data-slot="tagline">1.5% everywhere · 5% on Tata brands</span>
+          </span>
+        </label>
+
         <label class="wcard press" data-card="regalia">
           <input class="visually-hidden" type="checkbox" name="wallet" value="regalia">
           <span class="cardart" aria-hidden="true">
@@ -1098,6 +1147,11 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
           <label class="chip press" data-card="kiwi">
             <input class="visually-hidden" type="checkbox" name="wallet-upi" value="kiwi">
             <span class="swatch" aria-hidden="true"></span>Kiwi + Neon
+            <svg class="ico chip__check" aria-hidden="true"><use href="#i-check"/></svg>
+          </label>
+          <label class="chip press" data-card="tataneu_upi">
+            <input class="visually-hidden" type="checkbox" name="wallet-upi" value="tataneu_upi">
+            <span class="swatch" aria-hidden="true"></span>Tata Neu Infinity RuPay
             <svg class="ico chip__check" aria-hidden="true"><use href="#i-check"/></svg>
           </label>
           <label class="chip press" data-card="supermoney">
@@ -1175,6 +1229,16 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
 
         <div class="ctxrow" id="contextual-options" aria-live="polite">
           <div class="ctxrow__inner">
+            <div class="ctx" data-ctx-for="tata">
+              <label class="switch-row switch-row--bare" for="opt-tata">
+                <span class="switch-row__text">
+                  <span class="switch-row__title">Paying on a Tata brand</span>
+                  <span class="switch-row__help">Tata Neu, BigBasket, Croma, Tata CliQ, 1mg, Air India, IHCL, Westside, Titan, Tanishq, Tata Play. Tata Neu Infinity earns 5%.</span>
+                </span>
+                <input class="switch" type="checkbox" role="switch" id="opt-tata" data-tx="tataBrand">
+              </label>
+            </div>
+
             <div class="ctx" data-ctx-for="dining">
               <label class="switch-row switch-row--bare" for="opt-weekend">
                 <span class="switch-row__text">
@@ -1590,12 +1654,15 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
     { id: 'liveplus', name: 'HSBC Live+', shortName: 'HSBC Live+', bank: 'HSBC', network: 'Visa', type: 'core', supportsUpi: false },
     { id: 'atlas', name: 'Axis Atlas', shortName: 'Axis Atlas', bank: 'Axis Bank', network: 'Visa', type: 'core', supportsUpi: false },
     { id: 'magnus', name: 'Axis Magnus', shortName: 'Axis Magnus', bank: 'Axis Bank', network: 'Visa / MC', type: 'core', supportsUpi: false },
+    { id: 'infinia', name: 'HDFC Infinia', shortName: 'HDFC Infinia', bank: 'HDFC Bank', network: 'Visa / MC', type: 'core', supportsUpi: false },
+    { id: 'tataneu', name: 'Tata Neu Infinity HDFC', shortName: 'Tata Neu Infinity', bank: 'HDFC Bank', network: 'Visa / RuPay', type: 'core', supportsUpi: false },
     { id: 'regalia', name: 'HDFC Regalia Gold', shortName: 'HDFC Regalia Gold', bank: 'HDFC Bank', network: 'Visa / MC', type: 'core', supportsUpi: false },
     { id: 'travelone', name: 'HSBC TravelOne', shortName: 'HSBC TravelOne', bank: 'HSBC', network: 'Mastercard', type: 'core', supportsUpi: false },
     { id: 'kotak_airplus', name: 'Kotak Air+', shortName: 'Kotak Air+', bank: 'Kotak Bank', network: 'Visa', type: 'core', supportsUpi: false },
     { id: 'hsbc_rupay', name: 'HSBC RuPay Cashback', shortName: 'HSBC RuPay', bank: 'HSBC', network: 'RuPay UPI', type: 'upi', supportsUpi: true },
     { id: 'kiwi', name: 'Kiwi + Neon (RuPay)', shortName: 'Kiwi + Neon', bank: 'YES / AU / Axis', network: 'RuPay UPI', type: 'upi', supportsUpi: true },
-    { id: 'supermoney', name: 'Axis super.money RuPay', shortName: 'Axis super.money', bank: 'Axis Bank', network: 'RuPay UPI', type: 'upi', supportsUpi: true }
+    { id: 'supermoney', name: 'Axis super.money RuPay', shortName: 'Axis super.money', bank: 'Axis Bank', network: 'RuPay UPI', type: 'upi', supportsUpi: true },
+    { id: 'tataneu_upi', name: 'Tata Neu Infinity RuPay', shortName: 'Tata Neu RuPay', bank: 'HDFC Bank', network: 'RuPay UPI', type: 'upi', supportsUpi: true }
   ];
 
   const CATEGORIES = [
@@ -1750,6 +1817,20 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
       res.statusBadges.push({ type: 'success', label: 'UPI 2%–5%' });
       res.reasons.push('2% base in ₹100 blocks via Kiwi Scan & Pay (scales to 3%/4%/5% at ₹50k/₹1L/₹1.5L yearly UPI spend).');
       if (amt < 100) res.warnings.push('Kiwi pays in ₹100 blocks; under ₹100 earns 0.');
+      return finalize(res, amt);
+    }
+
+    if (card.id === 'tataneu_upi') {
+      res.pointsUnit = 'NeuCoins';
+      res.pointValueInr = 1;
+      const coins = Math.min(500, Math.floor(amt * 0.015));
+      res.points = coins;
+      res.grossValueInr = coins;
+      res.route = 'Pay with your Tata Neu UPI ID (1.5%)';
+      res.statusBadges.push({ type: 'success', label: 'UPI 1.5% (500/mo)' });
+      res.reasons.push('0.5% on any UPI app, 1.5% when you pay from the Tata Neu UPI ID. Up to 500 NeuCoins a month.');
+      if (amt * 0.015 > 500) { res.capHit = true; res.warnings.push('UPI NeuCoins stop at 500 a month (about ₹33,000 of spend).'); }
+      res.warnings.push('NeuCoins are worth ₹1 only on Tata brands, and must be claimed in the Tata Neu app.');
       return finalize(res, amt);
     }
 
@@ -2335,6 +2416,83 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
       return finalize(res, amt);
     }
 
+    if (cardId === 'infinia' || cardId === 'tataneu') {
+      const isNeu = cardId === 'tataneu';
+      res.pointsUnit = isNeu ? 'NeuCoins' : 'pts';
+      res.pointValueInr = 1;
+
+      if (isForeign) {
+        res.feeInr += amt * 0.0236;
+        res.feeLabel = '2% + GST (2.36%) forex markup';
+      } else if (isDcc) {
+        res.feeInr += amt * 0.0207;
+        res.feeLabel = '1.75% + GST (2.07%) DCC fee';
+        res.warnings.push('HDFC adds 1.75% + GST when a foreign site charges in rupees. Pay in the local currency.');
+      }
+      if (cat === 'rent') {
+        res.feeInr += Math.min(4999, amt * 0.01);
+        res.feeLabel = '1% HDFC rent fee (up to ₹4,999)';
+      } else if (cat === 'wallet' && amt > 10000) {
+        res.feeInr += (amt - 10000) * 0.01;
+        res.feeLabel = '1% HDFC wallet fee above ₹10,000/mo';
+      } else if (cat === 'utilities' && amt > 50000) {
+        res.feeInr += Math.min(4999, amt * 0.01);
+        res.feeLabel = '1% HDFC bill fee above ₹50,000/mo';
+      }
+
+      const excl = isNeu ? ['fuel', 'wallet', 'rent', 'tax', 'vouchers'] : ['fuel', 'wallet', 'rent', 'tax'];
+      if (excl.includes(cat)) {
+        res.excluded = true;
+        res.avoid = true;
+        res.statusBadges.push({ type: 'danger', label: `Excluded (0 ${res.pointsUnit})` });
+        res.warnings.push(`${catObj.label} earns nothing on ${card.shortName}.`);
+        return finalize(res, amt);
+      }
+
+      let pts;
+      let catCap = Infinity;
+      if (['grocery', 'utilities'].includes(cat)) catCap = 2000;
+      if (cat === 'insurance') catCap = isNeu ? 2000 : 10000;
+
+      if (isNeu) {
+        const tata = !!tx.tataBrand && !isForeign;
+        pts = Math.floor(amt * (tata ? 0.05 : 0.015));
+        res.route = tata ? 'Pay on the Tata brand (5%)' : 'Pay by card (1.5%)';
+        if (tata) res.statusBadges.push({ type: 'success', label: 'Tata brand 5%' });
+        res.reasons.push(tata ? '5% back as NeuCoins on Tata brands (1.5% + 3.5%).' : '1.5% back as NeuCoins.');
+        if (!tata && ['everyday', 'shopping', 'grocery', 'flights', 'hotels', 'jewellery', 'utilities'].includes(cat)) res.warnings.push('5% if you pay on a Tata brand. Turn on "Paying on a Tata brand" above.');
+        if (tata && cat === 'grocery' && amt > 100000) res.warnings.push('BigBasket 5% stops at ₹1L of spend a month.');
+        res.warnings.push('NeuCoins are worth ₹1 only on Tata brands, and must be claimed in the Tata Neu app.');
+      } else {
+        const base = floorSlab(amt, 150) * 5;
+        let mult = 1, bonusCap = 15000;
+        if (cat === 'flights' && !isForeign) { mult = 5; res.route = 'Book on SmartBuy (5X)'; }
+        else if (cat === 'hotels' && !isForeign) { mult = 10; res.route = 'Book on SmartBuy (10X)'; }
+        else if (cat === 'vouchers') { mult = 3; bonusCap = 3000; res.route = 'SmartBuy voucher · pick Accelerated Rewards'; }
+        const bonus = Math.min(base * (mult - 1), bonusCap);
+        pts = base + bonus;
+        if (mult > 1) {
+          res.statusBadges.push({ type: 'success', label: `SmartBuy ${mult}X` });
+          res.reasons.push(`SmartBuy ${mult}X. Bonus up to ${fmt(bonusCap)} pts a month.`);
+          if (cat !== 'vouchers') res.warnings.push('SmartBuy 5X flights / 10X hotels are from blogs, not an HDFC PDF.');
+        } else {
+          res.reasons.push('5 pts per ₹150 (3.33%), worth ₹1 each on SmartBuy or 1:1 to airlines.');
+        }
+        if (amt < 150) res.warnings.push('Infinia earns per ₹150, so under ₹150 earns nothing.');
+      }
+
+      if (pts > catCap) {
+        pts = catCap;
+        res.capHit = true;
+        res.statusBadges.push({ type: 'warning', label: `Cap ${fmt(catCap)}/mo` });
+      }
+      if (cat === 'education') res.warnings.push('Education earns only when paid to the school directly, not via CRED or other apps.');
+
+      res.points = pts;
+      res.grossValueInr = pts;
+      return finalize(res, amt);
+    }
+
     if (cardId === 'magnus') {
       const post2027 = trackers.atlasPost2027 !== false;
       const ptVal = isTransfer ? 0.88 : 0.2;
@@ -2513,6 +2671,8 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
       premier: ['Use points on HSBC\'s travel site at ₹1 each', 'Move points 1:1 to Accor ALL hotels (about ₹2.2 each)'],
       travelone: ['Use points on HSBC\'s travel site at ₹1 each', 'Move points 1:1 to Accor ALL hotels (about ₹2.2 each)'],
       atlas: ['Use EDGE Miles on Travel EDGE at ₹1 each', capUsed ? 'Transfer limit used, so ₹1 each' : post2027 ? 'Move miles 2:1 to Accor ALL (about ₹1.1 per mile)' : 'Move miles 1:2 to Accor ALL (about ₹4.4 per mile)'],
+      infinia: ['Use points on SmartBuy flights or hotels at ₹1 each', 'Move points 1:1 to an airline partner (about ₹1 each)'],
+      tataneu: ['Use NeuCoins on Tata Neu at ₹1 each', 'NeuCoins can\'t be moved, so ₹1 each'],
       magnus: ['Use EDGE points on Travel EDGE at ₹0.20 each', 'Move points 5:2 to Accor ALL (about ₹0.88 each)'],
       regalia: ['Use points on SmartBuy at ₹0.50 each', 'Move points to an airline partner (about ₹0.75 each)'],
       kotak_airplus: ['Use miles at ₹1 each', 'Move miles 2:1 to Air India or Accor (about ₹1.1 each)']
@@ -2566,6 +2726,7 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
       trackers[el.dataset.tracker] = el.type === 'checkbox' ? el.checked : Number(el.value);
     });
     trackers.atlasPost2027 = body.dataset.atlasEra === 'post2027';
+    body.dataset.tata = owned().includes('tataneu') ? 'yes' : 'no';
     return {
       view: body.dataset.view,
       selectedCardIds: [...owned(), ...ownedUpi()],
@@ -2578,6 +2739,7 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
         flightTrip: body.dataset.flightTrip || 'oneway',
         isWeekend: $('#opt-weekend').checked,
         foodUseVoucher: $('#opt-food-voucher').checked,
+        tataBrand: $('#opt-tata').checked,
         amount: digits($('#amount-input').value),
         platformFeePct: Math.min(20, Math.max(0, parseFloat($('#fee-input').value) || 0))
       },
