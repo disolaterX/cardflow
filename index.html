@@ -94,6 +94,7 @@
 [data-card="epm"]           { --c1: #03201A; --c2: #155043; --cfg: #E3F1EC; }
 [data-card="liveplus"]      { --c1: #FFFFFF; --c2: #EDF0F4; --cfg: #0B1220; --cacc: #DB0011; }
 [data-card="atlas"]         { --c1: #2A2E35; --c2: #705C48; --cfg: #F2EEE9; }
+[data-card="magnus"]        { --c1: #3A0F1E; --c2: #8A2340; --cfg: #FBEFF3; }
 [data-card="regalia"]       { --c1: #4A4741; --c2: #8F8776; --cfg: #F7F4EE; }
 [data-card="travelone"]     { --c1: #0C2A31; --c2: #1F5965; --cfg: #E6F1F3; }
 [data-card="kotak_airplus"] { --c1: #0D1938; --c2: #4B1729; --cfg: #EEF0F7; }
@@ -1018,6 +1019,22 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
           </span>
         </label>
 
+        <label class="wcard press" data-card="magnus">
+          <input class="visually-hidden" type="checkbox" name="wallet" value="magnus">
+          <span class="cardart" data-finish="metal" aria-hidden="true">
+            <span class="cardart__accent"></span>
+            <span class="cardart__bank">Axis Bank</span>
+            <span class="cardart__chip"></span>
+            <span class="cardart__mark">Magnus</span>
+            <span class="wcard__check"><svg class="ico"><use href="#i-check"/></svg></span>
+          </span>
+          <span class="wcard__body">
+            <span class="wcard__name">Axis Magnus</span>
+            <span class="wcard__meta">Axis Bank · EDGE points</span>
+            <span class="wcard__tags"><span class="badge" data-tone="danger"><svg class="ico"><use href="#i-trend-down"/></svg>2027 deval</span></span>
+          </span>
+        </label>
+
         <label class="wcard press" data-card="regalia">
           <input class="visually-hidden" type="checkbox" name="wallet" value="regalia">
           <span class="cardart" aria-hidden="true">
@@ -1572,6 +1589,7 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
     { id: 'epm', name: 'ICICI Emeralde Private Metal', shortName: 'ICICI EPM', bank: 'ICICI Bank', network: 'Mastercard', type: 'core', supportsUpi: false },
     { id: 'liveplus', name: 'HSBC Live+', shortName: 'HSBC Live+', bank: 'HSBC', network: 'Visa', type: 'core', supportsUpi: false },
     { id: 'atlas', name: 'Axis Atlas', shortName: 'Axis Atlas', bank: 'Axis Bank', network: 'Visa', type: 'core', supportsUpi: false },
+    { id: 'magnus', name: 'Axis Magnus', shortName: 'Axis Magnus', bank: 'Axis Bank', network: 'Visa / MC', type: 'core', supportsUpi: false },
     { id: 'regalia', name: 'HDFC Regalia Gold', shortName: 'HDFC Regalia Gold', bank: 'HDFC Bank', network: 'Visa / MC', type: 'core', supportsUpi: false },
     { id: 'travelone', name: 'HSBC TravelOne', shortName: 'HSBC TravelOne', bank: 'HSBC', network: 'Mastercard', type: 'core', supportsUpi: false },
     { id: 'kotak_airplus', name: 'Kotak Air+', shortName: 'Kotak Air+', bank: 'Kotak Bank', network: 'Visa', type: 'core', supportsUpi: false },
@@ -2317,6 +2335,55 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
       return finalize(res, amt);
     }
 
+    if (cardId === 'magnus') {
+      const post2027 = trackers.atlasPost2027 !== false;
+      const ptVal = isTransfer ? 0.88 : 0.2;
+      res.pointValueInr = ptVal;
+
+      if (isForeign) {
+        res.feeInr += amt * 0.0236;
+        res.feeLabel = '2% + GST (2.36%) forex markup';
+      }
+      if (cat === 'rent') {
+        res.feeInr += amt * 0.0118;
+        res.feeLabel = '1% + GST Axis rent fee';
+      }
+
+      if (['wallet', 'vouchers', 'tax', 'utilities'].includes(cat)) {
+        res.excluded = true;
+        res.statusBadges.push({ type: 'danger', label: 'Excluded (0 pts)' });
+        res.warnings.push(`${catObj.label} earns nothing on Magnus.`);
+        res.avoid = true;
+        return finalize(res, amt);
+      }
+
+      const isTravel = ['flights', 'hotels'].includes(cat);
+      const travelCap = post2027 ? 50000 : 200000;
+      const travelAmt = isTravel ? Math.min(amt, travelCap) : 0;
+      const restAmt = amt - travelAmt;
+      const baseAmt = Math.min(restAmt, 150000);
+      const accelAmt = Math.max(0, restAmt - 150000);
+      let accelPts = floorSlab(accelAmt, 200) * (post2027 ? 24 : 35);
+      if (post2027) accelPts = Math.min(accelPts, 20000);
+      let pts = floorSlab(travelAmt, 200) * 60 + floorSlab(baseAmt, 200) * 12 + accelPts;
+      if (cat === 'insurance') pts = Math.min(pts, 6000);
+
+      res.points = pts;
+      res.grossValueInr = pts * ptVal;
+      res.route = isTravel ? 'Book on Travel EDGE (5X)' : 'Pay by card';
+      res.reasons.push(isTravel
+        ? `60 pts per ₹200 on Travel EDGE, first ₹${post2027 ? '50k' : '2L'} a month.`
+        : `12 pts per ₹200${accelAmt ? `, ${post2027 ? 24 : 35} above ₹1.5L` : ''} (₹0.20–₹0.88 a point).`);
+      if (restAmt > 0 && !accelAmt) res.warnings.push('Spend above ₹1.5L in a month earns 35 per ₹200 (24 from Jan 2027). Assumes this is your first spend this month.');
+      if (cat === 'insurance') res.warnings.push('Insurance is capped at 6,000 points per payment.');
+      if (['fuel', 'rent', 'jewellery', 'education'].includes(cat)) res.warnings.push(`Not confirmed whether ${catObj.label.toLowerCase()} earns points on Magnus.`);
+      if (post2027) {
+        res.statusBadges.push({ type: 'danger', label: 'Cut from Jan 2027' });
+        res.warnings.push('From 1 Jan 2027 (reported, not from an Axis PDF): 5X travel only on first ₹50k a month, 35 drops to 24, no pooling from Apr 2027.');
+      }
+      return finalize(res, amt);
+    }
+
     if (cardId === 'regalia') {
       const ptVal = isTransfer ? 0.75 : 0.5;
       res.pointValueInr = ptVal;
@@ -2446,6 +2513,7 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
       premier: ['Use points on HSBC\'s travel site at ₹1 each', 'Move points 1:1 to Accor ALL hotels (about ₹2.2 each)'],
       travelone: ['Use points on HSBC\'s travel site at ₹1 each', 'Move points 1:1 to Accor ALL hotels (about ₹2.2 each)'],
       atlas: ['Use EDGE Miles on Travel EDGE at ₹1 each', capUsed ? 'Transfer limit used, so ₹1 each' : post2027 ? 'Move miles 2:1 to Accor ALL (about ₹1.1 per mile)' : 'Move miles 1:2 to Accor ALL (about ₹4.4 per mile)'],
+      magnus: ['Use EDGE points on Travel EDGE at ₹0.20 each', 'Move points 5:2 to Accor ALL (about ₹0.88 each)'],
       regalia: ['Use points on SmartBuy at ₹0.50 each', 'Move points to an airline partner (about ₹0.75 each)'],
       kotak_airplus: ['Use miles at ₹1 each', 'Move miles 2:1 to Air India or Accor (about ₹1.1 each)']
     };
