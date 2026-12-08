@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>CardFlow: route every rupee to the right card</title>
+<title>CardFlow: which card to use</title>
 <meta name="theme-color" content="#F6F7F9">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -105,7 +105,6 @@ abbr { text-decoration: none; }
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
   font-feature-settings: "tnum" 1, "zero" 0;
-  letter-spacing: -.01em;
 }
 .visually-hidden {
   position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
@@ -121,9 +120,9 @@ abbr { text-decoration: none; }
 
 .lbl-short { display: none; }
 
-.h-display { font-size: clamp(26px, 3.4vw, 36px); line-height: 1.12; font-weight: 750; letter-spacing: -.025em; }
-.h-title { font-size: 20px; line-height: 1.25; font-weight: 700; letter-spacing: -.015em; }
-.h-card { font-size: 15.5px; line-height: 1.3; font-weight: 700; letter-spacing: -.01em; }
+.h-display { font-size: clamp(26px, 3.4vw, 36px); line-height: 1.12; font-weight: 600; letter-spacing: -.025em; }
+.h-title { font-size: 20px; line-height: 1.25; font-weight: 600; letter-spacing: -.015em; }
+.h-card { font-size: 15.5px; line-height: 1.3; font-weight: 600; }
 .sub { color: var(--ink-2); font-size: 14px; line-height: 1.5; }
 .muted { color: var(--ink-2); font-weight: 500; }
 
@@ -146,7 +145,7 @@ abbr { text-decoration: none; }
   box-shadow: inset 0 0 0 1px rgba(255,255,255,.08), 0 1px 2px rgba(6, 95, 70, .35);
 }
 .brand__mark svg { width: 18px; height: 18px; }
-.brand__name { font-weight: 800; font-size: 17px; letter-spacing: -.02em; }
+.brand__name { font-weight: 600; font-size: 17px; letter-spacing: -.02em; }
 .ruleset-pill {
   display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 10px;
   border-radius: var(--r-pill); border: 1px solid var(--line); background: var(--surface);
@@ -161,9 +160,28 @@ abbr { text-decoration: none; }
 .navtab[aria-current="page"] { color: var(--ink); background: var(--surface); box-shadow: var(--shadow-1), inset 0 0 0 1px var(--line); }
 .wallet-pill {
   display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 5px 0 13px;
-  border-radius: var(--r-pill); background: var(--ink); color: #fff; font-size: 13.5px; font-weight: 650; white-space: nowrap; flex: none;
+  border-radius: var(--r-pill); background: var(--ink); color: #fff; font-size: 13.5px; font-weight: 600; white-space: nowrap; flex: none;
 }
 .wallet-pill:hover { background: #1B2537; }
+.scan-btn {
+  display: inline-flex; align-items: center; gap: 7px; height: 38px; padding: 0 13px; flex: none;
+  border-radius: var(--r-pill); border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); font-size: 13.5px; font-weight: 600; white-space: nowrap;
+}
+.scan-btn:hover { background: var(--sunken); }
+.scan { width: min(420px, calc(100vw - 24px)); padding: 18px; border: 0; border-radius: 18px; background: var(--surface); color: var(--ink); box-shadow: 0 24px 60px rgba(15, 23, 42, .28); }
+.scan::backdrop { background: rgba(15, 23, 42, .5); }
+.scan[open] { display: grid; gap: 12px; }
+.scan__head { display: flex; align-items: center; justify-content: space-between; }
+.scan__title { font-size: 17px; font-weight: 600; }
+.scan__close { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; color: var(--ink-2); }
+.scan__close:hover { background: var(--sunken); }
+.scan__view { position: relative; aspect-ratio: 1; border-radius: 14px; overflow: hidden; background: #0B1220; }
+.scan__view video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.scan__frame { position: absolute; inset: 18%; border: 2px solid rgba(255, 255, 255, .85); border-radius: 14px; }
+.scan__result { display: grid; gap: 8px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--sunken); }
+.scan__row { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; color: var(--ink-2); }
+.scan__row strong { color: var(--ink); font-weight: 600; text-align: right; }
+.scan__actions { display: flex; justify-content: flex-end; gap: 8px; }
 .wallet-pill[aria-current="page"] { background: var(--accent); }
 .wallet-pill__count {
   display: inline-flex; align-items: center; gap: 4px; height: 28px; padding: 0 10px;
@@ -209,7 +227,7 @@ abbr { text-decoration: none; }
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
   height: 40px; padding: 0 16px; border-radius: var(--r-ctl); border: 1px solid transparent;
-  font-size: 14px; font-weight: 650; white-space: nowrap;
+  font-size: 14px; font-weight: 600; white-space: nowrap;
 }
 .btn--lg { height: 48px; padding: 0 20px; font-size: 15px; }
 .btn--primary { background: var(--accent); color: #fff; box-shadow: 0 1px 2px rgba(6, 95, 70, .3), inset 0 1px 0 rgba(255,255,255,.08); }
@@ -244,7 +262,7 @@ abbr { text-decoration: none; }
 .badge {
   display: inline-flex; align-items: center; gap: 5px; height: 22px; padding: 0 9px;
   border-radius: var(--r-pill); background: var(--tone-bg, var(--sunken)); color: var(--tone, var(--ink-2));
-  font-size: 11px; font-weight: 700; letter-spacing: .035em; text-transform: uppercase; white-space: nowrap;
+  font-size: 12px; font-weight: 600; white-space: nowrap;
 }
 .badge .ico { width: 13px; height: 13px; stroke-width: 2; }
 
@@ -296,14 +314,14 @@ abbr { text-decoration: none; }
   box-shadow: inset 0 0 0 1px rgba(255,255,255,.07);
 }
 [data-card="liveplus"] .cardart { box-shadow: inset 0 0 0 1px var(--line); }
-.cardart__bank { position: absolute; left: 12px; top: 10px; font-size: 10px; font-weight: 750; letter-spacing: .1em; text-transform: uppercase; opacity: .88; }
+.cardart__bank { position: absolute; left: 12px; top: 10px; font-size: 10px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; opacity: .88; }
 .cardart__chip {
   position: absolute; left: 12px; top: 42%; width: 24px; height: 18px; border-radius: 4px;
   background: linear-gradient(135deg, #EEF0F3, #A3A9B3);
   box-shadow: inset 0 0 0 1px rgba(15,23,42,.15);
 }
 .cardart__chip::after { content: ""; position: absolute; inset: 5px 4px; border: 1px solid rgba(15,23,42,.22); border-radius: 2px; }
-.cardart__mark { position: absolute; left: 12px; right: 40px; bottom: 9px; font-size: 11px; font-weight: 650; opacity: .94; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cardart__mark { position: absolute; left: 12px; right: 40px; bottom: 9px; font-size: 11px; font-weight: 600; opacity: .94; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .cardart__accent { display: none; position: absolute; }
 .wcard__check {
   position: absolute; right: 9px; bottom: 9px; width: 22px; height: 22px; border-radius: 50%;
@@ -315,7 +333,7 @@ abbr { text-decoration: none; }
 .wcard__check .ico { width: 13px; height: 13px; stroke-width: 2.4; }
 .wcard:has(input:checked) .wcard__check { background: var(--accent-2); border-color: #fff; color: #fff; transform: scale(1.06); }
 .wcard__body { display: grid; align-content: start; gap: 3px; padding: 12px 8px 8px; }
-.wcard__name { font-size: 14px; font-weight: 700; line-height: 1.3; letter-spacing: -.01em; }
+.wcard__name { font-size: 14px; font-weight: 600; line-height: 1.3; }
 .wcard__meta { font-size: 12.5px; color: var(--ink-2); }
 .wcard__note { font-size: 12.5px; color: var(--ink-2); line-height: 1.4; margin-top: 4px; }
 .wcard__tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
@@ -339,7 +357,16 @@ abbr { text-decoration: none; }
 .inputs__head { padding: 20px 22px 4px; display: grid; gap: 4px; }
 .step { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 18px 22px; }
 .step + .step, .ctxrow + .step { border-top: 1px solid var(--line); }
-.step__label { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 700; letter-spacing: -.005em; }
+.step__summary { display: none; align-items: center; justify-content: space-between; gap: 12px; min-height: 46px; padding: 0 14px; border: 1px solid var(--accent-line); border-radius: var(--r-ctl); background: var(--accent-soft); color: var(--ink); text-align: left; }
+.step__sumval { font-size: 15px; font-weight: 600; }
+.step__change { font-size: 13px; font-weight: 600; color: var(--accent); }
+.step[data-collapsed="true"] .step__summary { display: flex; }
+.step--category[data-collapsed="true"] .catgrid,
+.step--category[data-collapsed="true"] .legend,
+.step--amount[data-collapsed="true"] .amount,
+.step--amount[data-collapsed="true"] #amount-help,
+.step--amount[data-collapsed="true"] #amount-presets { display: none; }
+.step__label { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 600; }
 .step__num {
   width: 22px; height: 22px; border-radius: 50%; display: inline-grid; place-items: center; flex: none;
   border: 1px solid var(--line-strong); color: var(--ink-2); font-family: var(--font-mono); font-size: 11.5px; font-weight: 600;
@@ -354,7 +381,7 @@ body[data-payment-mode="upi"] .step--currency .step__note { display: flex; }
   position: relative; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 10px;
   min-height: 82px; padding: 11px 12px; text-align: left;
   border: 1px solid var(--line); border-radius: var(--r-ctl); background: var(--surface);
-  font-size: 12.5px; font-weight: 650; line-height: 1.25; color: var(--ink);
+  font-size: 12.5px; font-weight: 600; line-height: 1.25; color: var(--ink);
 }
 .cat .ico { width: 20px; height: 20px; color: var(--ink-2); }
 .cat:hover { border-color: var(--line-strong); background: var(--surface-2); }
@@ -378,7 +405,7 @@ body[data-category="dining"] .ctx[data-ctx-for="dining"],
 body[data-category="food_delivery"] .ctx[data-ctx-for="food_delivery"],
 body[data-category="vouchers"] .ctx[data-ctx-for="vouchers"],
 body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
-.ctx__label { font-size: 12.5px; font-weight: 650; color: var(--ink-2); }
+.ctx__label { font-size: 12.5px; font-weight: 600; color: var(--ink-2); }
 .ctx__pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .ctx__pair .seg { width: 100%; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
 .ctx__note { display: flex; gap: 8px; align-items: flex-start; font-size: 12.5px; color: var(--ink-2); }
@@ -397,6 +424,11 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
 }
 .amount__input::placeholder { color: var(--ink-3); }
 .help { font-size: 12.5px; color: var(--ink-2); }
+.fee { display: grid; gap: 8px; margin-top: 6px; padding-top: 14px; border-top: 1px solid var(--line); }
+.fee__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.fee__box { display: flex; align-items: center; gap: 4px; height: 40px; width: 96px; padding: 0 12px; border: 1px solid var(--line-strong); border-radius: var(--r-ctl); background: var(--surface); font-family: var(--font-mono); color: var(--ink-2); }
+.fee__box:focus-within { border-color: var(--accent-2); box-shadow: 0 0 0 3px rgba(5, 150, 105, .16); }
+.fee__box input { flex: 1; min-width: 0; width: 100%; border: 0; outline: 0; background: transparent; font-size: 16px; font-weight: 600; color: var(--ink); text-align: right; }
 
 .verdict { position: relative; overflow: hidden; }
 .verdict__body { padding: 20px 22px 0; }
@@ -406,21 +438,21 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
 .rank-badge {
   display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 11px 0 8px;
   border-radius: var(--r-pill); background: var(--accent); color: #fff;
-  font-size: 11.5px; font-weight: 750; letter-spacing: .05em; text-transform: uppercase; white-space: nowrap;
+  font-size: 12.5px; font-weight: 600; white-space: nowrap;
 }
 .rank-badge .ico { width: 15px; height: 15px; }
 .verdict[data-state="fallback"] .rank-badge { background: var(--ink); }
 .route {
   display: inline-flex; align-items: center; gap: 7px; height: 30px; padding: 0 12px; max-width: 100%;
   border-radius: var(--r-pill); background: var(--accent-soft); border: 1px solid var(--accent-line);
-  color: var(--accent); font-size: 13px; font-weight: 650;
+  color: var(--accent); font-size: 13px; font-weight: 600;
 }
 .verdict[data-state="fallback"] .route {
   background: var(--sunken); border-color: var(--line-strong); color: var(--ink-2);
 }
 .route span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .verdict__card { display: flex; align-items: center; gap: 14px; margin-top: 16px; }
-.verdict__name { font-size: 20px; font-weight: 750; letter-spacing: -.02em; line-height: 1.2; }
+.verdict__name { font-size: 20px; font-weight: 600; letter-spacing: -.02em; line-height: 1.2; }
 .verdict__meta { font-size: 13px; color: var(--ink-2); margin-top: 2px; }
 
 .stats {
@@ -430,10 +462,10 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
 }
 .stat { padding: 14px 16px; min-width: 0; }
 .stat + .stat { border-left: 1px solid var(--line); }
-.stat dt { font-size: 12px; font-weight: 650; color: var(--ink-2); white-space: nowrap; }
+.stat dt { font-size: 12px; font-weight: 600; color: var(--ink-2); white-space: nowrap; }
 .stat dd {
   margin-top: 4px; font-family: var(--font-mono); font-variant-numeric: tabular-nums;
-  font-size: clamp(17px, 6.4cqi, 30px); font-weight: 600; letter-spacing: -.03em; line-height: 1.1; white-space: nowrap;
+  font-size: clamp(17px, 6.4cqi, 30px); font-weight: 600; letter-spacing: -.03em; line-height: 1.1; white-space: normal;
 }
 .stat--hero dd { color: var(--accent); }
 .verdict[data-state="fallback"] .stat--hero dd { color: var(--ink-2); }
@@ -444,14 +476,14 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
   border-radius: var(--r-ctl); background: var(--warning-bg); color: var(--warning); font-size: 12.5px; font-weight: 600;
 }
 .why { margin-top: 18px; display: grid; gap: 8px; }
-.why__title { font-size: 12.5px; font-weight: 700; color: var(--ink-2); }
+.why__title { font-size: 12.5px; font-weight: 600; color: var(--ink-2); }
 .why__list { display: grid; gap: 7px; }
 .why__list li { display: grid; grid-template-columns: 18px 1fr; gap: 8px; font-size: 14px; line-height: 1.45; }
 .why__list .ico { color: var(--accent-2); margin-top: 2px; width: 16px; height: 16px; stroke-width: 2; }
 
 .alerts { margin: 18px -22px 0; padding: 14px 22px 18px; background: var(--surface-2); border-top: 1px solid var(--line); display: grid; gap: 10px; }
 .alerts__head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.alerts__title { font-size: 12.5px; font-weight: 700; color: var(--ink-2); display: inline-flex; align-items: center; gap: 8px; }
+.alerts__title { font-size: 12.5px; font-weight: 600; color: var(--ink-2); display: inline-flex; align-items: center; gap: 8px; }
 .alerts__count { font-family: var(--font-mono); font-size: 11.5px; min-width: 20px; height: 20px; padding: 0 6px; border-radius: var(--r-pill); background: var(--sunken); color: var(--ink-2); display: inline-grid; place-items: center; }
 .alerts__list { display: grid; gap: 8px; }
 .alert {
@@ -461,7 +493,7 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
   font-size: 13.5px; line-height: 1.45; color: var(--ink);
 }
 .alert > .ico { color: var(--tone); margin-top: 1px; width: 17px; height: 17px; }
-.alert__card { color: var(--tone); font-weight: 700; }
+.alert__card { color: var(--tone); font-weight: 600; }
 .alert__amt { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 12px; font-weight: 600; color: var(--tone); white-space: nowrap; padding-top: 1px; }
 .alert__mcc { font-family: var(--font-mono); font-size: 12px; }
 
@@ -482,7 +514,7 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
 .trk[data-status="milestone"] { --range-fill: var(--info); }
 .trk__head { display: flex; align-items: center; gap: 10px; }
 .trk__title { flex: 1; min-width: 0; display: grid; }
-.trk__name { font-size: 13.5px; font-weight: 700; }
+.trk__name { font-size: 13.5px; font-weight: 600; }
 .trk__card { font-size: 12px; color: var(--ink-2); }
 .trk__val {
   display: inline-flex; align-items: center; height: 34px; padding: 0 10px; gap: 2px;
@@ -517,14 +549,14 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
 
 .empty { display: grid; gap: 6px; justify-items: start; padding: 18px 20px 20px; border-top: 1px solid var(--line); font-size: 13.5px; color: var(--ink-2); }
 
-.compare__cols, .crow { display: grid; grid-template-columns: 22px 32px minmax(0, 1fr) 62px 84px; align-items: center; column-gap: 10px; }
-.compare__cols { padding: 0 20px 8px; font-size: 11.5px; font-weight: 650; color: var(--ink-3); }
+.compare__cols, .crow { display: grid; grid-template-columns: 22px 32px minmax(0, 1fr) auto auto; align-items: center; column-gap: 10px; }
+.compare__cols { padding: 0 20px 8px; font-size: 11.5px; font-weight: 600; color: var(--ink-3); }
 .compare__cols span:nth-child(4), .compare__cols span:nth-child(5) { text-align: right; }
 .crow { grid-template-areas: "rank chip main ret net" ". . badges badges badges"; row-gap: 6px; padding: 12px 20px; border-top: 1px solid var(--line); }
 .crow__rank { grid-area: rank; font-family: var(--font-mono); font-size: 12.5px; color: var(--ink-3); font-weight: 600; }
 .crow > .minicard { grid-area: chip; }
 .crow__main { grid-area: main; min-width: 0; }
-.crow__name { font-size: 13.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.crow__name { font-size: 13.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .crow__route { font-size: 12.5px; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .crow__ret, .crow__net { font-family: var(--font-mono); font-variant-numeric: tabular-nums; text-align: right; font-size: 13.5px; font-weight: 600; white-space: nowrap; }
 .crow__ret { grid-area: ret; }
@@ -551,7 +583,7 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
 
 .deltas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
 .delta { display: grid; gap: 8px; padding: 12px 14px; border-radius: var(--r-ctl); background: var(--surface-2); border: 1px solid var(--line); }
-.delta__label { font-size: 12px; font-weight: 650; color: var(--ink-2); }
+.delta__label { font-size: 12px; font-weight: 600; color: var(--ink-2); }
 .delta__vals { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
 .delta__from { color: var(--ink-3); text-decoration: line-through; text-decoration-color: var(--line-strong); font-size: 14px; }
 .delta__to { color: var(--danger); font-weight: 600; font-size: 17px; }
@@ -560,7 +592,7 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
 
 .ratelist { display: grid; gap: 8px; }
 .rate { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding: 10px 12px; border-radius: var(--r-ctl); background: var(--tone-bg); }
-.rate__who { font-size: 13.5px; font-weight: 650; }
+.rate__who { font-size: 13.5px; font-weight: 600; }
 .rate__val { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-weight: 600; color: var(--tone); white-space: nowrap; }
 
 .bucket { display: grid; gap: 8px; padding: 14px; border-radius: var(--r-ctl); background: var(--surface-2); border: 1px solid var(--line); }
@@ -568,7 +600,7 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
 .bucket__bar span { width: var(--w); background: var(--info); }
 .bucket__bar span:nth-child(2n) { background: #3B6FE6; }
 .bucket__bar span:nth-child(3n) { background: #6E93EE; }
-.bucket__bar span:last-child { background: repeating-linear-gradient(135deg, var(--info-bg) 0 4px, #fff 4px 8px); }
+.bucket__bar span:last-child { background: var(--info-bg); }
 .bucket__scale { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--ink-2); }
 .bigfig { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
 .bigfig__num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 30px; font-weight: 600; letter-spacing: -.03em; line-height: 1; }
@@ -581,16 +613,16 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
 
 .vs { display: grid; gap: 10px; }
 .vs__row { display: grid; gap: 8px; padding: 12px; border-radius: var(--r-ctl); border: 1px solid var(--line); background: var(--surface-2); }
-.vs__portal { font-size: 12px; font-weight: 700; color: var(--ink-2); }
+.vs__portal { font-size: 12px; font-weight: 600; color: var(--ink-2); }
 .vs__pair { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-.vs__opt { display: inline-flex; align-items: center; height: 28px; padding: 0 10px; border-radius: var(--r-pill); font-size: 12.5px; font-weight: 650; background: var(--surface); border: 1px solid var(--line); }
+.vs__opt { display: inline-flex; align-items: center; height: 28px; padding: 0 10px; border-radius: var(--r-pill); font-size: 12.5px; font-weight: 600; background: var(--surface); border: 1px solid var(--line); }
 .vs__opt--good { background: var(--accent-soft); border-color: var(--accent-line); color: var(--accent); }
 .vs__x { font-size: 11.5px; font-weight: 600; color: var(--ink-3); }
 
 .never { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .never li { display: grid; grid-template-columns: 20px 1fr; gap: 10px; padding: 12px 14px; border-radius: var(--r-ctl); background: var(--surface); border: 1px solid var(--danger-bg); font-size: 13.5px; line-height: 1.45; }
 .never .ico { color: var(--danger); margin-top: 1px; }
-.never strong { display: block; font-weight: 700; }
+.never strong { display: block; font-weight: 600; }
 
 .foot { max-width: var(--maxw); margin: 0 auto; padding: 0 var(--gutter) 40px; font-size: 12.5px; color: var(--ink-3); }
 
@@ -611,8 +643,8 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
   }
   body[data-view="router"] .main { padding-bottom: 104px; }
   .peek__text { flex: 1; min-width: 0; display: grid; }
-  .peek__label { font-size: 11px; font-weight: 650; color: #A7F3D0; text-transform: uppercase; letter-spacing: .05em; }
-  .peek__name { font-size: 14px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .peek__label { font-size: 11px; font-weight: 600; color: #A7F3D0; }
+  .peek__name { font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .peek__ret { font-family: var(--font-mono); font-size: 18px; font-weight: 600; color: #6EE7B7; }
 }
 @media (max-width: 800px) {
@@ -620,9 +652,11 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
   .topbar__inner {
     height: auto; padding-top: 10px; padding-bottom: 10px;
     display: grid; grid-template-columns: minmax(0, 1fr) auto;
-    grid-template-areas: "brand wallet" "tabs tabs"; row-gap: 10px; column-gap: 8px;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    grid-template-areas: "brand scan wallet" "tabs tabs tabs"; row-gap: 10px; column-gap: 8px;
   }
   .brand { grid-area: brand; }
+  .scan-btn { grid-area: scan; }
   .wallet-pill { grid-area: wallet; justify-self: end; }
   .navtabs { grid-area: tabs; margin-left: 0; }
   .navtab .lbl-long { display: none; }
@@ -638,7 +672,8 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
   .ctx__pair { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 480px) {
-  .wallet-pill .lbl-long, .onb__bar .lbl-long { display: none; }
+  .wallet-pill .lbl-long, .onb__bar .lbl-long, .scan-btn .lbl-long { display: none; }
+  .scan-btn { width: 38px; padding: 0; justify-content: center; }
   .wallet-pill .lbl-short, .onb__bar .lbl-short { display: inline; }
   .navtab { padding: 0 10px; }
   .wallet-pill { padding-left: 11px; }
@@ -654,7 +689,8 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
   .stat dt { font-size: 11px; white-space: normal; line-height: 1.25; }
   .card__head, .trk, .empty { padding-left: 16px; padding-right: 16px; }
   .compare__cols, .crow { grid-template-columns: 18px 30px minmax(0, 1fr) auto; padding-left: 16px; padding-right: 16px; }
-  .crow { grid-template-areas: "rank chip main net" ". . badges ret"; }
+  .crow { grid-template-areas: "rank chip main net" "rank chip main ret" ". . badges badges"; row-gap: 2px; }
+  .crow__badges { margin-top: 6px; }
   .compare__cols span:nth-child(4) { display: none; }
   .crow__ret { font-size: 12px; color: var(--ink-2); font-weight: 500; }
   .onb__bar { padding-left: 14px; }
@@ -685,9 +721,9 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
   .cat__flag { top: 9px; right: 9px; }
   .step { padding: 14px 16px; gap: 10px; }
   .inputs__head { padding: 16px 16px 2px; }
-  #currency-group, #amount-presets { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 -16px; padding: 0 16px 2px; }
-  #currency-group::-webkit-scrollbar, #amount-presets::-webkit-scrollbar { display: none; }
-  #currency-group > *, #amount-presets > * { flex: none; }
+  #currency-group, #amount-presets, #fee-presets { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 -16px; padding: 0 16px 2px; }
+  #currency-group::-webkit-scrollbar, #amount-presets::-webkit-scrollbar, #fee-presets::-webkit-scrollbar { display: none; }
+  #currency-group > *, #amount-presets > *, #fee-presets > * { flex: none; }
 }
 </style>
 </head>
@@ -761,6 +797,10 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
       </button>
     </nav>
 
+    <button class="scan-btn press" id="scan-btn" type="button" aria-haspopup="dialog" aria-controls="scan-dialog">
+      <svg class="ico"><use href="#i-qr"/></svg><span class="lbl-long">Scan QR</span>
+    </button>
+
     <button class="wallet-pill press" id="wallet-btn" type="button" data-nav="onboarding" aria-controls="view-onboarding">
       <svg class="ico"><use href="#i-wallet"/></svg>
       <span class="lbl-long">My Wallet</span>
@@ -769,18 +809,40 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
   </div>
 </header>
 
+<dialog class="scan" id="scan-dialog" aria-labelledby="scan-title">
+  <div class="scan__head">
+    <h2 class="scan__title" id="scan-title">Scan a payment QR</h2>
+    <button class="scan__close press" type="button" id="scan-close" aria-label="Close"><svg class="ico"><use href="#i-ban"/></svg></button>
+  </div>
+  <div class="scan__view" id="scan-view">
+    <video id="scan-video" playsinline muted></video>
+    <span class="scan__frame" aria-hidden="true"></span>
+  </div>
+  <p class="help" id="scan-status">Point the camera at the shop's QR</p>
+  <div class="scan__result" id="scan-result" hidden>
+    <div class="scan__row"><span>Merchant</span><strong id="scan-name">—</strong></div>
+    <div class="scan__row"><span>MCC (merchant category code)</span><strong class="mono" id="scan-mcc">—</strong></div>
+    <div class="scan__row"><span>Category</span><strong id="scan-cat">—</strong></div>
+    <p class="help" id="scan-note"></p>
+  </div>
+  <div class="scan__actions">
+    <label class="btn btn--ghost press" for="scan-file">Upload photo<input class="visually-hidden" type="file" id="scan-file" accept="image/*"></label>
+    <button class="btn btn--soft press" type="button" id="scan-use" hidden>Use this</button>
+  </div>
+</dialog>
+
 <main class="main" id="main">
 
   <section class="view" id="view-onboarding" data-view-panel="onboarding" aria-labelledby="onb-title">
     <div class="onb">
       <header class="onb__head">
         <h1 class="h-display" id="onb-title">Which cards are in your wallet?</h1>
-        <p class="sub">Tick what you hold. We'll route every rupee around caps, exclusions, and 2027 devaluations.</p>
+        <p class="sub">Tick the cards you have</p>
       </header>
 
       <div class="toolbar" role="toolbar" aria-label="Quick select">
         <button class="btn btn--soft press" type="button" id="wallet-load-sample">
-          <svg class="ico"><use href="#i-sparkle"/></svg>Load sample stack
+          <svg class="ico"><use href="#i-sparkle"/></svg>Use sample cards
         </button>
         <div class="toolbar__right">
           <button class="btn btn--ghost press" type="button" id="wallet-select-all">Select all</button>
@@ -803,7 +865,7 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
           <span class="wcard__body">
             <span class="wcard__name">Diners Club Black Metal</span>
             <span class="wcard__meta">HDFC Bank · DCB</span>
-            <span class="wcard__note" data-slot="tagline">SmartBuy 3X–10X, 2X weekend dining, ₹4L quarterly milestone</span>
+            <span class="wcard__note" data-slot="tagline">SmartBuy 3X–10X · 2X weekend dining · ₹4L quarter bonus</span>
           </span>
         </label>
 
@@ -819,7 +881,7 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
           <span class="wcard__body">
             <span class="wcard__name">HSBC Premier</span>
             <span class="wcard__meta">HSBC · Credit card</span>
-            <span class="wcard__note" data-slot="tagline">3 pts/₹100, 1:1 Accor/Air India, 0.99% forex, shared ₹1L/mo bucket</span>
+            <span class="wcard__note" data-slot="tagline">3 pts per ₹100 · 1:1 to Accor and Air India · 0.99% forex</span>
           </span>
         </label>
 
@@ -835,7 +897,7 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
           <span class="wcard__body">
             <span class="wcard__name">Emeralde Private Metal</span>
             <span class="wcard__meta">ICICI Bank · EPM</span>
-            <span class="wcard__note" data-slot="tagline">iShop 6X vouchers &amp; bus, 12X hotels, ₹8L yearly milestone</span>
+            <span class="wcard__note" data-slot="tagline">iShop 6X bus · 12X hotels · ₹8L yearly bonus</span>
           </span>
         </label>
 
@@ -851,7 +913,7 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
           <span class="wcard__body">
             <span class="wcard__name">HSBC Live+</span>
             <span class="wcard__meta">HSBC · Cashback</span>
-            <span class="wcard__note" data-slot="tagline">10% on dining, food, grocery, shopping &amp; bills (cap ₹1,200/mo)</span>
+            <span class="wcard__note" data-slot="tagline">10% on dining, food, grocery, shopping, bills (up to ₹1,200 a month)</span>
           </span>
         </label>
 
@@ -883,7 +945,7 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
           <span class="wcard__body">
             <span class="wcard__name">Regalia Gold</span>
             <span class="wcard__meta">HDFC Bank · Rewards</span>
-            <span class="wcard__note" data-slot="tagline">SmartBuy 5X portal, lower point ceiling than DCB</span>
+            <span class="wcard__note" data-slot="tagline">SmartBuy 5X · points worth less than DCB</span>
           </span>
         </label>
 
@@ -899,7 +961,7 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
           <span class="wcard__body">
             <span class="wcard__name">HSBC TravelOne</span>
             <span class="wcard__meta">HSBC · Travel</span>
-            <span class="wcard__note" data-slot="tagline">16 pts Hopper flights, 4 pts airlines &amp; forex, 1:1 Accor</span>
+            <span class="wcard__note" data-slot="tagline">16 pts on Hopper flights · 4 pts on airlines and forex · 1:1 Accor</span>
           </span>
         </label>
 
@@ -915,15 +977,15 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
           <span class="wcard__body">
             <span class="wcard__name">Kotak Air+</span>
             <span class="wcard__meta">Kotak Bank · Travel miles</span>
-            <span class="wcard__note" data-slot="tagline">2:1 transfers, 5 miles on Unbox, 0 earn on foreign spend</span>
+            <span class="wcard__note" data-slot="tagline">5 miles on Unbox · nothing on foreign spend</span>
           </span>
         </label>
       </fieldset>
 
       <section class="upi" aria-labelledby="upi-title">
         <header class="upi__head">
-          <h2 class="h-card" id="upi-title">RuPay UPI cards <span class="muted">(optional, for QR-only shops)</span></h2>
-          <p class="sub">Credit on UPI for shops that only accept a QR code. Visa, Mastercard and Diners cannot link to UPI.</p>
+          <h2 class="h-card" id="upi-title">RuPay cards for UPI <span class="muted">(optional)</span></h2>
+          <p class="sub">For shops that only take UPI QR. Visa, Mastercard and Diners cards can't pay by UPI.</p>
         </header>
         <div class="chips" id="wallet-upi-list">
           <label class="chip press" data-card="hsbc_rupay">
@@ -947,7 +1009,7 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
       <div class="onb__bar" id="wallet-action-bar">
         <p class="onb__count" aria-live="polite"><span class="num" id="wallet-selected-count">0</span> <span id="wallet-selected-label">cards selected</span></p>
         <button class="btn btn--primary btn--lg press" type="button" id="wallet-start-btn" data-nav="router" disabled>
-          <span class="lbl-long">Start Routing Spend</span><span class="lbl-short">Start routing</span>
+          <span class="lbl-long">Continue</span><span class="lbl-short">Continue</span>
           <svg class="ico"><use href="#i-arrow-right"/></svg>
         </button>
       </div>
@@ -960,7 +1022,7 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
       <form class="card inputs" id="router-form" autocomplete="off" onsubmit="return false">
         <header class="inputs__head">
           <h1 class="h-title" id="router-title">Describe your payment</h1>
-          <p class="sub">Answer steps 1–4, check your limits in step 5, then see your #1 card.</p>
+          <p class="sub">Fill in steps 1–4 to see your cards ranked</p>
         </header>
 
         <div class="step step--method" role="group" aria-labelledby="lbl-method">
@@ -978,11 +1040,12 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
             <button class="chip press" type="button" role="radio" aria-checked="false" data-value="foreign"><svg class="ico ico--sm"><use href="#i-globe"/></svg>Foreign currency</button>
             <button class="chip press" type="button" role="radio" aria-checked="false" data-value="dcc"><svg class="ico ico--sm"><use href="#i-swap"/></svg>Foreign site in INR (DCC)</button>
           </div>
-          <p class="step__note"><svg class="ico ico--sm"><use href="#i-info"/></svg>UPI QR always pays in INR, so location doesn't apply.</p>
+          <p class="step__note"><svg class="ico ico--sm"><use href="#i-info"/></svg>UPI is always in rupees</p>
         </div>
 
         <div class="step step--category" role="group" aria-labelledby="lbl-category">
           <p class="step__label" id="lbl-category"><span class="step__num">3</span>What are you buying?</p>
+          <button class="step__summary press" type="button" data-expand="category"><span class="step__sumval" id="category-summary"></span><span class="step__change">Change</span></button>
           <div class="catgrid" id="category-grid" role="radiogroup" aria-labelledby="lbl-category" data-group="category">
             <button class="cat press" type="button" role="radio" aria-checked="true" data-value="everyday" title="Everyday, other POS and online spend"><svg class="ico"><use href="#i-bag"/></svg><span class="cat__label">Everyday &amp; Retail</span></button>
             <button class="cat press" type="button" role="radio" aria-checked="false" data-value="shopping" title="Departmental and apparel shopping"><svg class="ico"><use href="#i-shirt"/></svg><span class="cat__label">Shopping &amp; Apparel</span></button>
@@ -1014,7 +1077,7 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
               <label class="switch-row switch-row--bare" for="opt-weekend">
                 <span class="switch-row__text">
                   <span class="switch-row__title">Weekend, standalone restaurant</span>
-                  <span class="switch-row__help">Saturday or Sunday (MCC 5812–5814, min ₹150). HDFC DCB earns 2X here.</span>
+                  <span class="switch-row__help">Saturday or Sunday, not a hotel or mall food court. DCB earns 2X.</span>
                 </span>
                 <input class="switch" type="checkbox" role="switch" id="opt-weekend" data-tx="isWeekend">
               </label>
@@ -1024,7 +1087,7 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
               <label class="switch-row switch-row--bare" for="opt-food-voucher">
                 <span class="switch-row__text">
                   <span class="switch-row__title">Buy a Swiggy voucher first</span>
-                  <span class="switch-row__help">Compares SmartBuy / iShop Swiggy vouchers against paying direct in the app.</span>
+                  <span class="switch-row__help">Compare a SmartBuy or iShop voucher with paying in the app.</span>
                 </span>
                 <input class="switch" type="checkbox" role="switch" id="opt-food-voucher" data-tx="foodUseVoucher">
               </label>
@@ -1039,7 +1102,7 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
                 <button class="chip press" type="button" role="radio" aria-checked="false" data-value="myntra">Myntra</button>
                 <button class="chip press" type="button" role="radio" aria-checked="false" data-value="other">Other</button>
               </div>
-              <p class="ctx__note" id="voucher-brand-note"><svg class="ico ico--sm"><use href="#i-info"/></svg><span data-slot="voucher-note">Portal fees differ by brand. We net them out before ranking.</span></p>
+              <p class="ctx__note" id="voucher-brand-note"><svg class="ico ico--sm"><use href="#i-info"/></svg><span data-slot="voucher-note">Voucher fees vary by brand and are already subtracted</span></p>
             </div>
 
             <div class="ctx" data-ctx-for="flights">
@@ -1060,17 +1123,33 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
 
         <div class="step step--amount">
           <label class="step__label" for="amount-input"><span class="step__num">4</span>How much?</label>
+          <button class="step__summary press" type="button" data-expand="amount"><span class="step__sumval" id="amount-summary"></span><span class="step__change">Change</span></button>
           <div class="amount">
             <span class="amount__cur" aria-hidden="true">₹</span>
             <input class="amount__input mono" id="amount-input" type="text" inputmode="numeric" placeholder="0" value="10,000" aria-describedby="amount-help" data-tx="amount">
           </div>
-          <p class="help" id="amount-help">The total for this one payment.</p>
+          <p class="help" id="amount-help">Total for this payment</p>
           <div class="chips" id="amount-presets" aria-label="Quick amounts">
             <button class="chip chip--mono press" type="button" data-amount="500" aria-pressed="false">₹500</button>
             <button class="chip chip--mono press" type="button" data-amount="2500" aria-pressed="false">₹2,500</button>
             <button class="chip chip--mono press" type="button" data-amount="10000" aria-pressed="true">₹10,000</button>
             <button class="chip chip--mono press" type="button" data-amount="26000" aria-pressed="false">₹26,000</button>
             <button class="chip chip--mono press" type="button" data-amount="100000" aria-pressed="false">₹1,00,000</button>
+          </div>
+          <div class="fee">
+            <div class="fee__head">
+              <label class="ctx__label" for="fee-input">Card fee at checkout?</label>
+              <div class="fee__box"><input class="mono" id="fee-input" type="text" inputmode="decimal" placeholder="0" aria-describedby="fee-help"><span aria-hidden="true">%</span></div>
+            </div>
+            <p class="help" id="fee-help">Leave at None unless the site adds a fee for paying by card</p>
+            <div class="chips" id="fee-presets" aria-label="Quick fee options">
+              <button class="chip chip--mono press" type="button" data-fee="0" aria-pressed="true">None</button>
+              <button class="chip chip--mono press" type="button" data-fee="0.99" aria-pressed="false">0.99%</button>
+              <button class="chip chip--mono press" type="button" data-fee="1.2" aria-pressed="false">1.2%</button>
+              <button class="chip chip--mono press" type="button" data-fee="1.5" aria-pressed="false">1.5%</button>
+              <button class="chip chip--mono press" type="button" data-fee="2.25" aria-pressed="false">2.25%</button>
+              <button class="chip chip--mono press" type="button" data-fee="2.95" aria-pressed="false">2.95%</button>
+            </div>
           </div>
         </div>
       </form>
@@ -1081,7 +1160,7 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
           <header class="card__head card__head--row">
             <div>
               <h2 class="step__label" id="tracker-title"><span class="step__num">5</span>Your limits &amp; milestones</h2>
-              <p class="sub" id="tracker-sub">Confirm where you stand before we pick. Only trackers that affect this payment are shown.</p>
+              <p class="sub" id="tracker-sub">Set these so the ranking is right. Only the ones that matter for this payment show.</p>
             </div>
             <button class="trk-toggle press" type="button" id="tracker-toggle-all" hidden>Show all</button>
           </header>
@@ -1100,7 +1179,7 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
                 <span class="trk__hint" id="trk-dcb-hint"></span>
               </div>
               <label class="switch-row" for="trk-dcb-will-reach">
-                <span class="switch-row__text"><span class="switch-row__title">Will you reach ₹4L this quarter?</span><span class="switch-row__help">Spreads the 10,000-pt bonus across your remaining spend.</span></span>
+                <span class="switch-row__text"><span class="switch-row__title">Will you reach ₹4L this quarter?</span><span class="switch-row__help">Adds the 10,000-point bonus to this payment's value.</span></span>
                 <input class="switch" type="checkbox" role="switch" id="trk-dcb-will-reach" data-tracker="dcbChasingMilestone" checked>
               </label>
             </div>
@@ -1108,7 +1187,7 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
             <div class="trk" id="trk-wrap-premier" data-requires-card="premier" data-card="premier" data-status="ok">
               <div class="trk__head">
                 <span class="minicard minicard--xs" data-card="premier" aria-hidden="true"></span>
-                <span class="trk__title"><label class="trk__name" for="trk-premier-bucket">Shared bucket used this month</label><span class="trk__card">HSBC Premier · ₹1L cap (rent, tax, bills, gold, wallets)</span></span>
+                <span class="trk__title"><label class="trk__name" for="trk-premier-bucket">Used this month</label><span class="trk__card">HSBC Premier · ₹1L limit (rent, tax, bills, gold, wallets)</span></span>
                 <span class="trk__val"><span>₹</span><input class="trk__num" id="trk-premier-bucket-num" type="text" inputmode="numeric" data-sync="trk-premier-bucket" aria-label="Premier bucket used in rupees"></span>
               </div>
               <input class="range" id="trk-premier-bucket" type="range" min="0" max="100000" step="1000" value="0" data-tracker="premierBucketUsed">
@@ -1146,7 +1225,7 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
                 <span class="trk__hint" id="trk-epm-hint"></span>
               </div>
               <label class="switch-row" for="trk-epm-chasing">
-                <span class="switch-row__text"><span class="switch-row__title">Chasing ₹8L this year?</span><span class="switch-row__help">Only worth turning on if you'll finish just short of ₹8L.</span></span>
+                <span class="switch-row__text"><span class="switch-row__title">Chasing ₹8L this year?</span><span class="switch-row__help">Turn on only if you'll reach ₹8L.</span></span>
                 <input class="switch" type="checkbox" role="switch" id="trk-epm-chasing" data-tracker="epmChasingMilestone">
               </label>
             </div>
@@ -1163,7 +1242,7 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
                   <button type="button" role="radio" aria-checked="true" data-value="post2027">From 1 Jan 2027</button>
                 </div>
                 <label class="switch-row" for="trk-atlas-groupa-cap">
-                  <span class="switch-row__text"><span class="switch-row__title">Group A 30,000 EM yearly cap used up</span><span class="switch-row__help">Air India, KrisFlyer &amp; Accor share the 30k yearly transfer cap.</span></span>
+                  <span class="switch-row__text"><span class="switch-row__title">Group A 30,000 EM yearly cap used up</span><span class="switch-row__help">Air India, KrisFlyer and Accor share one 30,000 limit a year.</span></span>
                   <input class="switch" type="checkbox" role="switch" id="trk-atlas-groupa-cap" data-tracker="atlasGroupACapUsed" checked>
                 </label>
               </div>
@@ -1171,17 +1250,31 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
           </div>
 
           <div class="empty" id="tracker-empty" hidden>
-            <p id="tracker-empty-text">No caps or milestones affect this payment.</p>
+            <p id="tracker-empty-text">No limits apply to this payment.</p>
+          </div>
+        </section>
+
+        <section class="card" id="wallet-comparison-card" aria-labelledby="compare-title">
+          <header class="card__head">
+            <h2 class="h-card" id="compare-title">Your ranked picks</h2>
+            <p class="sub">Low number: points used on the bank's site (₹1 each). High number: points moved to an airline or hotel (up to ~₹2.2 each).</p>
+          </header>
+          <div class="compare__cols" id="compare-cols" aria-hidden="true"><span>#</span><span></span><span>Card &amp; route</span><span>Return</span><span>Net</span></div>
+          <ol class="compare__list" id="wallet-comparison"></ol>
+          <div class="empty" id="comparison-empty" hidden>
+            <svg class="ico ico--lg"><use href="#i-wallet"/></svg>
+            <p>Add cards to compare them.</p>
+            <button class="btn btn--soft press" type="button" data-nav="onboarding">Open my wallet</button>
           </div>
         </section>
 
         <article class="card verdict" id="verdict-hero" data-state="empty" aria-live="polite" aria-labelledby="verdict-title">
-          <h2 class="visually-hidden" id="verdict-title">Best card and portal right now</h2>
+          <h2 class="visually-hidden" id="verdict-title">Details for your #1 pick</h2>
 
           <div class="verdict__empty" id="verdict-empty-box">
             <span class="verdict__empty-icon"><svg class="ico ico--lg"><use href="#i-route"/></svg></span>
             <p class="h-card" id="verdict-empty-title">Pick your cards and enter an amount</p>
-            <p class="sub" id="verdict-empty-sub">Choose a category and amount to see your best card, portal, and cap checks.</p>
+            <p class="sub" id="verdict-empty-sub">Pick what you're buying and the amount</p>
             <button class="btn btn--soft press" type="button" id="verdict-empty-cta" data-nav="onboarding" hidden>Choose my cards</button>
           </div>
 
@@ -1189,7 +1282,6 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
             <div class="verdict__top">
               <span class="rank-badge" id="verdict-rank"><svg class="ico"><use href="#i-trophy"/></svg><span id="verdict-rank-label">#1 Best pick</span></span>
               <span class="route" id="verdict-route"><svg class="ico ico--sm"><use href="#i-route"/></svg><span id="verdict-route-label"></span></span>
-            </div>
             </div>
 
             <div class="verdict__card">
@@ -1221,32 +1313,19 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
             <p class="fee-note" id="verdict-fee-note" hidden><svg class="ico ico--sm"><use href="#i-alert"/></svg><span id="verdict-fee-text"></span></p>
 
             <div class="why">
-              <h3 class="why__title">Why this wins</h3>
+              <h3 class="why__title">Why</h3>
               <ul class="why__list" id="verdict-why"></ul>
             </div>
 
             <section class="alerts" id="exclusion-alerts-wrap" aria-labelledby="alerts-title">
               <div class="alerts__head">
-                <h3 class="alerts__title" id="alerts-title">Exclusions, caps &amp; watch-outs <span class="alerts__count" id="exclusion-alerts-count">0</span></h3>
+                <h3 class="alerts__title" id="alerts-title">Watch out <span class="alerts__count" id="exclusion-alerts-count">0</span></h3>
               </div>
               <ul class="alerts__list" id="exclusion-alerts"></ul>
             </section>
           </div>
         </article>
 
-        <section class="card" id="wallet-comparison-card" aria-labelledby="compare-title">
-          <header class="card__head">
-            <h2 class="h-card" id="compare-title">Rest of your wallet</h2>
-            <p class="sub">The same payment on every other card you hold, ranked by net value.</p>
-          </header>
-          <div class="compare__cols" id="compare-cols" aria-hidden="true"><span>#</span><span></span><span>Card &amp; route</span><span>Return</span><span>Net</span></div>
-          <ol class="compare__list" id="wallet-comparison"></ol>
-          <div class="empty" id="comparison-empty" hidden>
-            <svg class="ico ico--lg"><use href="#i-wallet"/></svg>
-            <p>Add more cards to your wallet to compare them side by side.</p>
-            <button class="btn btn--soft press" type="button" data-nav="onboarding">Open my wallet</button>
-          </div>
-        </section>
       </div>
     </div>
 
@@ -1262,7 +1341,7 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
     <div class="rules">
       <header class="rules__head">
         <h1 class="h-display" id="rules-title">Devaluations &amp; quick rules</h1>
-        <p class="sub">The 2026 and 2027 changes that move money. Read once, then let the router apply them.</p>
+        <p class="sub">Changes that affect what you earn. The ranking already uses them.</p>
       </header>
 
       <div class="bento" id="rules-grid">
@@ -1279,26 +1358,26 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
             <div class="delta"><span class="delta__label">Group B transfers</span><span class="delta__vals"><span class="delta__from">1 : 2</span><svg class="ico"><use href="#i-arrow-right"/></svg><span class="delta__to">1 : 1</span></span></div>
             <div class="delta"><span class="delta__label">Annual fee (from Jul)</span><span class="delta__vals"><span class="delta__from">₹5,000</span><svg class="ico"><use href="#i-arrow-right"/></svg><span class="delta__to">₹10,000 + GST</span></span></div>
           </div>
-          <p class="tile__foot"><svg class="ico ico--sm"><use href="#i-info"/></svg>Transfer or use EDGE Miles before 31 Dec 2026. From 1 Jan 2027, HSBC Premier (3 pts/₹100, 1:1) beats Atlas at every spend level.</p>
+          <p class="tile__foot"><svg class="ico ico--sm"><use href="#i-info"/></svg>Use or move your EDGE Miles before 31 Dec 2026. From 1 Jan 2027, HSBC Premier beats Atlas.</p>
         </article>
 
         <article class="card tile" data-rule="dcc">
           <div class="tile__head">
             <span class="tile__icon" data-tone="warning"><svg class="ico"><use href="#i-swap"/></svg></span>
-            <div><h2 class="h-card">The DCC trap</h2><p class="sub">An overseas merchant billing in INR adds a bank DCC fee.</p></div>
+            <div><h2 class="h-card">The DCC trap</h2><p class="sub">A foreign site that charges you in rupees adds a bank fee</p></div>
           </div>
           <div class="ratelist">
             <div class="rate" data-tone="danger"><span class="rate__who">HDFC DCB / RG</span><span class="rate__val">1.75% + GST</span></div>
             <div class="rate" data-tone="danger"><span class="rate__who">ICICI EPM</span><span class="rate__val">2.00% + GST</span></div>
             <div class="rate" data-tone="success"><span class="rate__who">HSBC</span><span class="rate__val">₹0</span></div>
           </div>
-          <p class="tile__foot"><svg class="ico ico--sm"><use href="#i-info"/></svg>Always pick local currency at foreign checkouts to skip both bank DCC fees and merchant FX spreads.</p>
+          <p class="tile__foot"><svg class="ico ico--sm"><use href="#i-info"/></svg>Abroad, always pay in the local currency</p>
         </article>
 
         <article class="card tile tile--premier" data-card="premier" data-rule="premier-bucket">
           <div class="tile__head">
             <span class="minicard minicard--lg" data-card="premier" aria-hidden="true"></span>
-            <div><h2 class="h-card">Premier's ₹1L bucket is shared</h2><p class="sub">One ₹1,00,000/month cap across all special categories.</p></div>
+            <div><h2 class="h-card">Premier's ₹1L bucket is shared</h2><p class="sub">One ₹1 lakh monthly limit for these categories</p></div>
           </div>
           <div class="bucket" role="img" aria-label="Illustration: special categories sharing one ₹1,00,000 monthly limit">
             <div class="bucket__bar">
@@ -1307,48 +1386,48 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
             <div class="bucket__scale num"><span>₹0</span><span>₹1,00,000 a month</span></div>
           </div>
           <ul class="points points--warn">
-            <li><svg class="ico"><use href="#i-layers"/></svg><span>Rent, tax, utilities, insurance, jewellery, education, government &amp; wallets share one ₹1L ceiling.</span></li>
-            <li><svg class="ico"><use href="#i-alert"/></svg><span>Above ₹1L in a month, these earn 0 pts. Everyday retail &amp; Hopper stay unaffected.</span></li>
-            <li><svg class="ico"><use href="#i-flag"/></svg><span>Add-on cards draw from the same ₹1L bucket. Split big tax bills across months.</span></li>
+            <li><svg class="ico"><use href="#i-layers"/></svg><span>Rent, tax, bills, insurance, jewellery, education and wallets all count toward it.</span></li>
+            <li><svg class="ico"><use href="#i-alert"/></svg><span>After ₹1 lakh in a month, these earn nothing. Normal shopping and Hopper are not affected.</span></li>
+            <li><svg class="ico"><use href="#i-flag"/></svg><span>Add-on cards share the same limit. Split big tax bills across months.</span></li>
           </ul>
         </article>
 
         <article class="card tile" data-card="liveplus" data-rule="liveplus-jul-2026">
           <div class="tile__head">
             <span class="minicard minicard--lg" data-card="liveplus" aria-hidden="true"></span>
-            <div><h2 class="h-card">Live+ upgraded in Jul 2026</h2><p class="sub">Wider 10% list and higher cap (₹1,000 → ₹1,200/mo).</p></div>
+            <div><h2 class="h-card">Live+ upgraded in Jul 2026</h2><p class="sub">More 10% categories, and the limit went from ₹1,000 to ₹1,200 a month</p></div>
           </div>
           <div class="bigfig"><span class="bigfig__num">₹1,200</span><span class="bigfig__label">cashback cap (= ₹12k spend/mo)</span></div>
           <ul class="points points--ok">
             <li><svg class="ico"><use href="#i-check"/></svg><span>Dining, food delivery, grocery, shopping and utilities earn 10%.</span></li>
           </ul>
           <ul class="points points--warn">
-            <li><svg class="ico"><use href="#i-alert"/></svg><span>Third-party reports say Amazon, Flipkart and Myntra earn only 1.5%, not 10%.</span></li>
+            <li><svg class="ico"><use href="#i-alert"/></svg><span>HSBC's guide says Amazon, Flipkart and Myntra earn 1.5%, not 10%.</span></li>
           </ul>
         </article>
 
         <article class="card tile" data-rule="voucher-portals">
           <div class="tile__head">
             <span class="tile__icon" data-tone="success"><svg class="ico"><use href="#i-gift"/></svg></span>
-            <div><h2 class="h-card">Voucher portal rule</h2><p class="sub">The checkout option matters as much as the card.</p></div>
+            <div><h2 class="h-card">Voucher portal rule</h2><p class="sub">The option you pick at checkout matters</p></div>
           </div>
           <div class="vs">
             <div class="vs__row"><span class="vs__portal">HDFC SmartBuy</span><span class="vs__pair"><span class="vs__opt vs__opt--good">Accelerated Rewards</span><span class="vs__x">not</span><span class="vs__opt">Insta Deal</span></span></div>
             <div class="vs__row"><span class="vs__portal">ICICI iShop</span><span class="vs__pair"><span class="vs__opt vs__opt--good">Up to 6X points</span><span class="vs__x">minus</span><span class="vs__opt">~4.13% fee on Flipkart/Amazon</span></span></div>
           </div>
-          <p class="tile__foot"><svg class="ico ico--sm"><use href="#i-info"/></svg>Always confirm the live points and processing fee shown at checkout before paying.</p>
+          <p class="tile__foot"><svg class="ico ico--sm"><use href="#i-info"/></svg>Check the points and fee shown at checkout before you pay</p>
         </article>
 
         <article class="card tile tile--never" data-rule="never-do">
           <div class="tile__head">
             <span class="tile__icon" data-tone="danger"><svg class="ico"><use href="#i-ban"/></svg></span>
-            <div><h2 class="h-card">Never do these</h2><p class="sub">Each one quietly costs points or adds a surprise fee.</p></div>
+            <div><h2 class="h-card">Never do these</h2><p class="sub">Each one costs you points or adds a fee</p></div>
           </div>
           <ul class="never">
-            <li><svg class="ico"><use href="#i-ban"/></svg><span><strong>Default to Axis Atlas after 31 Dec 2026</strong>Group A drops to 2:1 (~2% return). Use DCB or Premier.</span></li>
-            <li><svg class="ico"><use href="#i-ban"/></svg><span><strong>Spend on the HSBC Premier debit card</strong>No rewards found and 3.5% + GST forex. Use the credit card.</span></li>
-            <li><svg class="ico"><use href="#i-ban"/></svg><span><strong>Pay a foreign merchant in INR</strong>Triggers DCC fees (up to 2.36%) plus hidden FX spreads.</span></li>
-            <li><svg class="ico"><use href="#i-ban"/></svg><span><strong>Load wallets on HDFC, ICICI or Axis</strong>0 points, no milestones, plus 1% fee on HDFC above ₹10k/mo.</span></li>
+            <li><svg class="ico"><use href="#i-ban"/></svg><span><strong>Default to Axis Atlas after 31 Dec 2026</strong>Air India, KrisFlyer and Accor transfers drop to 2:1 (about 2%). Use DCB or Premier.</span></li>
+            <li><svg class="ico"><use href="#i-ban"/></svg><span><strong>Spend on the HSBC Premier debit card</strong>No rewards and 3.5% + GST forex. Use the credit card.</span></li>
+            <li><svg class="ico"><use href="#i-ban"/></svg><span><strong>Pay a foreign merchant in INR</strong>Adds up to 2.36% in fees plus a worse rate.</span></li>
+            <li><svg class="ico"><use href="#i-ban"/></svg><span><strong>Load wallets on HDFC, ICICI or Axis</strong>No points, no bonus, and HDFC adds 1% above ₹10k a month.</span></li>
           </ul>
         </article>
       </div>
@@ -1356,7 +1435,7 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
   </section>
 </main>
 
-<footer class="foot">Rules verified Oct–Dec 2026 from bank terms and notices. Banks revise caps and exclusions often—confirm large spends on the issuer's portal before paying.</footer>
+<footer class="foot">Checked against bank terms, Oct–Dec 2026. Banks change rules often, so check big payments with the bank first.</footer>
 
 <template id="tpl-alert">
   <li class="alert" data-tone="warning">
@@ -1408,7 +1487,7 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
     { id: 'shopping', label: 'Shopping & Apparel', mcc: '5311 / 5651' },
     { id: 'dining', label: 'Dining (Restaurant)', mcc: '5812 / 5813 / 5814' },
     { id: 'food_delivery', label: 'Food Delivery', mcc: 'Swiggy / Zomato' },
-    { id: 'grocery', label: 'Grocery & Quick-Com', mcc: '5411 / 5499' },
+    { id: 'grocery', label: 'Grocery', mcc: '5411 / 5499' },
     { id: 'flights', label: 'Flights', mcc: 'Airlines / Portals' },
     { id: 'hotels', label: 'Hotels', mcc: 'Hotels / Portals' },
     { id: 'bus', label: 'Bus Tickets', mcc: 'redBus / AbhiBus' },
@@ -1425,16 +1504,17 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
 
   const VOUCHER_BRANDS = [
     { id: 'swiggy', label: 'Swiggy', dcbMult: 5, dcbFeePct: 0, epmMult: 1, epmFeePct: 0, note: 'SmartBuy Swiggy shows up to 5X with ₹0 service charge (₹10,000 order limit). SmartBuy voucher bonus is capped at 3,000 pts/month across all brands since 1 Jul 2026. iShop Swiggy reportedly lost 6X in Jan 2026.' },
-    { id: 'myntra', label: 'Myntra', dcbMult: 5, dcbFeePct: 0, epmMult: 6, epmFeePct: 0, note: 'SmartBuy Myntra link earns 5X until 30 Jun 2027 (₹0 fee). Live+ excludes Myntra from 10% (HSBC guide).' },
-    { id: 'flipkart', label: 'Flipkart', dcbMult: 3, dcbFeePct: 2.95, epmMult: 6, epmFeePct: 4.13, note: 'SmartBuy charges 2.5%+GST (2.95%); iShop Flipkart fee ~4.13%. Live+ excludes Flipkart from 10% (HSBC guide).' },
+    { id: 'myntra', label: 'Myntra', dcbMult: 5, dcbFeePct: 0, epmMult: 6, epmFeePct: 0, note: 'SmartBuy Myntra earns 5X with no fee. Live+ gives only 1.5% on Myntra.' },
+    { id: 'flipkart', label: 'Flipkart', dcbMult: 3, dcbFeePct: 2.95, epmMult: 6, epmFeePct: 4.13, note: 'SmartBuy fee 2.95%, iShop about 4.13%. Live+ gives only 1.5% on Flipkart.' },
     { id: 'amazon', label: 'Amazon / Pay', dcbMult: 3, dcbFeePct: 2.95, epmMult: 1, epmFeePct: 4.13, note: 'Amazon Pay vouchers carry ~2.95% fee on SmartBuy and ~4.13% on iShop; iShop Amazon Pay reportedly lost 6X in Jan 2026. Cannot be spent over UPI.' },
-    { id: 'other', label: 'Other Brand', dcbMult: 3, dcbFeePct: 0, epmMult: 6, epmFeePct: 0, note: 'Always pick "Accelerated Rewards" on SmartBuy, never "Insta Deal". Confirm iShop checkout fee.' }
+    { id: 'other', label: 'Other brand', dcbMult: 3, dcbFeePct: 0, epmMult: 6, epmFeePct: 0, note: 'On SmartBuy pick "Accelerated Rewards", not "Insta Deal". Check the iShop fee.' }
   ];
 
   const round2 = n => Math.round(n * 100) / 100;
   const floorSlab = (amount, slab) => Math.floor(Math.max(0, amount) / slab);
   const fmt = n => Math.round(n).toLocaleString('en-IN');
   const fmtSignedInr = n => (n < 0 ? '−₹' : '₹') + fmt(Math.abs(n));
+  const rangeOf = (lo, hi, f) => hi > lo + 0.005 ? `${f(lo)}–\u200b${f(hi)}` : f(lo);
   const fmtPct = n => {
     const abs = Math.abs(n);
     const s = abs >= 10 ? abs.toFixed(1) : abs.toFixed(2).replace(/\.00$/, '').replace(/(\.\d)0$/, '$1');
@@ -1492,8 +1572,8 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
         const cb = round2(eligible * 0.10 + rest * 0.01);
         res.points = cb;
         res.grossValueInr = cb;
-        res.route = 'UPI Scan & Pay · HSBC RuPay (10%)';
-        res.statusBadges.push({ type: 'success', label: 'UPI 10% (₹400/mo cap)' });
+        res.route = 'Scan & pay by UPI (10%)';
+        res.statusBadges.push({ type: 'success', label: 'UPI 10% (up to ₹400/mo)' });
         res.reasons.push('10% cashback on UPI dining, food delivery & grocery up to ₹400/month (₹4,000 spend), then 1%.');
         if (amt > 4000) {
           res.capHit = true;
@@ -1503,8 +1583,8 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
         const cb = round2(amt * 0.01);
         res.points = cb;
         res.grossValueInr = cb;
-        res.route = 'UPI Scan & Pay · HSBC RuPay (1%)';
-        res.reasons.push('Earns flat 1% on general UPI QR merchant payments.');
+        res.route = 'Scan & pay by UPI (1%)';
+        res.reasons.push('1% back on UPI shop payments.');
       }
       return finalize(res, amt);
     }
@@ -1515,7 +1595,7 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
       const cb = round2(floorSlab(amt, 100) * 2);
       res.points = cb;
       res.grossValueInr = cb;
-      res.route = 'Kiwi App Scan & Pay (2%–5%)';
+      res.route = 'Scan & pay in Kiwi (2–5%)';
       res.statusBadges.push({ type: 'success', label: 'UPI 2%–5%' });
       res.reasons.push('2% base in ₹100 blocks via Kiwi Scan & Pay (scales to 3%/4%/5% at ₹50k/₹1L/₹1.5L yearly UPI spend).');
       if (amt < 100) res.warnings.push('Kiwi pays in ₹100 blocks; under ₹100 earns 0.');
@@ -1526,8 +1606,8 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
       res.pointsUnit = '₹ CB';
       res.pointValueInr = 1;
       if (amt < 100) {
-        res.route = 'super.money App (0% under ₹100)';
-        res.warnings.push('Axis super.money earns nothing on transactions under ₹100.');
+        res.route = 'super.money app (nothing under ₹100)';
+        res.warnings.push('super.money earns nothing under ₹100.');
         return finalize(res, amt);
       }
       const eligible = Math.min(amt, 3333);
@@ -1535,9 +1615,9 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
       const cb = round2(eligible * 0.03 + rest * 0.01);
       res.points = cb;
       res.grossValueInr = cb;
-      res.route = 'super.money App UPI (3% to ₹3,333/cycle)';
-      res.statusBadges.push({ type: 'success', label: 'UPI 3% (Free)' });
-      res.reasons.push('Lifetime free: 3% on first ₹3,333/cycle in the super.money app, then 1%.');
+      res.route = 'super.money app (3% up to ₹3,333)';
+      res.statusBadges.push({ type: 'success', label: 'UPI 3% (free card)' });
+      res.reasons.push('Free card. 3% on the first ₹3,333 each cycle in the super.money app, then 1%.');
       return finalize(res, amt);
     }
 
@@ -1547,43 +1627,52 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
       const left = Math.max(0, 100000 - used);
       const eligible = Math.min(amt, left);
       const pts = Math.round(eligible * 0.03);
-      const walletFee = amt * 0.025;
 
       res.points = pts;
       res.pointValueInr = ptVal;
       res.grossValueInr = pts * ptVal;
-      res.feeInr = walletFee;
-      res.feeLabel = '~2.5% wallet load fee (Airtel 2.18% / CRED 3%)';
-      res.route = 'Premier → Wallet → UPI QR';
+      res.route = 'Load a wallet, then pay by UPI';
+      if (!(tx.platformFeePct > 0)) res.warnings.push('The wallet app charges a fee. Enter it above.');
 
       if (amt > 2000) {
-        res.warnings.push('Wallet-funded UPI above ₹2,000 triggers 1.1% merchant interchange and is often rejected. Pay via Bank UPI instead.');
+        res.warnings.push('Wallet UPI above ₹2,000 often fails or costs the shop 1.1%. Use bank UPI.');
       }
       if (left <= 0) {
         res.capHit = true;
-        res.statusBadges.push({ type: 'danger', label: '₹1L Bucket Full' });
+        res.statusBadges.push({ type: 'danger', label: '₹1L limit used' });
         res.warnings.push('HSBC Premier ₹1L/month shared bucket is exhausted; wallet loads earn 0.');
         res.avoid = true;
       } else if (isTransfer && amt <= 2000) {
-        res.statusBadges.push({ type: 'warning', label: 'Wallet Workaround' });
-        res.reasons.push('Net-positive only when HSBC points are transferred (~₹2.2 Accor) and wallet load fee stays ≤ 2.5%.');
+        res.statusBadges.push({ type: 'warning', label: 'Wallet route' });
+        res.reasons.push('Worth it only if the wallet fee is under 3%.');
       } else {
-        res.statusBadges.push({ type: 'danger', label: 'Skip — Use Bank UPI' });
-        res.warnings.push('At ₹1/pt portal value (or above ₹2,000), wallet load fees wipe out the reward. Pay via Bank UPI.');
+        res.statusBadges.push({ type: 'danger', label: 'Use bank UPI' });
+        res.warnings.push('The wallet fee cancels out the points. Use bank UPI.');
         res.avoid = true;
       }
       return finalize(res, amt);
     }
 
     res.excluded = true;
-    res.route = 'Cannot link to UPI QR';
-    res.statusBadges.push({ type: 'danger', label: 'No UPI Support' });
-    res.warnings.push(`${card.network} cards cannot pay plain UPI QRs. Only RuPay credit cards link natively to UPI.`);
+    res.route = 'Can\'t pay by UPI';
+    res.statusBadges.push({ type: 'danger', label: 'No UPI' });
+    res.warnings.push(`${card.network} cards can't pay by UPI. Only RuPay cards can.`);
     res.avoid = true;
     return finalize(res, amt);
   }
 
   function evaluateCard(cardId, tx, trackers) {
+    const res = evaluateCardBase(cardId, tx, trackers);
+    const pct = Number(tx.platformFeePct) || 0;
+    if (res.excluded || pct <= 0) return res;
+    const amt = Math.max(1, Number(tx.amount) || 0);
+    const fee = round2(amt * pct / 100);
+    res.feeInr = round2(res.feeInr + fee);
+    res.feeLabel = res.feeLabel ? `${res.feeLabel} + ${pct}% platform fee` : `${pct}% platform fee`;
+    return finalize(res, amt);
+  }
+
+  function evaluateCardBase(cardId, tx, trackers) {
     const card = CARD_CATALOG.find(c => c.id === cardId);
     const amt = Math.max(1, Number(tx.amount) || 0);
     const isTransfer = tx.valuation === 'transfer';
@@ -1595,7 +1684,7 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
     const res = {
       cardId,
       card,
-      route: 'Pay Direct',
+      route: 'Pay by card',
       points: 0,
       pointsUnit: 'pts',
       pointValueInr: 1,
@@ -1618,9 +1707,9 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
 
     if (card.type === 'upi') {
       res.excluded = true;
-      res.route = 'Keep for UPI QR shops';
-      res.statusBadges.push({ type: 'muted', label: 'UPI Card' });
-      res.reasons.push('Reserve RuPay UPI cards for QR-only shops rather than regular card terminals.');
+      res.route = 'Keep for UPI shops';
+      res.statusBadges.push({ type: 'muted', label: 'UPI card' });
+      res.reasons.push('Keep RuPay cards for shops that only take UPI.');
       return finalize(res, amt);
     }
 
@@ -1632,25 +1721,25 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
       if (isForeign) {
         res.feeInr += amt * 0.0236;
         res.feeLabel = '2% + GST (2.36%) forex markup';
-        res.warnings.push('2.36% forex markup eats most of DCB base points.');
+        res.warnings.push('The 2.36% forex fee eats most of the points.');
       } else if (isDcc) {
         res.feeInr += amt * 0.0207;
         res.feeLabel = '1.75% + GST (2.07%) DCC fee';
-        res.warnings.push('HDFC charges 1.75% + GST DCC fee on foreign merchants billing in INR. Switch to local currency.');
+        res.warnings.push('HDFC adds 1.75% + GST when a foreign site charges in rupees. Pay in the local currency.');
       }
 
       if (['fuel', 'wallet', 'tax'].includes(cat)) {
         res.excluded = true;
         res.statusBadges.push({ type: 'danger', label: 'Excluded (0 pts)' });
         if (cat === 'wallet') {
-          res.warnings.push('HDFC excludes wallet loads from points & milestones, and charges 1% above ₹10,000/calendar month.');
+          res.warnings.push('No points for wallet loads, and HDFC adds 1% above ₹10,000 a month.');
           if (amt > 10000) {
             res.feeInr += (amt - 10000) * 0.01;
             res.feeLabel = '1% HDFC wallet fee above ₹10,000/mo';
           }
           res.avoid = true;
         } else if (cat === 'tax') {
-          res.warnings.push('Government & tax MCCs (9311/9399) earn 0 base points on DCB.');
+          res.warnings.push('Tax and government payments earn no points on DCB.');
         } else {
           res.warnings.push('Fuel earns 0 points on DCB.');
         }
@@ -1658,8 +1747,8 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
         const bankFee = Math.min(3000, amt * 0.0118);
         res.feeInr += bankFee;
         res.feeLabel = '1% + GST HDFC rent fee (capped ₹3,000)';
-        res.statusBadges.push({ type: 'danger', label: '0 Base Pts' });
-        res.warnings.push('Rent earns 0 base points on DCB and adds 1% + GST HDFC fee (max ₹3,000). Only consider if purely chasing the ₹4L milestone.');
+        res.statusBadges.push({ type: 'danger', label: '0 pts' });
+        res.warnings.push('Rent earns no points on DCB and HDFC adds 1% + GST (up to ₹3,000). Only useful to reach ₹4L.');
         if (ms.pts > 0) {
           res.milestoneValueInr = ms.pts * ptVal;
           res.milestonePct = ms.pct;
@@ -1672,38 +1761,38 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
         let mult = 1;
         let bonusCapPts = Infinity;
         let catCapPts = Infinity;
-        let route = 'Pay Direct on DCB';
+        let route = 'Pay by card';
 
         if (!isForeign && !isDcc && cat === 'dining' && tx.isWeekend) {
           mult = 2;
-          route = 'Swipe Direct · Weekend 2X Dining';
+          route = 'Pay by card · weekend 2X';
           res.statusBadges.push({ type: 'success', label: 'Weekend 2X (6.67%)' });
-          res.reasons.push('Sat–Sun standalone restaurants (MCC 5812–5814, min ₹150) earn 10 pts per ₹150.');
+          res.reasons.push('Weekend restaurant spend earns 10 pts per ₹150.');
         } else if (cat === 'flights' && !isForeign) {
           mult = 5;
           bonusCapPts = 10000;
-          route = 'HDFC SmartBuy Flights (5X)';
+          route = 'Book on SmartBuy (5X)';
           res.statusBadges.push({ type: 'success', label: 'SmartBuy 5X' });
-          res.reasons.push('SmartBuy flights earn 5X (16.67%), bonus capped at 10,000 pts/month.');
+          res.reasons.push('SmartBuy flights earn 5X (16.67%). Bonus up to 10,000 pts a month.');
         } else if (cat === 'hotels' && !isForeign) {
           mult = 10;
           bonusCapPts = 10000;
-          route = 'HDFC SmartBuy Hotels (10X)';
+          route = 'Book on SmartBuy (10X)';
           res.statusBadges.push({ type: 'success', label: 'SmartBuy 10X' });
-          res.reasons.push('SmartBuy hotels earn 10X (33.33%), bonus capped at 10,000 pts/month.');
+          res.reasons.push('SmartBuy hotels earn 10X (33.33%). Bonus up to 10,000 pts a month.');
         } else if (cat === 'bus' && !isForeign) {
           mult = 5;
           bonusCapPts = 10000;
-          route = 'SmartBuy redBus / AbhiBus (5X)';
+          route = 'Book on SmartBuy (5X)';
           res.statusBadges.push({ type: 'success', label: 'SmartBuy 5X' });
-          res.reasons.push('SmartBuy bus tickets earn 5X until 31 Dec 2026. Compare fare vs direct.');
+          res.reasons.push('SmartBuy bus tickets earn 5X. Check the fare is the same as direct.');
         } else if (cat === 'vouchers' || (cat === 'food_delivery' && tx.foodUseVoucher)) {
           const brandId = cat === 'food_delivery' ? 'swiggy' : (tx.voucherBrand || 'swiggy');
           const brand = VOUCHER_BRANDS.find(b => b.id === brandId) || VOUCHER_BRANDS[0];
           mult = brand.dcbMult;
           bonusCapPts = 3000;
           res.warnings.push('Since 1 Jul 2026 SmartBuy brand-voucher bonus is capped at 3,000 pts/month across all brands (news reports; HDFC terms page not readable). Above that, vouchers earn base 3.33%.');
-          route = `SmartBuy Gyftr (${brand.label}) → Accelerated Rewards`;
+          route = `SmartBuy voucher · pick Accelerated Rewards`;
           if (brand.dcbFeePct > 0) {
             res.feeInr += amt * (brand.dcbFeePct / 100);
             res.feeLabel = `${brand.dcbFeePct}% SmartBuy processing fee`;
@@ -1711,18 +1800,18 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
           res.statusBadges.push({ type: 'success', label: `SmartBuy ${mult}X` });
           res.reasons.push(`Select "Accelerated Rewards" (not Insta Deal) on SmartBuy for ${brand.label}.`);
           if (brand.id === 'swiggy' && amt > 10000) {
-            res.warnings.push('SmartBuy Swiggy voucher order limit is ₹10,000.');
+            res.warnings.push('SmartBuy Swiggy vouchers max out at ₹10,000 per order.');
           }
         } else if (cat === 'utilities' || cat === 'grocery') {
           catCapPts = 2000;
-          res.warnings.push('DCB caps utilities, telecom & grocery at 2,000 pts/month (₹60,000 spend).');
+          res.warnings.push('DCB gives at most 2,000 pts a month on bills and grocery (₹60,000 spend).');
         } else if (cat === 'insurance') {
           catCapPts = 5000;
-          res.warnings.push('DCB caps insurance at 5,000 pts/month (₹1.5L spend).');
+          res.warnings.push('DCB gives at most 5,000 pts a month on insurance (₹1.5L spend).');
         } else if (cat === 'education') {
-          res.warnings.push('Education earns on DCB only when paid directly to the institution (CRED/Cheq/MobiKwik excluded).');
+          res.warnings.push('Education earns only when paid to the school directly, not via CRED, Cheq or MobiKwik.');
         } else if (cat === 'jewellery') {
-          res.reasons.push('Jewellery (MCC 5944) earns full 3.33% base points on DCB.');
+          res.reasons.push('Jewellery earns the full 3.33% on DCB.');
         }
 
         const basePts = floorSlab(amt, 150) * 5;
@@ -1738,7 +1827,7 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
           res.statusBadges.push({ type: 'warning', label: `${fmt(bonusCapPts)}/mo SmartBuy cap` });
         }
         if (amt < 150) {
-          res.warnings.push('Below ₹150 slab: DCB floors per ₹150 and earns 0 points on spends under ₹150.');
+          res.warnings.push('DCB earns per ₹150, so under ₹150 earns nothing.');
         }
 
         res.route = route;
@@ -1764,17 +1853,17 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
       if (isForeign) {
         res.feeInr += amt * 0.0117;
         res.feeLabel = '0.99% + GST (1.17%) forex markup';
-        res.statusBadges.push({ type: 'success', label: '0.99% Forex' });
-        res.reasons.push('Lowest forex markup (0.99% + GST) and earns full 3 pts/₹100 abroad.');
+        res.statusBadges.push({ type: 'success', label: '0.99% forex' });
+        res.reasons.push('Lowest forex fee (0.99% + GST) and full 3 pts per ₹100 abroad.');
       } else if (isDcc) {
-        res.statusBadges.push({ type: 'success', label: '₹0 DCC Fee' });
-        res.reasons.push('HSBC charges no DCC fee (still choose local currency whenever offered to skip merchant spreads).');
+        res.statusBadges.push({ type: 'success', label: 'No rupee-billing fee' });
+        res.reasons.push('HSBC adds no fee for rupee billing abroad, but local currency still gets a better rate.');
       }
 
       if (cat === 'fuel') {
         res.excluded = true;
         res.statusBadges.push({ type: 'danger', label: 'Excluded (0 pts)' });
-        res.warnings.push('Fuel is the only permanently excluded category on HSBC Premier.');
+        res.warnings.push('Fuel earns nothing on Premier.');
         return finalize(res, amt);
       }
 
@@ -1786,32 +1875,28 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
         const pts = Math.round(eligible * 0.03);
         res.points = pts;
         res.grossValueInr = pts * ptVal;
-        res.route = 'Pay Direct · Shared ₹1L/mo Bucket';
+        res.route = 'Pay by card · counts toward ₹1L';
 
         if (cat === 'rent') {
           res.feeInr += amt * 0.0118;
           res.feeLabel = '1% + GST HSBC rent fee';
-          res.warnings.push('HSBC charges 1% + GST bank fee on rent (plus any platform convenience fee).');
+          res.warnings.push('HSBC adds 1% + GST on rent.');
         } else if (cat === 'wallet') {
-          res.feeInr += amt * 0.025;
-          res.feeLabel = '~2.5% typical wallet load fee (Airtel 2.18% / CRED 3%)';
-          res.warnings.push('HSBC charges ₹0 wallet fee and earns in the ₹1L bucket, but the wallet app charges ~2.2–3%. Net-positive only on transfers.');
-        } else if (cat === 'tax') {
-          res.warnings.push('Subtract any tax portal card convenience fee from the return shown.');
+          res.warnings.push('HSBC adds no wallet fee. Enter the wallet app\'s fee above.');
         }
 
         if (left <= 0) {
           res.capHit = true;
-          res.statusBadges.push({ type: 'danger', label: '₹1L Bucket Full (0 pts)' });
-          res.warnings.push('Your ₹1L/month shared bucket (rent, tax, utilities, insurance, jewellery, education, wallets) is full.');
+          res.statusBadges.push({ type: 'danger', label: '₹1L limit used (0 pts)' });
+          res.warnings.push('Your ₹1 lakh monthly limit is used up.');
         } else if (amt > left) {
           res.capHit = true;
           res.statusBadges.push({ type: 'warning', label: `Partial Cap: ₹${fmt(left)} left` });
           res.reasons.push(`Only ₹${fmt(eligible)} earns 3 pts/₹100; remaining ₹${fmt(amt - eligible)} earns 0.`);
-          res.warnings.push(`Only ₹${fmt(left)} left in HSBC Premier's ₹1L/mo bucket—split the rest to next month or another card.`);
+          res.warnings.push(`Only ₹${fmt(left)} left in Premier's monthly limit. Put the rest on another card or next month.`);
         } else {
-          res.statusBadges.push({ type: 'info', label: `₹${fmt(left)} left in ₹1L bucket` });
-          res.reasons.push(`Earns 3 pts/₹100 inside the shared ₹1L/mo bucket${isTransfer ? ' (~6.6% via Accor 1:1)' : ''}.`);
+          res.statusBadges.push({ type: 'info', label: `₹${fmt(left)} of ₹1L left` });
+          res.reasons.push(`3 pts per ₹100, within the ₹1 lakh monthly limit.`);
         }
         return finalize(res, amt);
       }
@@ -1825,7 +1910,7 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
         const feePerLeg = tx.flightType === 'intl' ? 700 : 300;
         const hopperFee = legs * feePerLeg;
 
-        res.route = 'HSBC Hopper · 18 pts/₹100';
+        res.route = 'Book on Hopper (18 pts per ₹100)';
         res.points = totalPts;
         res.grossValueInr = totalPts * ptVal;
         res.feeInr += hopperFee;
@@ -1833,10 +1918,9 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
         res.statusBadges.push({ type: 'success', label: 'Hopper 18 pts/₹100' });
         if (rawBonus > 18000) {
           res.capHit = true;
-          res.statusBadges.push({ type: 'warning', label: '18k/mo Hopper Cap' });
+          res.statusBadges.push({ type: 'warning', label: '18k/mo Hopper limit' });
         }
-        res.reasons.push(`Earns 18 pts/₹100 on Hopper flights${isTransfer ? ' (~₹2.2/pt via Accor 1:1)' : ' (₹1/pt on portal)'}. Verify Hopper fare matches airline direct.`);
-        res.warnings.push('HSBC offer page says Hopper 6x flights / 12x hotels expires 31 Dec 2026. Re-check in the HSBC app after that.');
+        res.reasons.push(`Earns 18 pts/₹100 on Hopper flights${isTransfer ? ' (~₹2.2/pt via Accor 1:1)' : ' (₹1/pt on portal)'}. Check the fare matches the airline's.`);
         return finalize(res, amt);
       }
 
@@ -1846,26 +1930,25 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
         const bonusPts = Math.min(rawBonus, 18000);
         const totalPts = Math.round(basePts + bonusPts);
 
-        res.route = 'HSBC Hopper · 36 pts/₹100';
+        res.route = 'Book on Hopper (36 pts per ₹100)';
         res.points = totalPts;
         res.grossValueInr = totalPts * ptVal;
         res.statusBadges.push({ type: 'success', label: 'Hopper 36 pts/₹100' });
         if (rawBonus > 18000) {
           res.capHit = true;
-          res.statusBadges.push({ type: 'warning', label: '18k/mo Hopper Cap' });
+          res.statusBadges.push({ type: 'warning', label: '18k/mo Hopper limit' });
         }
-        res.reasons.push('Earns 36 pts/₹100 on Hopper hotels (bonus capped at 18,000 pts/month).');
-        res.warnings.push('HSBC offer page says Hopper 6x flights / 12x hotels expires 31 Dec 2026. Re-check in the HSBC app after that.');
+        res.reasons.push('36 pts per ₹100 on Hopper hotels. Bonus up to 18,000 pts a month.');
         return finalize(res, amt);
       }
 
       const pts = Math.round(amt * 0.03);
       res.points = pts;
       res.grossValueInr = pts * ptVal;
-      res.route = isForeign ? 'Pay in Local Currency on Premier' : 'Pay Direct on HSBC Premier';
-      res.statusBadges.push({ type: 'info', label: 'No Rounding Loss' });
+      res.route = isForeign ? 'Pay in local currency' : 'Pay by card';
+      res.statusBadges.push({ type: 'info', label: 'No rounding loss' });
       if (res.reasons.length === 0) {
-        res.reasons.push(`Earns 3 pts/₹100 with remainder carried forward (${isTransfer ? '~6.6% via Accor 1:1' : '3% at ₹1/pt'}).`);
+        res.reasons.push(`3 pts per ₹100. Leftover rupees carry over, so nothing is lost to rounding.`);
       }
       return finalize(res, amt);
     }
@@ -1881,7 +1964,7 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
       } else if (isDcc) {
         res.feeInr += amt * 0.0236;
         res.feeLabel = '2% + GST (2.36%) DCC fee';
-        res.warnings.push('ICICI EPM charges 2% + GST DCC fee on foreign merchants billing in INR.');
+        res.warnings.push('ICICI adds 2% + GST when a foreign site charges in rupees.');
       }
 
       if (['fuel', 'rent', 'tax', 'wallet'].includes(cat)) {
@@ -1890,9 +1973,9 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
         if (cat === 'rent') {
           res.feeInr += amt * 0.0118;
           res.feeLabel = '1% + GST ICICI rent fee';
-          res.warnings.push('Rent earns 0 points on EPM and attracts 1% + GST ICICI bank fee.');
+          res.warnings.push('Rent earns no points on EPM and ICICI adds 1% + GST.');
         } else {
-          res.warnings.push(`${catObj.label} is excluded on ICICI EPM (0 points).`);
+          res.warnings.push(`${catObj.label} earns nothing on EPM.`);
         }
         return finalize(res, amt);
       }
@@ -1900,50 +1983,50 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
       let mult = 1;
       let bonusCap = Infinity;
       let catCap = Infinity;
-      let route = 'Pay Direct on ICICI EPM';
+      let route = 'Pay by card';
 
       if (cat === 'bus' && !isForeign) {
         mult = 6;
         bonusCap = 18000;
-        route = 'ICICI iShop Bus (6X)';
+        route = 'Book on iShop (6X)';
         res.statusBadges.push({ type: 'success', label: 'iShop 6X (~18%)' });
-        res.reasons.push('iShop bus tickets earn 6X (~18%), beating SmartBuy 5X when DCB milestone is done.');
+        res.reasons.push('iShop bus tickets earn 6X (about 18%).');
       } else if (cat === 'hotels' && !isForeign) {
         mult = 12;
         bonusCap = 18000;
-        route = 'ICICI iShop Hotels (12X)';
+        route = 'Book on iShop (12X)';
         res.statusBadges.push({ type: 'success', label: 'iShop 12X (~36%)' });
-        res.reasons.push('iShop hotels earn 12X (bonus capped at 18,000 pts/month).');
+        res.reasons.push('iShop hotels earn 12X. Bonus up to 18,000 pts a month.');
       } else if (cat === 'flights' && !isForeign) {
         mult = 6;
         bonusCap = 18000;
-        route = 'ICICI iShop Flights (6X)';
+        route = 'Book on iShop (6X)';
         res.statusBadges.push({ type: 'success', label: 'iShop 6X (~18%)' });
-        res.reasons.push('iShop flights earn 6X (bonus capped at 18,000 pts/month).');
+        res.reasons.push('iShop flights earn 6X. Bonus up to 18,000 pts a month.');
       } else if (cat === 'vouchers' || (cat === 'food_delivery' && tx.foodUseVoucher)) {
         const brandId = cat === 'food_delivery' ? 'swiggy' : (tx.voucherBrand || 'swiggy');
         const brand = VOUCHER_BRANDS.find(b => b.id === brandId) || VOUCHER_BRANDS[0];
         mult = brand.epmMult;
         bonusCap = 18000;
-        route = mult > 1 ? `ICICI iShop (${brand.label} · up to 6X)` : `ICICI iShop (${brand.label} · base points)`;
+        route = mult > 1 ? `iShop voucher (up to 6X)` : `iShop voucher (base points)`;
         if (brand.epmFeePct > 0) {
           res.feeInr += amt * (brand.epmFeePct / 100);
           res.feeLabel = `~${brand.epmFeePct}% iShop processing fee`;
         }
         if (mult > 1) res.statusBadges.push({ type: 'success', label: 'iShop up to 6X' });
         if (brand.id === 'swiggy' || brand.id === 'amazon') {
-          res.statusBadges.push({ type: 'warning', label: 'Verify iShop Rate' });
+          res.statusBadges.push({ type: 'warning', label: 'Check iShop rate' });
           res.warnings.push(`${brand.label} vouchers reportedly lost 6X on iShop in Jan 2026 (user report). Treated as base points; check iShop before buying.`);
         }
-        res.reasons.push(`iShop vouchers earn up to 6X (~18% before fee). Confirm ${brand.label} stock & fee at checkout.`);
+        res.reasons.push(`iShop vouchers earn up to 6X (about 18% before fee). Check ${brand.label} stock and fee.`);
       } else if (['grocery', 'utilities', 'education'].includes(cat)) {
         catCap = 1000;
-        res.warnings.push('EPM caps grocery, utilities & education at 1,000 pts/statement (₹33,333 spend).');
+        res.warnings.push('EPM gives at most 1,000 pts per statement on grocery, bills and education.');
       } else if (cat === 'insurance') {
         catCap = 5000;
-        res.warnings.push('EPM caps insurance at 5,000 pts/statement.');
+        res.warnings.push('EPM gives at most 5,000 pts per statement on insurance.');
       } else if (cat === 'jewellery') {
-        res.reasons.push('Jewellery (MCC 5944) earns ~3% on EPM (6 pts per ₹200).');
+        res.reasons.push('Jewellery earns about 3% on EPM.');
       }
 
       const basePts = floorSlab(amt, 200) * 6;
@@ -1956,10 +2039,10 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
         res.statusBadges.push({ type: 'warning', label: `Cap Hit (${fmt(catCap)} pts/cycle)` });
       } else if (rawBonus > bonusCap) {
         res.capHit = true;
-        res.statusBadges.push({ type: 'warning', label: '18k/mo iShop Cap' });
+        res.statusBadges.push({ type: 'warning', label: '18k/mo iShop limit' });
       }
       if (amt < 200) {
-        res.warnings.push('Below ₹200 slab: EPM floors per ₹200 and earns 0 points under ₹200.');
+        res.warnings.push('EPM earns per ₹200, so under ₹200 earns nothing.');
       }
 
       res.route = route;
@@ -1971,7 +2054,7 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
         res.statusBadges.push({ type: 'info', label: `₹8L Milestone +${ms.pct}%` });
         res.reasons.push(ms.note);
       } else if (res.reasons.length === 0) {
-        res.reasons.push(`Earns 6 pts per ₹200 slab (~${round2((totalPts / amt) * 100)}%).`);
+        res.reasons.push(`6 pts per ₹200 (about ${round2((totalPts / amt) * 100)}%).`);
       }
       return finalize(res, amt);
     }
@@ -1988,17 +2071,17 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
       if (['rent', 'tax', 'insurance', 'education', 'wallet', 'jewellery'].includes(cat)) {
         res.excluded = true;
         res.statusBadges.push({ type: 'danger', label: 'Excluded (0%)' });
-        res.warnings.push(`${catObj.label} earns 0% cashback on HSBC Live+.`);
+        res.warnings.push(`${catObj.label} earns nothing on Live+.`);
         return finalize(res, amt);
       }
 
       if (cat === 'fuel') {
         const cb = Math.min(250, Math.round(amt * 0.015));
-        res.route = 'Tap Contactless at Pump (up to ₹250/qtr)';
+        res.route = 'Tap to pay at the pump';
         res.points = cb;
         res.grossValueInr = cb;
-        res.statusBadges.push({ type: 'info', label: 'Contactless Fuel ₹250/qtr' });
-        res.reasons.push('HSBC Live+ gives contactless fuel cashback up to ₹250 per quarter.');
+        res.statusBadges.push({ type: 'info', label: 'Fuel ₹250/quarter' });
+        res.reasons.push('Live+ gives up to ₹250 a quarter back on tap-to-pay fuel.');
         return finalize(res, amt);
       }
 
@@ -2012,24 +2095,24 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
 
         res.points = cb;
         res.grossValueInr = cb;
-        res.route = left > 0 ? 'Pay Direct on HSBC Live+ (10% CB)' : 'Pay Direct on Live+ (1.5% — Cap Used)';
+        res.route = left > 0 ? 'Pay by card (10% back)' : 'Pay by card (1.5%, 10% used up)';
 
         if (cat === 'shopping') {
-          res.warnings.push('HSBC Live+ guide: Amazon, Flipkart & Myntra earn 1.5%, not 10%. Use Brand Vouchers for those.');
+          res.warnings.push('Amazon, Flipkart and Myntra earn 1.5% on Live+, not 10%. Try Brand Vouchers.');
         }
 
         if (left <= 0) {
           res.capHit = true;
-          res.statusBadges.push({ type: 'warning', label: '₹1,200/mo Cap Hit → 1.5%' });
+          res.statusBadges.push({ type: 'warning', label: 'Limit used, 1.5%' });
           res.reasons.push('10% monthly cap (₹12,000 spend) is already used; earns 1.5% unlimited cashback.');
         } else if (amt > left) {
           res.capHit = true;
           res.statusBadges.push({ type: 'warning', label: `₹${fmt(left)} @ 10%, rest 1.5%` });
           res.reasons.push(`First ₹${fmt(tenEligible)} earns 10% cashback; remaining ₹${fmt(remainder)} earns 1.5%.`);
-          res.warnings.push(`Only ₹${fmt(left)} of Live+ 10% cap left this month—consider splitting overflow onto DCB or Premier.`);
+          res.warnings.push(`Only ₹${fmt(left)} of Live+ 10% left this month. Put the rest on DCB or Premier.`);
         } else {
-          res.statusBadges.push({ type: 'success', label: '10% Cashback' });
-          res.reasons.push(`Straight 10% cashback (₹${fmt(left)} of ₹12,000 monthly cap left).`);
+          res.statusBadges.push({ type: 'success', label: '10% back' });
+          res.reasons.push(`10% back. ₹${fmt(left)} of ₹12,000 left this month.`);
         }
         return finalize(res, amt);
       }
@@ -2037,8 +2120,8 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
       const cb = round2(amt * 0.015);
       res.points = cb;
       res.grossValueInr = cb;
-      res.route = 'Pay Direct on HSBC Live+ (1.5% CB)';
-      res.reasons.push('Earns flat 1.5% unlimited cashback outside the 10% domestic categories.');
+      res.route = 'Pay by card (1.5% back)';
+      res.reasons.push('1.5% back on everything else.');
       return finalize(res, amt);
     }
 
@@ -2067,7 +2150,7 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
           res.feeInr += amt * 0.0118;
           res.feeLabel = '1% + GST Axis rent fee';
         }
-        res.warnings.push(`Axis Atlas excludes ${catObj.label} (${catObj.mcc}) completely—earns 0 EDGE Miles.`);
+        res.warnings.push(`${catObj.label} earns nothing on Atlas.`);
         res.avoid = true;
         return finalize(res, amt);
       }
@@ -2080,18 +2163,18 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
 
       res.points = miles;
       res.grossValueInr = miles * ptVal;
-      res.route = isTravel ? 'Travel EDGE Portal (5 EM/₹100)' : 'Pay Direct on Axis Atlas';
+      res.route = isTravel ? 'Book on Travel EDGE (5X)' : 'Pay by card';
 
       if (post2027) {
-        res.statusBadges.push({ type: 'danger', label: 'Jan 2027 Devalued (2:1)' });
-        res.warnings.push('From 1 Jan 2027: Group A (Air India, KrisFlyer, Accor) drops from 1:2 to 2:1 (cut 75%), Group B to 1:1. Fee doubles to ₹10k+GST from Jul 2027.');
+        res.statusBadges.push({ type: 'danger', label: 'Cut to 2:1 from Jan 2027' });
+        res.warnings.push('From 1 Jan 2027, Air India, KrisFlyer and Accor transfers drop from 1:2 to 2:1. Fee goes to ₹10k + GST from Jul 2027.');
         res.avoid = !isTravel;
       } else if (groupACapUsed) {
-        res.statusBadges.push({ type: 'warning', label: 'Group A 30k Cap Used' });
-        res.warnings.push('Your 30,000 EM Group A yearly cap is used up, dropping value to ₹1/EM unless transferring to a Group B partner before 31 Dec.');
+        res.statusBadges.push({ type: 'warning', label: '30k transfer limit used' });
+        res.warnings.push('Your 30,000-mile yearly transfer limit is used up, so miles are worth ₹1 each.');
       } else {
-        res.statusBadges.push({ type: 'success', label: 'Pre-2027 1:2 Active' });
-        res.warnings.push('Move EDGE Miles before 31 Dec 2026 before the 1:2 → 2:1 cut takes effect.');
+        res.statusBadges.push({ type: 'success', label: 'Old 1:2 rate' });
+        res.warnings.push('Move your EDGE Miles before 31 Dec 2026.');
       }
 
       if (isTravel) {
@@ -2125,25 +2208,25 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
       }
 
       let mult = 1;
-      let route = 'Pay Direct on Regalia Gold';
+      let route = 'Pay by card';
       if (!isForeign && ['flights', 'hotels', 'vouchers'].includes(cat)) {
         mult = 5;
-        route = 'HDFC SmartBuy (5X Regalia Gold)';
+        route = 'Book on SmartBuy (5X)';
         if (cat === 'vouchers' && ['flipkart', 'amazon'].includes(tx.voucherBrand)) {
           res.feeInr += amt * 0.0295;
           res.feeLabel = '2.95% SmartBuy voucher fee';
         }
       }
-      let pts = floorSlab(amt, 150) * 4 * mult;
+      let pts = floorSlab(amt, 200) * 5 * mult;
       if (cat === 'insurance' && pts > 2000) {
         pts = 2000;
         res.capHit = true;
-        res.statusBadges.push({ type: 'warning', label: '2k/mo Insurance Cap' });
+        res.statusBadges.push({ type: 'warning', label: '2k/mo insurance limit' });
       }
       res.route = route;
       res.points = pts;
       res.grossValueInr = pts * ptVal;
-      res.reasons.push(`Earns 4 RP/₹150 (${mult > 1 ? mult + 'X on SmartBuy, ' : ''}valued at ₹${ptVal}/pt—lower ceiling than DCB).`);
+      res.reasons.push(`5 pts per ₹200${mult > 1 ? ' (' + mult + 'X on SmartBuy)' : ''}. Points are worth less than DCB's.`);
       return finalize(res, amt);
     }
 
@@ -2159,7 +2242,7 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
       if (['rent', 'utilities', 'tax', 'insurance', 'education', 'fuel', 'jewellery', 'wallet'].includes(cat)) {
         res.excluded = true;
         res.statusBadges.push({ type: 'danger', label: 'Excluded (0 pts)' });
-        res.warnings.push('HSBC TravelOne excludes rent, utilities, tax, insurance, education, fuel, jewellery & wallets.');
+        res.warnings.push('TravelOne earns nothing on rent, bills, tax, insurance, education, fuel, jewellery or wallets.');
         return finalize(res, amt);
       }
 
@@ -2170,21 +2253,21 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
         const feePerLeg = tx.flightType === 'intl' ? 700 : 300;
         const hopperFee = legs * feePerLeg;
 
-        res.route = 'HSBC Hopper · 16 pts/₹100';
+        res.route = 'Book on Hopper (16 pts per ₹100)';
         res.points = Math.round(basePts + bonusPts);
         res.grossValueInr = res.points * ptVal;
         res.feeInr += hopperFee;
         res.feeLabel = `₹${fmt(hopperFee)} Hopper fee`;
         res.statusBadges.push({ type: 'success', label: 'Hopper 16 pts/₹100' });
-        res.reasons.push('Earns 16 pts/₹100 on Hopper flights (1:1 Accor/Air India).');
+        res.reasons.push('16 pts per ₹100 on Hopper flights.');
         return finalize(res, amt);
       }
 
       const rate = (isForeign || cat === 'flights' || cat === 'hotels') ? 4 : 2;
       res.points = Math.round(amt * (rate / 100));
       res.grossValueInr = res.points * ptVal;
-      res.route = isForeign ? 'Foreign Spend (4 pts/₹100)' : (rate === 4 ? 'Direct Airline / Travel (4 pts/₹100)' : 'Pay Direct on TravelOne');
-      res.reasons.push(`Earns ${rate} pts/₹100 (${isTransfer ? '1:1 Accor ~₹2.2/pt' : '₹1/pt on portal'}).`);
+      res.route = isForeign ? 'Pay in local currency (4 pts per ₹100)' : (rate === 4 ? 'Pay the airline (4 pts per ₹100)' : 'Pay by card');
+      res.reasons.push(`${rate} pts per ₹100.`);
       return finalize(res, amt);
     }
 
@@ -2197,8 +2280,8 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
         res.excluded = true;
         res.feeInr += amt * 0.0236;
         res.feeLabel = '2% + GST forex markup';
-        res.statusBadges.push({ type: 'danger', label: '0% on Forex' });
-        res.warnings.push('Kotak Air+ earns 0 miles on international spend.');
+        res.statusBadges.push({ type: 'danger', label: 'Nothing on forex' });
+        res.warnings.push('Kotak Air+ earns nothing on foreign spend.');
         res.avoid = true;
         return finalize(res, amt);
       }
@@ -2206,7 +2289,7 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
       if (['rent', 'utilities', 'insurance', 'education', 'tax', 'fuel', 'wallet'].includes(cat)) {
         res.excluded = true;
         res.statusBadges.push({ type: 'danger', label: 'Excluded (0 miles)' });
-        res.warnings.push(`${catObj.label} is excluded on Kotak Air+.`);
+        res.warnings.push(`${catObj.label} earns nothing on Kotak Air+.`);
         return finalize(res, amt);
       }
 
@@ -2215,8 +2298,8 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
       const bonusMiles = isPortalTravel ? Math.min(floorSlab(amt, 100) * 3, 15000) : 0;
       res.points = baseMiles + bonusMiles;
       res.grossValueInr = res.points * ptVal;
-      res.route = isPortalTravel ? 'Kotak Unbox Portal (5 miles/₹100)' : 'Pay Direct on Kotak Air+';
-      res.reasons.push(`Earns ${isPortalTravel ? 5 : 2} miles/₹100 (2:1 transfers to Air India/Accor ≈ ${round2((res.grossValueInr / amt) * 100)}%).`);
+      res.route = isPortalTravel ? 'Book on Unbox (5X)' : 'Pay by card';
+      res.reasons.push(`${isPortalTravel ? 5 : 2} miles per ₹100.`);
       return finalize(res, amt);
     }
 
@@ -2225,15 +2308,24 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
 
   function routeTransaction(selectedCardIds, tx, trackers) {
     const results = selectedCardIds
-      .map(id => evaluateCard(id, tx, trackers))
+      .map(id => {
+        const lo = evaluateCard(id, { ...tx, valuation: 'portal' }, trackers);
+        const hi = evaluateCard(id, { ...tx, valuation: 'transfer' }, trackers);
+        lo.netHigh = Math.max(hi.netValueInr, lo.netValueInr);
+        lo.returnHigh = Math.max(hi.netReturnPct, lo.netReturnPct);
+        lo.pointValueHigh = Math.max(hi.pointValueInr || 0, lo.pointValueInr || 0);
+        lo.avoid = lo.avoid && hi.avoid;
+        return lo;
+      })
       .sort((a, b) => {
+        if (b.netHigh !== a.netHigh) return b.netHigh - a.netHigh;
         if (b.netValueInr !== a.netValueInr) return b.netValueInr - a.netValueInr;
         if (a.excluded !== b.excluded) return a.excluded ? 1 : -1;
         return b.grossValueInr - a.grossValueInr;
       });
 
     const best = results[0] || null;
-    const fallbackToBank = !best || best.netValueInr <= 0 || (tx.paymentMode === 'upi' && best.avoid);
+    const fallbackToBank = !best || best.netHigh <= 0 || (tx.paymentMode === 'upi' && best.avoid);
 
     return {
       best,
@@ -2271,7 +2363,8 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
         flightTrip: body.dataset.flightTrip || 'oneway',
         isWeekend: $('#opt-weekend').checked,
         foodUseVoucher: $('#opt-food-voucher').checked,
-        amount: digits($('#amount-input').value)
+        amount: digits($('#amount-input').value),
+        platformFeePct: Math.min(20, Math.max(0, parseFloat($('#fee-input').value) || 0))
       },
       trackers
     };
@@ -2327,7 +2420,28 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
     });
     if (!radios.some(b => b.tabIndex === 0) && radios[0]) radios[0].tabIndex = 0;
     body.dataset[camel(groupName)] = value;
+    if (groupName === 'category') {
+      $('#fee-help').textContent = FEE_HINTS[value] || FEE_HINTS.other;
+      $('#category-summary').textContent = (CATEGORIES.find(c => c.id === value) || {}).label || value;
+      if (!silent) { setFee(0, true); collapseStep('category', true); }
+    }
     if (!silent) onStateChange(groupName);
+  }
+
+  function collapseStep(key, on) {
+    const step = $(`.step--${key}`);
+    if (key === 'amount') {
+      const n = digits($('#amount-input').value);
+      if (on && !n) return;
+      $('#amount-summary').textContent = `₹${fmt(n)}`;
+    }
+    step.dataset.collapsed = String(on);
+  }
+
+  function setFee(pct, silent) {
+    $('#fee-input').value = pct ? String(pct) : '';
+    $$('#fee-presets [data-fee]').forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.fee) === pct)));
+    if (!silent) onStateChange('fee');
   }
 
   function setView(view) {
@@ -2412,6 +2526,16 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
     if (num && document.activeElement !== num) num.value = fmt(val);
   }
 
+  const FEE_HINTS = {
+    tax: 'Tax sites often add a card fee. Check the payment page.',
+    rent: 'Rent apps show their fee before you pay. Bank rent fees are already counted.',
+    wallet: 'Wallet apps charge a fee for credit cards. Check the top-up screen.',
+    utilities: 'Some billers add a card fee.',
+    education: 'Fee sites often add a card fee.',
+    insurance: 'Some insurers add a card fee.',
+    other: 'Leave at None unless the site adds a fee for paying by card'
+  };
+
   function setAmount(n, silent) {
     const input = $('#amount-input');
     input.value = n ? fmt(n) : '';
@@ -2429,48 +2553,48 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
     const dcbWrap = $('#trk-wrap-dcb');
     if (dcbRem <= 0) {
       dcbWrap.dataset.status = 'ok';
-      setBadge($('#trk-dcb-status'), 'success', '₹4L Reached', 'i-check');
-      $('#trk-dcb-hint').innerHTML = 'Quarterly milestone reached—no extra boost left this quarter.';
+      setBadge($('#trk-dcb-status'), 'success', '₹4L reached', 'i-check');
+      $('#trk-dcb-hint').innerHTML = '₹4L reached. No more bonus this quarter.';
     } else if (trackers.dcbChasingMilestone) {
       const pct = round2((10000 / dcbRem) * 100);
       dcbWrap.dataset.status = 'milestone';
       setBadge($('#trk-dcb-status'), 'info', `Milestone +${pct}%`, 'i-flag');
-      $('#trk-dcb-hint').innerHTML = `<span class="num">₹${fmt(dcbRem)}</span> left to ₹4L (+${pct}% marginal boost)`;
+      $('#trk-dcb-hint').innerHTML = `<span class="num">₹${fmt(dcbRem)}</span> left to ₹4L (+${pct}% bonus)`;
     } else {
       dcbWrap.dataset.status = 'ok';
       setBadge($('#trk-dcb-status'), 'muted', 'Not chasing', null);
-      $('#trk-dcb-hint').innerHTML = `<span class="num">₹${fmt(dcbRem)}</span> left—toggle on if you'll hit ₹4L`;
+      $('#trk-dcb-hint').innerHTML = `<span class="num">₹${fmt(dcbRem)}</span> left. Turn on if you'll reach ₹4L`;
     }
 
     const premLeft = Math.max(0, 100000 - (trackers.premierBucketUsed || 0));
     const premWrap = $('#trk-wrap-premier');
     if (premLeft <= 0) {
       premWrap.dataset.status = 'cap';
-      setBadge($('#trk-premier-status'), 'danger', 'Bucket Full', 'i-ban');
-      $('#trk-premier-hint').innerHTML = '<span class="num">₹0</span> left—special categories earn 0 until next month';
+      setBadge($('#trk-premier-status'), 'danger', 'Limit used', 'i-ban');
+      $('#trk-premier-hint').innerHTML = '<span class="num">₹0</span> left. These earn nothing until next month';
     } else if (premLeft <= 20000) {
       premWrap.dataset.status = 'near';
-      setBadge($('#trk-premier-status'), 'warning', 'Near Cap', 'i-alert');
-      $('#trk-premier-hint').innerHTML = `<span class="num">₹${fmt(premLeft)}</span> left in the ₹1L shared bucket`;
+      setBadge($('#trk-premier-status'), 'warning', 'Almost used', 'i-alert');
+      $('#trk-premier-hint').innerHTML = `<span class="num">₹${fmt(premLeft)}</span> left of ₹1 lakh this month`;
     } else {
       premWrap.dataset.status = 'ok';
-      setBadge($('#trk-premier-status'), 'success', 'Room Left', null);
-      $('#trk-premier-hint').innerHTML = `<span class="num">₹${fmt(premLeft)}</span> left in the ₹1L shared bucket`;
+      setBadge($('#trk-premier-status'), 'success', 'Room left', null);
+      $('#trk-premier-hint').innerHTML = `<span class="num">₹${fmt(premLeft)}</span> left of ₹1 lakh this month`;
     }
 
     const liveLeft = Math.max(0, 12000 - (trackers.livePlusCapUsed || 0));
     const liveWrap = $('#trk-wrap-liveplus');
     if (liveLeft <= 0) {
       liveWrap.dataset.status = 'cap';
-      setBadge($('#trk-liveplus-status'), 'danger', 'Cap Hit → 1.5%', 'i-alert');
+      setBadge($('#trk-liveplus-status'), 'danger', 'Used up, now 1.5%', 'i-alert');
       $('#trk-liveplus-hint').innerHTML = '<span class="num">₹0</span> of 10% spend left this month';
     } else if (liveLeft <= 3000) {
       liveWrap.dataset.status = 'near';
-      setBadge($('#trk-liveplus-status'), 'warning', 'Near Cap', 'i-alert');
+      setBadge($('#trk-liveplus-status'), 'warning', 'Almost used', 'i-alert');
       $('#trk-liveplus-hint').innerHTML = `<span class="num">₹${fmt(liveLeft)}</span> left (₹${fmt(liveLeft * 0.1)} cashback left)`;
     } else {
       liveWrap.dataset.status = 'ok';
-      setBadge($('#trk-liveplus-status'), 'success', '10% Active', null);
+      setBadge($('#trk-liveplus-status'), 'success', '10% on', null);
       $('#trk-liveplus-hint').innerHTML = `<span class="num">₹${fmt(liveLeft)}</span> of 10% spend left (₹${fmt(liveLeft * 0.1)} CB)`;
     }
 
@@ -2478,13 +2602,13 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
     const epmWrap = $('#trk-wrap-epm');
     if (epmRem <= 0) {
       epmWrap.dataset.status = 'ok';
-      setBadge($('#trk-epm-status'), 'success', '₹8L Reached', 'i-check');
-      $('#trk-epm-hint').innerHTML = '₹8L yearly milestone hit (₹6,000 EaseMyTrip vouchers).';
+      setBadge($('#trk-epm-status'), 'success', '₹8L reached', 'i-check');
+      $('#trk-epm-hint').innerHTML = '₹8L reached (₹6,000 EaseMyTrip vouchers).';
     } else if (trackers.epmChasingMilestone) {
       const pct = round2((6000 / epmRem) * 100);
       epmWrap.dataset.status = 'milestone';
       setBadge($('#trk-epm-status'), 'info', `Milestone +${pct}%`, 'i-flag');
-      $('#trk-epm-hint').innerHTML = `<span class="num">₹${fmt(epmRem)}</span> to ₹8L (+${pct}% marginal boost)`;
+      $('#trk-epm-hint').innerHTML = `<span class="num">₹${fmt(epmRem)}</span> to ₹8L (+${pct}% bonus)`;
     } else {
       epmWrap.dataset.status = 'ok';
       setBadge($('#trk-epm-status'), 'muted', 'Not chasing', null);
@@ -2494,13 +2618,13 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
     const atlasWrap = $('#trk-wrap-atlas');
     if (trackers.atlasPost2027) {
       atlasWrap.dataset.status = 'cap';
-      setBadge($('#trk-atlas-status'), 'danger', 'Jan 2027 Devalued', 'i-trend-down');
+      setBadge($('#trk-atlas-status'), 'danger', 'Cut from Jan 2027', 'i-trend-down');
     } else if (trackers.atlasGroupACapUsed) {
       atlasWrap.dataset.status = 'near';
-      setBadge($('#trk-atlas-status'), 'warning', 'Group A Cap Full', 'i-alert');
+      setBadge($('#trk-atlas-status'), 'warning', 'Transfer limit used', 'i-alert');
     } else {
       atlasWrap.dataset.status = 'ok';
-      setBadge($('#trk-atlas-status'), 'success', 'Pre-2027 (1:2)', 'i-check');
+      setBadge($('#trk-atlas-status'), 'success', 'Old rate (1:2)', 'i-check');
     }
   }
 
@@ -2568,11 +2692,11 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
       hero.dataset.state = 'empty';
       if (selectedCardIds.length === 0) {
         $('#verdict-empty-title').textContent = 'No cards in your wallet yet';
-        $('#verdict-empty-sub').textContent = 'Tick the cards you hold so we can route your spend.';
+        $('#verdict-empty-sub').textContent = 'Tick the cards you have';
         $('#verdict-empty-cta').hidden = false;
       } else {
         $('#verdict-empty-title').textContent = 'Enter a payment amount';
-        $('#verdict-empty-sub').textContent = 'Type an amount or tap a quick preset to see the best card and portal.';
+        $('#verdict-empty-sub').textContent = 'Type an amount or tap one';
         $('#verdict-empty-cta').hidden = true;
       }
       compareList.innerHTML = '';
@@ -2594,27 +2718,27 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
     if (fallbackToBank) {
       hero.dataset.state = 'fallback';
       $('#verdict-rank-label').textContent = 'Skip cards';
-      $('#verdict-route-label').textContent = tx.paymentMode === 'upi' ? 'Pay via plain Bank UPI' : 'Pay from Bank Account / UPI';
+      $('#verdict-route-label').textContent = tx.paymentMode === 'upi' ? 'Pay by bank UPI' : 'Pay from your bank';
       $('#verdict-card-chip').dataset.card = '';
-      $('#verdict-card-name').textContent = tx.paymentMode === 'upi' ? 'Use Bank Account UPI' : 'No card beats 0% here';
+      $('#verdict-card-name').textContent = tx.paymentMode === 'upi' ? 'Use bank UPI' : 'No card earns here';
       $('#verdict-card-meta').textContent = metaText;
       $('#stat-return').textContent = '0%';
       $('#stat-return-sub').textContent = `of ₹${fmt(tx.amount)}`;
       $('#stat-net').textContent = '₹0';
-      $('#stat-net-sub').textContent = 'no card fee lost';
+      $('#stat-net-sub').textContent = 'no fees';
       $('#stat-points').textContent = '0';
       $('#stat-points-unit').textContent = 'pts';
-      $('#stat-points-sub').textContent = 'excluded or fee-negative';
+      $('#stat-points-sub').textContent = 'no points here';
       $('#verdict-fee-note').hidden = true;
 
       const fallbackReasons = tx.paymentMode === 'upi'
         ? [
-            'None of your Visa, Mastercard or Diners cards link natively to UPI QR.',
-            'Add a RuPay UPI card (HSBC RuPay, Kiwi + Neon, or Axis super.money) in My Wallet to earn on QR shops.'
+            'Your Visa, Mastercard and Diners cards can\'t pay by UPI.',
+            'Add a RuPay card in My Wallet to earn at UPI-only shops.'
           ]
         : [
-            'Every card in your wallet either excludes this category or loses more in bank fees than it earns.',
-            'Paying via bank account / UPI avoids card convenience or forex/rent charges.'
+            'None of your cards earn more than they cost here.',
+            'Pay from your bank to skip the card fees.'
           ];
       fallbackReasons.forEach(r => {
         const li = $('#tpl-why').content.cloneNode(true);
@@ -2623,26 +2747,26 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
       });
 
       $('#peek-card-chip').dataset.card = '';
-      $('#peek-label').textContent = 'Verdict';
-      $('#peek-card-name').textContent = tx.paymentMode === 'upi' ? 'Pay via Bank UPI' : 'Skip cards (0%)';
+      $('#peek-label').textContent = 'Pick';
+      $('#peek-card-name').textContent = tx.paymentMode === 'upi' ? 'Pay by bank UPI' : 'Skip cards';
       $('#peek-return').textContent = '0%';
     } else {
       hero.dataset.state = 'ready';
-      $('#verdict-rank-label').textContent = '#1 Best pick';
+      $('#verdict-rank-label').textContent = `#1 of ${results.length}`;
       $('#verdict-route-label').textContent = best.route;
       $('#verdict-card-chip').dataset.card = best.cardId;
       $('#verdict-card-name').textContent = best.card.name;
       $('#verdict-card-meta').textContent = metaText;
 
-      $('#stat-return').textContent = fmtPct(best.netReturnPct);
+      $('#stat-return').textContent = rangeOf(best.netReturnPct, best.returnHigh, fmtPct);
       $('#stat-return-sub').textContent = best.milestoneValueInr > 0 ? `incl. +${best.milestonePct}% milestone` : `of ₹${fmt(tx.amount)}`;
-      $('#stat-net').textContent = fmtSignedInr(best.netValueInr);
+      $('#stat-net').textContent = rangeOf(best.netValueInr, best.netHigh, fmtSignedInr);
       $('#stat-net-sub').textContent = best.feeInr > 0 ? `after ₹${fmt(best.feeInr)} fee` : 'after ₹0 fees';
       $('#stat-points').textContent = fmt(best.points);
       $('#stat-points-unit').textContent = best.pointsUnit;
       $('#stat-points-sub').textContent = best.pointsUnit === '₹ CB'
         ? 'direct cashback'
-        : `at ₹${best.pointValueInr} per ${best.pointsUnit === 'EM' ? 'mile' : 'pt'}`;
+        : `at ₹${rangeOf(best.pointValueInr, best.pointValueHigh, String)} per ${best.pointsUnit === 'EM' ? 'mile' : 'pt'}`;
 
       if (best.feeInr > 0 && best.feeLabel) {
         $('#verdict-fee-note').hidden = false;
@@ -2651,7 +2775,7 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
         $('#verdict-fee-note').hidden = true;
       }
 
-      const reasons = best.reasons.length ? best.reasons : ['Highest net return among the cards in your wallet.'];
+      const reasons = best.reasons.length ? best.reasons : ['Highest value of your cards.'];
       reasons.slice(0, 3).forEach(r => {
         const li = $('#tpl-why').content.cloneNode(true);
         li.querySelector('.why__text').textContent = r;
@@ -2659,9 +2783,9 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
       });
 
       $('#peek-card-chip').dataset.card = best.cardId;
-      $('#peek-label').textContent = 'Best pick';
+      $('#peek-label').textContent = '#1 pick';
       $('#peek-card-name').textContent = `${best.card.shortName} · ${best.route}`;
-      $('#peek-return').textContent = fmtPct(best.netReturnPct);
+      $('#peek-return').textContent = rangeOf(best.netReturnPct, best.returnHigh, fmtPct);
     }
 
     const seenAlerts = new Set();
@@ -2673,7 +2797,7 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
     };
 
     if (tx.paymentMode === 'card' && tx.currency === 'dcc') {
-      pushAlert('danger', 'DCC Alert', 'Foreign merchant billing in INR adds bank DCC fees (HDFC 2.07%, EPM 2.36%) plus hidden merchant spreads. Switch to local currency whenever offered.', '');
+      pushAlert('danger', 'DCC Alert', 'A foreign site charging in rupees adds bank fees (HDFC 2.07%, EPM 2.36%) and a worse rate. Pay in the local currency.', '');
     }
 
     excludedOwned.forEach(r => {
@@ -2690,15 +2814,15 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
     });
 
     if (!fallbackToBank && best.milestoneValueInr > 0) {
-      pushAlert('info', best.card.shortName, `Milestone boost active on this spend (+₹${fmt(best.milestoneValueInr)} attributed value). Adjust Step 5 above if you won't reach the target.`, `+${best.milestonePct}%`);
+      pushAlert('info', best.card.shortName, `Milestone boost active on this spend (+₹${fmt(best.milestoneValueInr)} bonus value). Change step 5 if you won't reach it.`, `+${best.milestonePct}%`);
     }
 
     if (seenAlerts.size === 0) {
-      pushAlert('success', 'All clear', 'No category exclusions, monthly caps, or extra card fees apply to your selected cards on this payment.', '');
+      pushAlert('success', 'All clear', 'No limits or extra fees on this payment.', '');
     }
     $('#exclusion-alerts-count').textContent = String(seenAlerts.size);
 
-    const others = fallbackToBank ? results : results.slice(1);
+    const others = results;
     compareList.innerHTML = '';
     if (others.length === 0) {
       compareEmpty.hidden = false;
@@ -2707,7 +2831,7 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
       compareEmpty.hidden = true;
       compareCols.hidden = false;
       others.forEach((r, idx) => {
-        const rank = fallbackToBank ? idx + 1 : idx + 2;
+        const rank = idx + 1;
         const row = $('#tpl-compare-row').content.cloneNode(true);
         const li = row.querySelector('.crow');
         li.dataset.card = r.cardId;
@@ -2717,8 +2841,8 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
         row.querySelector('.minicard').dataset.card = r.cardId;
         row.querySelector('.crow__name').textContent = r.card.name;
         row.querySelector('.crow__route').textContent = r.route;
-        row.querySelector('.crow__ret').textContent = fmtPct(r.netReturnPct);
-        row.querySelector('.crow__net').textContent = fmtSignedInr(r.netValueInr);
+        row.querySelector('.crow__ret').textContent = rangeOf(r.netReturnPct, r.returnHigh, fmtPct);
+        row.querySelector('.crow__net').textContent = rangeOf(r.netValueInr, r.netHigh, fmtSignedInr);
         const badgesWrap = row.querySelector('.crow__badges');
         r.statusBadges.slice(0, 3).forEach(b => {
           const bEl = $('#tpl-badge').content.cloneNode(true).querySelector('.badge');
@@ -2754,7 +2878,15 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
     }
 
     const preset = e.target.closest('[data-amount]');
-    if (preset) { setAmount(Number(preset.dataset.amount)); return; }
+    if (preset) { setAmount(Number(preset.dataset.amount)); collapseStep('amount', true); return; }
+    const expand = e.target.closest('[data-expand]');
+    if (expand) {
+      collapseStep(expand.dataset.expand, false);
+      if (expand.dataset.expand === 'amount') { const i = $('#amount-input'); i.focus(); i.select(); }
+      return;
+    }
+    const feeChip = e.target.closest('[data-fee]');
+    if (feeChip) { setFee(Number(feeChip.dataset.fee)); return; }
 
     if (e.target.closest('#verdict-peek')) $('#verdict-hero').scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
@@ -2794,6 +2926,15 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
   $('#amount-input').addEventListener('input', e => {
     setAmount(digits(e.target.value));
   });
+  $('#amount-input').addEventListener('blur', () => setTimeout(() => collapseStep('amount', true), 200));
+  $('#amount-input').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); e.target.blur(); } });
+  $('#fee-input').addEventListener('input', e => {
+    const v = e.target.value.replace(/[^\d.]/g, '').replace(/(\..*)\./g, '$1').slice(0, 5);
+    e.target.value = v;
+    const n = parseFloat(v) || 0;
+    $$('#fee-presets [data-fee]').forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.fee) === n)));
+    onStateChange('fee');
+  });
 
   $$('.range').forEach(r => {
     paintRange(r);
@@ -2824,6 +2965,181 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
     const key = camel(g.dataset.group);
     const current = body.dataset[key] || ($('[aria-checked="true"]', g) || {}).dataset?.value;
     if (current) select(g.dataset.group, current, true);
+  });
+
+  const MCC_MAP = [
+    [['5812', '5813', '5814'], 'dining'],
+    [['5411', '5422', '5441', '5451', '5462', '5499'], 'grocery'],
+    [['5541', '5542', '5983', '5172'], 'fuel'],
+    [['4812', '4814', '4899', '4900'], 'utilities'],
+    [['6513'], 'rent'],
+    [['9211', '9222', '9311', '9399', '9402'], 'tax'],
+    [['5960', '6300', '6381'], 'insurance'],
+    [['8211', '8220', '8241', '8244', '8249', '8299'], 'education'],
+    [['6540'], 'wallet'],
+    [['5094', '5944'], 'jewellery'],
+    [['4511'], 'flights'],
+    [['7011'], 'hotels'],
+    [['4131'], 'bus'],
+    [['5311', '5611', '5621', '5631', '5641', '5651', '5661', '5691', '5699', '5732', '5945', '5977'], 'shopping']
+  ];
+
+  function mccToCategory(mcc) {
+    const n = Number(mcc);
+    if (n >= 3000 && n <= 3350) return 'flights';
+    if (n >= 3501 && n <= 3999) return 'hotels';
+    const hit = MCC_MAP.find(([codes]) => codes.includes(mcc));
+    return hit ? hit[1] : 'everyday';
+  }
+
+  function parseTlv(str) {
+    const out = {};
+    let i = 0;
+    while (i + 4 <= str.length) {
+      const tag = str.slice(i, i + 2);
+      const len = Number(str.slice(i + 2, i + 4));
+      if (!Number.isFinite(len)) break;
+      out[tag] = str.slice(i + 4, i + 4 + len);
+      i += 4 + len;
+    }
+    return out;
+  }
+
+  function parsePaymentQr(text) {
+    const t = String(text || '').trim();
+    if (/^upi:/i.test(t)) {
+      const q = new URLSearchParams(t.slice(t.indexOf('?') + 1));
+      return { kind: 'UPI', mcc: q.get('mc') || '', name: q.get('pn') || q.get('pa') || '', amount: Number(q.get('am')) || 0 };
+    }
+    if (/^0002\d\d/.test(t)) {
+      const f = parseTlv(t);
+      return { kind: 'Bharat QR', mcc: f['52'] || '', name: f['59'] || '', amount: Number(f['54']) || 0 };
+    }
+    return null;
+  }
+
+  let scanStream = null, scanTimer = 0, scanFound = null, detector = null, jsqrLoad = null;
+
+  function loadJsQr() {
+    if (window.jsQR) return Promise.resolve();
+    if (!jsqrLoad) jsqrLoad = new Promise((ok, fail) => {
+      const el = document.createElement('script');
+      el.src = 'https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js';
+      el.onload = ok; el.onerror = fail;
+      document.head.appendChild(el);
+    });
+    return jsqrLoad;
+  }
+
+  async function decodeSource(src, w, h) {
+    if (detector) {
+      const codes = await detector.detect(src);
+      return codes[0]?.rawValue || '';
+    }
+    await loadJsQr();
+    const scale = Math.min(1, 800 / Math.max(w, h));
+    const cw = Math.round(w * scale), ch = Math.round(h * scale);
+    const c = decodeSource.canvas || (decodeSource.canvas = document.createElement('canvas'));
+    c.width = cw; c.height = ch;
+    const ctx = c.getContext('2d', { willReadFrequently: true });
+    ctx.drawImage(src, 0, 0, cw, ch);
+    const r = window.jsQR(ctx.getImageData(0, 0, cw, ch).data, cw, ch);
+    return r ? r.data : '';
+  }
+
+  function stopScan() {
+    clearTimeout(scanTimer);
+    if (scanStream) scanStream.getTracks().forEach(t => t.stop());
+    scanStream = null;
+  }
+
+  function showScan(text) {
+    const p = parsePaymentQr(text);
+    if (!p) { $('#scan-status').textContent = 'This isn\'t a payment QR'; return false; }
+    stopScan();
+    const personal = !p.mcc || p.mcc === '0000';
+    const cat = personal ? null : mccToCategory(p.mcc);
+    const catObj = cat && CATEGORIES.find(c => c.id === cat);
+    scanFound = { ...p, cat, personal };
+    $('#scan-name').textContent = p.name ? decodeURIComponent(p.name.replace(/\+/g, ' ')) : '—';
+    $('#scan-mcc').textContent = personal ? 'None' : p.mcc;
+    $('#scan-cat').textContent = personal ? 'Personal UPI' : (catObj ? catObj.label : 'Everyday & Retail');
+    $('#scan-note').textContent = personal
+      ? 'No shop code, so this is a person, not a shop. Pay from your bank.'
+      : `${p.amount ? `Amount ₹${fmt(p.amount)}. ` : ''}Your bank may see a different code than the QR shows.`;
+    $('#scan-result').hidden = false;
+    $('#scan-use').hidden = personal;
+    $('#scan-status').textContent = 'Found a payment QR';
+    $('#scan-view').hidden = true;
+    return true;
+  }
+
+  async function scanLoop() {
+    const v = $('#scan-video');
+    if (!scanStream) return;
+    if (v.readyState >= 2) {
+      try {
+        const text = await decodeSource(v, v.videoWidth, v.videoHeight);
+        if (text && showScan(text)) return;
+      } catch (_) {}
+    }
+    scanTimer = setTimeout(scanLoop, 250);
+  }
+
+  async function openScan() {
+    scanFound = null;
+    $('#scan-result').hidden = true;
+    $('#scan-use').hidden = true;
+    $('#scan-view').hidden = false;
+    $('#scan-dialog').showModal();
+    if (!detector && 'BarcodeDetector' in window) {
+      try { if ((await BarcodeDetector.getSupportedFormats()).includes('qr_code')) detector = new BarcodeDetector({ formats: ['qr_code'] }); } catch (_) {}
+    }
+    if (!navigator.mediaDevices?.getUserMedia) {
+      $('#scan-view').hidden = true;
+      $('#scan-status').textContent = 'Camera not available here. Upload a photo of the QR instead.';
+      return;
+    }
+    $('#scan-status').textContent = 'Point the camera at the shop\'s QR';
+    try {
+      scanStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' }, audio: false });
+      const v = $('#scan-video');
+      v.srcObject = scanStream;
+      await v.play();
+      scanLoop();
+    } catch (_) {
+      $('#scan-view').hidden = true;
+      $('#scan-status').textContent = 'Camera blocked or missing. Upload a photo of the QR instead.';
+    }
+  }
+
+  $('#scan-btn').addEventListener('click', openScan);
+  $('#scan-close').addEventListener('click', () => $('#scan-dialog').close());
+  $('#scan-dialog').addEventListener('close', stopScan);
+  $('#scan-file').addEventListener('change', async e => {
+    const file = e.target.files[0];
+    e.target.value = '';
+    if (!file) return;
+    $('#scan-status').textContent = 'Reading photo…';
+    try {
+      const img = await createImageBitmap(file);
+      const text = await decodeSource(img, img.width, img.height);
+      if (!text) $('#scan-status').textContent = 'No QR found. Try a closer photo';
+      else showScan(text);
+    } catch (_) {
+      $('#scan-status').textContent = 'Couldn\'t read that photo';
+    }
+  });
+  $('#scan-use').addEventListener('click', () => {
+    if (!scanFound || scanFound.personal) return;
+    $('#scan-dialog').close();
+    setView('router');
+    select('payment-mode', 'upi', true);
+    select('category', scanFound.cat || 'everyday', true);
+    collapseStep('category', true);
+    setFee(0, true);
+    if (scanFound.amount) setAmount(Math.round(scanFound.amount), true);
+    onStateChange('scan');
   });
 
   const hasSavedWallet = loadSavedState();
