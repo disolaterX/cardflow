@@ -514,6 +514,12 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
   border-radius: var(--r-ctl); background: var(--warning-bg); color: var(--warning); font-size: 12.5px; font-weight: 600;
 }
 .why { margin-top: 18px; display: grid; gap: 8px; }
+.howto { margin-top: 16px; display: grid; gap: 8px; }
+.howto[hidden] { display: none; }
+.howto__row { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 10px; align-items: baseline; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; font-size: 13.5px; color: var(--ink); }
+.howto__row + .howto__row { border-color: var(--accent-line); background: var(--accent-soft); }
+.howto__pct { font-weight: 600; color: var(--ink-2); }
+.howto__row + .howto__row .howto__pct { color: var(--accent); }
 .why__title { font-size: 12.5px; font-weight: 600; color: var(--ink-2); }
 .why__list { display: grid; gap: 7px; }
 .why__list li { display: grid; grid-template-columns: 18px 1fr; gap: 8px; font-size: 14px; line-height: 1.45; }
@@ -1307,7 +1313,7 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
         <section class="card" id="wallet-comparison-card" aria-labelledby="compare-title">
           <header class="card__head">
             <h2 class="h-card" id="compare-title">Your ranked picks</h2>
-            <p class="sub">Low number: points used on the bank's site (₹1 each). High number: points moved to an airline or hotel (up to ~₹2.2 each).</p>
+            <p class="sub">Where you see two numbers, the low one is using points on the bank's own site. The high one is moving them to a hotel or airline programme.</p>
           </header>
           <div class="compare__cols" id="compare-cols" aria-hidden="true"><span>#</span><span></span><span>Card &amp; route</span><span>Return</span><span>Net</span></div>
           <ol class="compare__list" id="wallet-comparison"></ol>
@@ -1360,6 +1366,11 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
               </div>
             </dl>
 
+            <div class="howto" id="verdict-howto" hidden>
+              <h3 class="why__title">How to get this return</h3>
+              <div class="howto__row"><span class="howto__pct mono" id="howto-low-pct"></span><span id="howto-low"></span></div>
+              <div class="howto__row"><span class="howto__pct mono" id="howto-high-pct"></span><span id="howto-high"></span></div>
+            </div>
             <p class="fee-note" id="verdict-fee-note" hidden><svg class="ico ico--sm"><use href="#i-alert"/></svg><span id="verdict-fee-text"></span></p>
 
             <div class="why">
@@ -2391,6 +2402,19 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
     return finalize(res, amt);
   }
 
+  function redeemPaths(cardId, trackers) {
+    const post2027 = trackers.atlasPost2027 !== false;
+    const capUsed = !!trackers.atlasGroupACapUsed;
+    const map = {
+      premier: ['Use points on HSBC\'s travel site at ₹1 each', 'Move points 1:1 to Accor ALL hotels (about ₹2.2 each)'],
+      travelone: ['Use points on HSBC\'s travel site at ₹1 each', 'Move points 1:1 to Accor ALL hotels (about ₹2.2 each)'],
+      atlas: ['Use EDGE Miles on Travel EDGE at ₹1 each', capUsed ? 'Transfer limit used, so ₹1 each' : post2027 ? 'Move miles 2:1 to Accor ALL (about ₹1.1 per mile)' : 'Move miles 1:2 to Accor ALL (about ₹4.4 per mile)'],
+      regalia: ['Use points on SmartBuy at ₹0.50 each', 'Move points to an airline partner (about ₹0.75 each)'],
+      kotak_airplus: ['Use miles at ₹1 each', 'Move miles 2:1 to Air India or Accor (about ₹1.1 each)']
+    };
+    return map[cardId] || null;
+  }
+
   function routeTransaction(selectedCardIds, tx, trackers) {
     const results = selectedCardIds
       .map(id => {
@@ -2400,6 +2424,7 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
         lo.returnHigh = Math.max(hi.netReturnPct, lo.netReturnPct);
         lo.pointValueHigh = Math.max(hi.pointValueInr || 0, lo.pointValueInr || 0);
         lo.avoid = lo.avoid && hi.avoid;
+        lo.redeem = redeemPaths(id, trackers);
         return lo;
       })
       .sort((a, b) => {
@@ -2816,6 +2841,7 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
       $('#stat-points-unit').textContent = 'pts';
       $('#stat-points-sub').textContent = 'no points here';
       $('#verdict-fee-note').hidden = true;
+      $('#verdict-howto').hidden = true;
 
       const fallbackReasons = tx.paymentMode === 'upi'
         ? [
@@ -2853,6 +2879,15 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
       $('#stat-points-sub').textContent = best.pointsUnit === '₹ CB'
         ? 'direct cashback'
         : `at ₹${rangeOf(best.pointValueInr, best.pointValueHigh, String)} per ${best.pointsUnit === 'EM' ? 'mile' : 'pt'}`;
+
+      const hasRange = best.returnHigh > best.netReturnPct + 0.005 && best.redeem;
+      $('#verdict-howto').hidden = !hasRange;
+      if (hasRange) {
+        $('#howto-low-pct').textContent = fmtPct(best.netReturnPct);
+        $('#howto-low').textContent = best.redeem[0];
+        $('#howto-high-pct').textContent = fmtPct(best.returnHigh);
+        $('#howto-high').textContent = best.redeem[1];
+      }
 
       if (best.feeInr > 0 && best.feeLabel) {
         $('#verdict-fee-note').hidden = false;
@@ -2931,6 +2966,12 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
         row.querySelector('.crow__ret').textContent = rangeOf(r.netReturnPct, r.returnHigh, fmtPct);
         row.querySelector('.crow__net').textContent = rangeOf(r.netValueInr, r.netHigh, fmtSignedInr);
         const badgesWrap = row.querySelector('.crow__badges');
+        if (r.redeem && r.returnHigh > r.netReturnPct + 0.005) {
+          const hint = $('#tpl-badge').content.cloneNode(true).querySelector('.badge');
+          hint.dataset.tone = 'success';
+          hint.textContent = `${fmtPct(r.returnHigh)} if points are moved`;
+          badgesWrap.appendChild(hint);
+        }
         r.statusBadges.slice(0, 3).forEach(b => {
           const bEl = $('#tpl-badge').content.cloneNode(true).querySelector('.badge');
           bEl.dataset.tone = b.type;
