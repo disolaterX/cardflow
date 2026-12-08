@@ -116,7 +116,7 @@ abbr { text-decoration: none; }
 
 :focus-visible { outline: 2px solid var(--accent-2); outline-offset: 2px; border-radius: 6px; }
 .press { transition: transform var(--t-fast) var(--ease), background-color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease); }
-.press:active:not(:disabled) { transform: scale(.985); }
+.press:active:not(:disabled) { transform: scale(.97); transition-duration: .08s; }
 
 .lbl-short { display: none; }
 
@@ -168,7 +168,7 @@ abbr { text-decoration: none; }
   border-radius: var(--r-pill); border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); font-size: 13.5px; font-weight: 600; white-space: nowrap;
 }
 .scan-btn:hover { background: var(--sunken); }
-.scan { width: min(420px, calc(100vw - 24px)); padding: 18px; border: 0; border-radius: 18px; background: var(--surface); color: var(--ink); box-shadow: 0 24px 60px rgba(15, 23, 42, .28); }
+.scan { width: min(420px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); overflow-y: auto; padding: 18px; border: 0; border-radius: 18px; background: var(--surface); color: var(--ink); box-shadow: 0 24px 60px rgba(15, 23, 42, .28); }
 .scan::backdrop { background: rgba(15, 23, 42, .5); }
 .scan[open] { display: grid; gap: 12px; }
 .scan__head { display: flex; align-items: center; justify-content: space-between; }
@@ -182,6 +182,44 @@ abbr { text-decoration: none; }
 .scan__row { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; color: var(--ink-2); }
 .scan__row strong { color: var(--ink); font-weight: 600; text-align: right; }
 .scan__actions { display: flex; justify-content: flex-end; gap: 8px; }
+.scan__grab { display: none; }
+.scan__intro { margin-top: -6px; }
+.scan__eyebrow { font-size: 12px; font-weight: 600; color: var(--accent); }
+.scan__mcc { display: flex; align-items: baseline; gap: 10px; font-size: 18px; font-weight: 600; }
+.scan__mcc .mono { font-size: 24px; }
+.scan__result--none { background: var(--warning-bg, #FEF3C7); border-color: transparent; }
+.scan__none-icon { width: 32px; height: 32px; display: grid; place-items: center; border-radius: 50%; background: rgba(255,255,255,.7); color: var(--warning, #B45309); }
+.scan__result, .scan__result--none, #scan-again, #scan-use, #scan-pick { display: none; }
+.scan[data-state="scanning"] #scan-view { display: block; }
+.scan:not([data-state="scanning"]) #scan-view, .scan:not([data-state="scanning"]) .scan__intro, .scan:not([data-state="scanning"]) #scan-upload, .scan:not([data-state="scanning"]) .scan__status { display: none; }
+.scan[data-state="found"] #scan-result, .scan[data-state="nomcc"] #scan-nomcc { display: grid; }
+.scan[data-state="found"] #scan-again, .scan[data-state="found"] #scan-use, .scan[data-state="nomcc"] #scan-again, .scan[data-state="nomcc"] #scan-pick { display: inline-flex; }
+.scan[data-state="camera-off"] #scan-view { display: none; }
+.scan[data-state="camera-off"] .scan__intro, .scan[data-state="camera-off"] #scan-upload, .scan[data-state="camera-off"] .scan__status { display: revert; }
+.scan[data-state="camera-off"] #scan-upload { display: inline-flex; }
+@media (max-width: 640px) {
+  .scan { width: 100%; max-width: 100%; margin: auto 0 0; border-radius: 20px 20px 0 0; padding-bottom: calc(18px + env(safe-area-inset-bottom)); }
+  .scan__grab { display: block; width: 40px; height: 4px; margin: -6px auto 0; border-radius: 2px; background: var(--line-strong); }
+  .scan__actions > * { flex: 1; justify-content: center; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .scan[open] { animation: sheet-in .32s var(--ease); }
+  .scan[open]::backdrop { animation: fade-in .2s ease-out; }
+  .scan[data-state="found"] #scan-result, .scan[data-state="nomcc"] #scan-nomcc { animation: rise .28s var(--ease); }
+  .step[data-collapsed="true"] .step__summary { animation: rise .24s var(--ease); }
+  .step--category[data-collapsed="false"] .catgrid, .step--amount[data-collapsed="false"] .amount { animation: rise .24s var(--ease); }
+  .cat[aria-checked="true"] .ico, .chip[aria-pressed="true"], .chip[aria-checked="true"] { animation: pop .26s var(--ease); }
+  .alerts__list > li { animation: rise .26s var(--ease) both; }
+  .alerts__list > li:nth-child(2) { animation-delay: .03s; } .alerts__list > li:nth-child(3) { animation-delay: .06s; } .alerts__list > li:nth-child(n+4) { animation-delay: .09s; }
+}
+@media (prefers-reduced-motion: no-preference) and (min-width: 641px) {
+  .scan[open] { animation: pop-in .22s var(--ease); }
+}
+@keyframes sheet-in { from { transform: translateY(100%); } to { transform: none; } }
+@keyframes pop-in { from { opacity: 0; transform: scale(.96); } to { opacity: 1; transform: none; } }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes pop { 0% { transform: scale(.9); } 100% { transform: none; } }
 .wallet-pill[aria-current="page"] { background: var(--accent); }
 .wallet-pill__count {
   display: inline-flex; align-items: center; gap: 4px; height: 28px; padding: 0 10px;
@@ -754,6 +792,7 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
     <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3"/></symbol>
     <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16v4M17 18h4"/></symbol>
     <symbol id="i-card" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h3"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
     <symbol id="i-qr" viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h2v2h-2zM18 14h2v2h-2zM14 18h6v2h-6z"/></symbol>
     <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M11.5 3a17 17 0 0 0 0 18M12.5 3a17 17 0 0 1 0 18"/></symbol>
     <symbol id="i-swap" viewBox="0 0 24 24"><path d="M7 10h14l-4-4M17 14H3l4 4"/></symbol>
@@ -809,25 +848,36 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
   </div>
 </header>
 
-<dialog class="scan" id="scan-dialog" aria-labelledby="scan-title">
+<dialog class="scan" id="scan-dialog" aria-labelledby="scan-title" data-state="scanning">
+  <div class="scan__grab" aria-hidden="true"></div>
   <div class="scan__head">
-    <h2 class="scan__title" id="scan-title">Scan a payment QR</h2>
-    <button class="scan__close press" type="button" id="scan-close" aria-label="Close"><svg class="ico"><use href="#i-ban"/></svg></button>
+    <h2 class="scan__title" id="scan-title">Find a shop's MCC</h2>
+    <button class="scan__close press" type="button" id="scan-close" aria-label="Close"><svg class="ico"><use href="#i-x"/></svg></button>
   </div>
+  <p class="help scan__intro">Scan the shop's payment QR. Its MCC (merchant category code) tells your bank what kind of shop it is, and that decides your rewards.</p>
   <div class="scan__view" id="scan-view">
     <video id="scan-video" playsinline muted></video>
     <span class="scan__frame" aria-hidden="true"></span>
   </div>
-  <p class="help" id="scan-status">Point the camera at the shop's QR</p>
-  <div class="scan__result" id="scan-result" hidden>
-    <div class="scan__row"><span>Merchant</span><strong id="scan-name">—</strong></div>
-    <div class="scan__row"><span>MCC (merchant category code)</span><strong class="mono" id="scan-mcc">—</strong></div>
-    <div class="scan__row"><span>Category</span><strong id="scan-cat">—</strong></div>
-    <p class="help" id="scan-note"></p>
+  <p class="help scan__status" id="scan-status" aria-live="polite">Point the camera at the QR</p>
+  <div class="scan__result" id="scan-result">
+    <p class="scan__eyebrow">MCC found</p>
+    <p class="scan__mcc"><span class="mono" id="scan-mcc">—</span><span id="scan-cat">—</span></p>
+    <div class="scan__row"><span>Shop</span><strong id="scan-name">—</strong></div>
+    <div class="scan__row" id="scan-amt-row" hidden><span>Amount</span><strong class="mono" id="scan-amt">—</strong></div>
+    <p class="help">Your bank may see a different code than the QR shows.</p>
+  </div>
+  <div class="scan__result scan__result--none" id="scan-nomcc">
+    <span class="scan__none-icon" aria-hidden="true"><svg class="ico"><use href="#i-info"/></svg></span>
+    <p class="scan__mcc">No MCC in this QR</p>
+    <div class="scan__row"><span>Name</span><strong id="scan-nomcc-name">—</strong></div>
+    <p class="help">This is usually a person's UPI QR, or a shop QR that leaves the code out. Card rewards may not apply. If it's a shop, pick its category yourself.</p>
   </div>
   <div class="scan__actions">
-    <label class="btn btn--ghost press" for="scan-file">Upload photo<input class="visually-hidden" type="file" id="scan-file" accept="image/*"></label>
-    <button class="btn btn--soft press" type="button" id="scan-use" hidden>Use this</button>
+    <label class="btn btn--ghost press" for="scan-file" id="scan-upload">Upload a photo<input class="visually-hidden" type="file" id="scan-file" accept="image/*"></label>
+    <button class="btn btn--ghost press" type="button" id="scan-again">Scan another</button>
+    <button class="btn btn--soft press" type="button" id="scan-use">Use this</button>
+    <button class="btn btn--soft press" type="button" id="scan-pick">Pick category</button>
   </div>
 </dialog>
 
@@ -1514,6 +1564,41 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
   const floorSlab = (amount, slab) => Math.floor(Math.max(0, amount) / slab);
   const fmt = n => Math.round(n).toLocaleString('en-IN');
   const fmtSignedInr = n => (n < 0 ? '−₹' : '₹') + fmt(Math.abs(n));
+  const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const haptic = pattern => { if (!reduceMotion() && navigator.vibrate) navigator.vibrate(pattern); };
+  const NUM_RE = /\d[\d,]*(?:\.\d+)?/g;
+  const fmtTok = (n, tok) => {
+    const dec = tok.includes('.') ? tok.split('.')[1].length : 0;
+    return tok.includes(',') ? n.toLocaleString('en-IN', { minimumFractionDigits: dec, maximumFractionDigits: dec }) : n.toFixed(dec);
+  };
+  function tweenText(el, text) {
+    const prev = el.dataset.v ?? el.textContent;
+    el.dataset.v = text;
+    cancelAnimationFrame(el._raf);
+    const a = prev.match(NUM_RE) || [], b = text.match(NUM_RE) || [];
+    if (reduceMotion() || prev === text || !b.length || a.length !== b.length) { el.textContent = text; return; }
+    const from = a.map(x => Number(x.replace(/,/g, ''))), to = b.map(x => Number(x.replace(/,/g, '')));
+    const parts = text.split(NUM_RE);
+    const t0 = performance.now();
+    const step = now => {
+      const t = Math.min(1, (now - t0) / 420), e = 1 - Math.pow(1 - t, 3);
+      el.textContent = parts.reduce((acc, part, i) => acc + part + (i < b.length ? fmtTok(from[i] + (to[i] - from[i]) * e, b[i]) : ''), '');
+      if (t < 1) el._raf = requestAnimationFrame(step);
+    };
+    el._raf = requestAnimationFrame(step);
+  }
+  function flipList(list, prevTops) {
+    if (reduceMotion()) return;
+    [...list.children].forEach((li, i) => {
+      const old = prevTops.get(li.dataset.card);
+      if (old == null) {
+        li.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 260, delay: i * 30, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards' });
+        return;
+      }
+      const dy = old - li.getBoundingClientRect().top;
+      if (Math.abs(dy) > 1) li.animate([{ transform: `translateY(${dy}px)` }, { transform: 'none' }], { duration: 320, easing: 'cubic-bezier(.16,1,.3,1)' });
+    });
+  }
   const rangeOf = (lo, hi, f) => hi > lo + 0.005 ? `${f(lo)}–\u200b${f(hi)}` : f(lo);
   const fmtPct = n => {
     const abs = Math.abs(n);
@@ -2420,6 +2505,7 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
     });
     if (!radios.some(b => b.tabIndex === 0) && radios[0]) radios[0].tabIndex = 0;
     body.dataset[camel(groupName)] = value;
+    if (!silent) haptic(6);
     if (groupName === 'category') {
       $('#fee-help').textContent = FEE_HINTS[value] || FEE_HINTS.other;
       $('#category-summary').textContent = (CATEGORIES.find(c => c.id === value) || {}).label || value;
@@ -2722,11 +2808,11 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
       $('#verdict-card-chip').dataset.card = '';
       $('#verdict-card-name').textContent = tx.paymentMode === 'upi' ? 'Use bank UPI' : 'No card earns here';
       $('#verdict-card-meta').textContent = metaText;
-      $('#stat-return').textContent = '0%';
+      tweenText($('#stat-return'), '0%');
       $('#stat-return-sub').textContent = `of ₹${fmt(tx.amount)}`;
-      $('#stat-net').textContent = '₹0';
+      tweenText($('#stat-net'), '₹0');
       $('#stat-net-sub').textContent = 'no fees';
-      $('#stat-points').textContent = '0';
+      tweenText($('#stat-points'), '0');
       $('#stat-points-unit').textContent = 'pts';
       $('#stat-points-sub').textContent = 'no points here';
       $('#verdict-fee-note').hidden = true;
@@ -2749,7 +2835,7 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
       $('#peek-card-chip').dataset.card = '';
       $('#peek-label').textContent = 'Pick';
       $('#peek-card-name').textContent = tx.paymentMode === 'upi' ? 'Pay by bank UPI' : 'Skip cards';
-      $('#peek-return').textContent = '0%';
+      tweenText($('#peek-return'), '0%');
     } else {
       hero.dataset.state = 'ready';
       $('#verdict-rank-label').textContent = `#1 of ${results.length}`;
@@ -2758,11 +2844,11 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
       $('#verdict-card-name').textContent = best.card.name;
       $('#verdict-card-meta').textContent = metaText;
 
-      $('#stat-return').textContent = rangeOf(best.netReturnPct, best.returnHigh, fmtPct);
+      tweenText($('#stat-return'), rangeOf(best.netReturnPct, best.returnHigh, fmtPct));
       $('#stat-return-sub').textContent = best.milestoneValueInr > 0 ? `incl. +${best.milestonePct}% milestone` : `of ₹${fmt(tx.amount)}`;
-      $('#stat-net').textContent = rangeOf(best.netValueInr, best.netHigh, fmtSignedInr);
+      tweenText($('#stat-net'), rangeOf(best.netValueInr, best.netHigh, fmtSignedInr));
       $('#stat-net-sub').textContent = best.feeInr > 0 ? `after ₹${fmt(best.feeInr)} fee` : 'after ₹0 fees';
-      $('#stat-points').textContent = fmt(best.points);
+      tweenText($('#stat-points'), fmt(best.points));
       $('#stat-points-unit').textContent = best.pointsUnit;
       $('#stat-points-sub').textContent = best.pointsUnit === '₹ CB'
         ? 'direct cashback'
@@ -2785,7 +2871,7 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
       $('#peek-card-chip').dataset.card = best.cardId;
       $('#peek-label').textContent = '#1 pick';
       $('#peek-card-name').textContent = `${best.card.shortName} · ${best.route}`;
-      $('#peek-return').textContent = rangeOf(best.netReturnPct, best.returnHigh, fmtPct);
+      tweenText($('#peek-return'), rangeOf(best.netReturnPct, best.returnHigh, fmtPct));
     }
 
     const seenAlerts = new Set();
@@ -2803,18 +2889,18 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
     excludedOwned.forEach(r => {
       if (r.card.type === 'upi' && tx.paymentMode === 'card') return;
       const w = r.warnings[0] || `Excluded on this category—earns 0.`;
-      pushAlert('danger', r.card.shortName, w, '₹0');
+      pushAlert('danger', r.card.shortName, w, 'Earns ₹0');
     });
 
     results.forEach(r => {
       if (r.excluded) return;
-      r.warnings.forEach(w => {
-        pushAlert(r.capHit || r.avoid ? 'warning' : 'warning', r.card.shortName, w, r.feeInr > 0 ? `−₹${fmt(r.feeInr)}` : '');
+      r.warnings.forEach((w, i) => {
+        pushAlert('warning', r.card.shortName, w, i === 0 && r.feeInr > 0 ? `Fee ₹${fmt(r.feeInr)}` : '');
       });
     });
 
     if (!fallbackToBank && best.milestoneValueInr > 0) {
-      pushAlert('info', best.card.shortName, `Milestone boost active on this spend (+₹${fmt(best.milestoneValueInr)} bonus value). Change step 5 if you won't reach it.`, `+${best.milestonePct}%`);
+      pushAlert('info', best.card.shortName, `Milestone boost active on this spend (+₹${fmt(best.milestoneValueInr)} bonus value). Change step 5 if you won't reach it.`, `Bonus +${best.milestonePct}%`);
     }
 
     if (seenAlerts.size === 0) {
@@ -2823,6 +2909,7 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
     $('#exclusion-alerts-count').textContent = String(seenAlerts.size);
 
     const others = results;
+    const prevTops = new Map([...compareList.children].map(li => [li.dataset.card, li.getBoundingClientRect().top]));
     compareList.innerHTML = '';
     if (others.length === 0) {
       compareEmpty.hidden = false;
@@ -2852,6 +2939,7 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
         });
         compareList.appendChild(row);
       });
+      flipList(compareList, prevTops);
     }
   }
 
@@ -2878,7 +2966,7 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
     }
 
     const preset = e.target.closest('[data-amount]');
-    if (preset) { setAmount(Number(preset.dataset.amount)); collapseStep('amount', true); return; }
+    if (preset) { haptic(6); setAmount(Number(preset.dataset.amount)); collapseStep('amount', true); return; }
     const expand = e.target.closest('[data-expand]');
     if (expand) {
       collapseStep(expand.dataset.expand, false);
@@ -2886,7 +2974,7 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
       return;
     }
     const feeChip = e.target.closest('[data-fee]');
-    if (feeChip) { setFee(Number(feeChip.dataset.fee)); return; }
+    if (feeChip) { haptic(6); setFee(Number(feeChip.dataset.fee)); return; }
 
     if (e.target.closest('#verdict-peek')) $('#verdict-hero').scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
@@ -3055,22 +3143,24 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
 
   function showScan(text) {
     const p = parsePaymentQr(text);
-    if (!p) { $('#scan-status').textContent = 'This isn\'t a payment QR'; return false; }
+    if (!p) { $('#scan-status').textContent = 'This isn\'t a payment QR. Try the shop\'s UPI QR'; return false; }
     stopScan();
     const personal = !p.mcc || p.mcc === '0000';
     const cat = personal ? null : mccToCategory(p.mcc);
     const catObj = cat && CATEGORIES.find(c => c.id === cat);
+    const name = p.name ? decodeURIComponent(p.name.replace(/\+/g, ' ')) : '—';
     scanFound = { ...p, cat, personal };
-    $('#scan-name').textContent = p.name ? decodeURIComponent(p.name.replace(/\+/g, ' ')) : '—';
-    $('#scan-mcc').textContent = personal ? 'None' : p.mcc;
-    $('#scan-cat').textContent = personal ? 'Personal UPI' : (catObj ? catObj.label : 'Everyday & Retail');
-    $('#scan-note').textContent = personal
-      ? 'No shop code, so this is a person, not a shop. Pay from your bank.'
-      : `${p.amount ? `Amount ₹${fmt(p.amount)}. ` : ''}Your bank may see a different code than the QR shows.`;
-    $('#scan-result').hidden = false;
-    $('#scan-use').hidden = personal;
-    $('#scan-status').textContent = 'Found a payment QR';
-    $('#scan-view').hidden = true;
+    if (personal) {
+      $('#scan-nomcc-name').textContent = name;
+    } else {
+      $('#scan-mcc').textContent = p.mcc;
+      $('#scan-cat').textContent = catObj ? catObj.label : 'Everyday & Retail';
+      $('#scan-name').textContent = name;
+      $('#scan-amt-row').hidden = !p.amount;
+      $('#scan-amt').textContent = p.amount ? `₹${fmt(p.amount)}` : '';
+    }
+    $('#scan-dialog').dataset.state = personal ? 'nomcc' : 'found';
+    haptic(personal ? 20 : [12, 40, 12]);
     return true;
   }
 
@@ -3088,19 +3178,18 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
 
   async function openScan() {
     scanFound = null;
-    $('#scan-result').hidden = true;
-    $('#scan-use').hidden = true;
-    $('#scan-view').hidden = false;
-    $('#scan-dialog').showModal();
+    const dlg = $('#scan-dialog');
+    dlg.dataset.state = 'scanning';
+    if (!dlg.open) dlg.showModal();
     if (!detector && 'BarcodeDetector' in window) {
       try { if ((await BarcodeDetector.getSupportedFormats()).includes('qr_code')) detector = new BarcodeDetector({ formats: ['qr_code'] }); } catch (_) {}
     }
     if (!navigator.mediaDevices?.getUserMedia) {
-      $('#scan-view').hidden = true;
-      $('#scan-status').textContent = 'Camera not available here. Upload a photo of the QR instead.';
+      dlg.dataset.state = 'camera-off';
+      $('#scan-status').textContent = 'No camera here. Upload a photo of the QR instead';
       return;
     }
-    $('#scan-status').textContent = 'Point the camera at the shop\'s QR';
+    $('#scan-status').textContent = 'Point the camera at the QR';
     try {
       scanStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' }, audio: false });
       const v = $('#scan-video');
@@ -3108,8 +3197,8 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
       await v.play();
       scanLoop();
     } catch (_) {
-      $('#scan-view').hidden = true;
-      $('#scan-status').textContent = 'Camera blocked or missing. Upload a photo of the QR instead.';
+      dlg.dataset.state = 'camera-off';
+      $('#scan-status').textContent = 'Camera is blocked. Allow it in your browser, or upload a photo of the QR';
     }
   }
 
@@ -3133,6 +3222,7 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
   $('#scan-use').addEventListener('click', () => {
     if (!scanFound || scanFound.personal) return;
     $('#scan-dialog').close();
+    haptic(8);
     setView('router');
     select('payment-mode', 'upi', true);
     select('category', scanFound.cat || 'everyday', true);
@@ -3140,6 +3230,17 @@ body[data-category="flights"] .ctx[data-ctx-for="flights"] { display: grid; }
     setFee(0, true);
     if (scanFound.amount) setAmount(Math.round(scanFound.amount), true);
     onStateChange('scan');
+  });
+
+  $('#scan-again').addEventListener('click', openScan);
+  $('#scan-pick').addEventListener('click', () => {
+    $('#scan-dialog').close();
+    setView('router');
+    select('payment-mode', 'upi', true);
+    if (scanFound?.amount) setAmount(Math.round(scanFound.amount), true);
+    collapseStep('category', false);
+    onStateChange('scan');
+    $('.step--category').scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth', block: 'start' });
   });
 
   const hasSavedWallet = loadSavedState();
