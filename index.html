@@ -28,6 +28,18 @@
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "CardFlow", "url": "https://card.disolaterx.com/", "description": "Pick the best credit card for every payment in India. CardFlow ranks your cards by real return after fees, caps and exclusions, and scans UPI QR codes to find the merchant category code.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "en-IN", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}, "image": "https://card.disolaterx.com/og.png"}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which credit card is best for paying rent in India?", "acceptedAnswer": {"@type": "Answer", "text": "HSBC Premier earns 3 points per ₹100 on rent, within its ₹1 lakh monthly limit, and HSBC adds 1% + GST. HDFC Diners Club Black and ICICI Emeralde give no points on rent and add their own 1% + GST fee. CardFlow subtracts these fees, and any fee the rent app charges, before ranking your cards."}}, {"@type": "Question", "name": "Which credit card should I use for income tax or government payments?", "acceptedAnswer": {"@type": "Answer", "text": "HSBC Premier earns 3 points per ₹100 on tax payments within its ₹1 lakh monthly limit. HDFC Diners Club Black, ICICI Emeralde, HSBC Live+ and Axis Atlas give nothing on tax and government payments."}}, {"@type": "Question", "name": "What is an MCC and why does it matter for rewards?", "acceptedAnswer": {"@type": "Answer", "text": "An MCC (merchant category code) tells your bank what kind of shop you paid. Banks use it to decide rewards, caps and exclusions. Scan a shop's UPI QR in CardFlow to see its MCC before you pay."}}, {"@type": "Question", "name": "What changes on Axis Atlas in 2027?", "acceptedAnswer": {"@type": "Answer", "text": "From 1 January 2027, EDGE Mile transfers to Air India, KrisFlyer and Accor go from 1:2 to 2:1, and other partners to 1:1. The annual fee rises to ₹10,000 + GST from July 2027."}}, {"@type": "Question", "name": "Is CardFlow free, and does it store my data?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, it is free. It runs in your browser, and the cards you pick are saved only on your device."}}]}]</script>
 <meta name="theme-color" content="#F4F6F5" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0C1210" media="(prefers-color-scheme: dark)">
+<script>
+  function paintTheme() {
+    var t = document.documentElement.dataset.theme;
+    document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) {
+      m.content = (t || (m.media.includes('dark') ? 'dark' : 'light')) === 'dark' ? '#0C1210' : '#F4F6F5';
+    });
+  }
+  try {
+    var saved = localStorage.getItem('cardflow_theme');
+    if (saved === 'light' || saved === 'dark') { document.documentElement.dataset.theme = saved; paintTheme(); }
+  } catch (_) {}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..600&display=swap" rel="stylesheet">
@@ -44,7 +56,7 @@
   --ease: cubic-bezier(.2, .8, .2, 1);
 }
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --bg: #0C1210; --surface: #151D1A; --sunken: #202A26; --line: rgba(232, 244, 238, .11);
     --ink: #EDF3F0; --ink-2: #A9B7B1; --ink-3: #8C9B95;
     --accent: #5FD3A6; --accent-ink: #06251A; --accent-soft: #15342A;
@@ -52,6 +64,14 @@
     --shadow: 0 0 0 1px rgba(232, 244, 238, .07), inset 0 1px 0 rgba(255, 255, 255, .04);
   }
 }
+:root[data-theme="dark"] { color-scheme: dark;
+    --bg: #0C1210; --surface: #151D1A; --sunken: #202A26; --line: rgba(232, 244, 238, .11);
+    --ink: #EDF3F0; --ink-2: #A9B7B1; --ink-3: #8C9B95;
+    --accent: #5FD3A6; --accent-ink: #06251A; --accent-soft: #15342A;
+    --warn: #F0BE72; --warn-soft: #33260F;
+    --shadow: 0 0 0 1px rgba(232, 244, 238, .07), inset 0 1px 0 rgba(255, 255, 255, .04);
+}
+:root[data-theme="light"] { color-scheme: light; }
 [data-card="dcb"]           { --c1: #0A0C10; --c2: #2C3139; --cfg: #E7E9EE; }
 [data-card="premier"]       { --c1: #1D2024; --c2: #3D424A; --cfg: #F1F3F5; --cacc: #DB0011; }
 [data-card="epm"]           { --c1: #03201A; --c2: #155043; --cfg: #E3F1EC; }
@@ -101,9 +121,6 @@ summary::-webkit-details-marker { display: none; }
 .brand { display: flex; align-items: center; gap: 10px; margin-right: auto; font-weight: 600; font-size: 17px; letter-spacing: -.01em; text-decoration: none; min-height: 44px; }
 .brand__mark { width: 30px; height: 30px; border-radius: var(--r-sm); background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; }
 .brand__mark svg { width: 20px; height: 20px; }
-.top__btn { min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 14px; border-radius: 999px; font-size: 15px; font-weight: 500; color: var(--ink-2); white-space: nowrap; }
-.top__btn--cards { background: var(--surface); color: var(--ink); box-shadow: var(--shadow); }
-@media (hover: hover) and (pointer: fine) { .top__btn:hover { color: var(--ink); background: var(--sunken); } }
 
 .page { max-width: 1080px; margin: 0 auto; padding: 4px 20px 180px; }
 .h1 { font-size: 26px; line-height: 1.15; font-weight: 600; letter-spacing: -.03em; text-wrap: balance; }
@@ -272,8 +289,6 @@ body:not([data-view="home"]) .page { padding-bottom: 56px; }
 body[data-search="on"] #answer, body[data-search="on"] .dial { display: none; }
 @media (max-width: 859px) {
   .top { padding: calc(8px + env(safe-area-inset-top)) 20px 10px; }
-  .top__btn--news { padding: 0 8px; }
-  .top__btn--cards { padding: 0 12px; }
 }
 @media (min-width: 860px) {
   .page { padding: 24px 20px 72px; }
@@ -301,7 +316,31 @@ body[data-search="on"] #answer, body[data-search="on"] .dial { display: none; }
 
 .dealer__q { margin: 14px 0 8px; font-size: 14px; color: var(--ink-2); }
 .checked { margin-top: 14px; font-size: 14px; color: var(--ink-2); text-align: left; }
-@media (max-width: 359px) { .top__btn { font-size: 14px; } .brand { font-size: 0; gap: 0; } }
+
+.top { position: relative; z-index: 30; }
+.ib { height: 44px; min-width: 44px; padding: 0; display: inline-flex; align-items: center; justify-content: center; gap: 5px; border-radius: 999px; color: var(--ink); font-size: 15px; font-weight: 600; }
+.ib svg { width: 22px; height: 22px; }
+.ib--cards { padding: 0 8px; }
+.ib--cards span:empty { display: none; }
+.ib[aria-expanded="true"] { background: var(--sunken); }
+.menu { position: absolute; right: 16px; top: 100%; width: 268px; padding: 8px; border-radius: var(--r-lg); background: var(--surface); box-shadow: 0 0 0 1px var(--line), 0 24px 48px -16px rgba(8, 14, 18, .35); }
+.menu[hidden] { display: none; }
+.seg { display: grid; grid-template-columns: repeat(3, 1fr); padding: 4px; border-radius: var(--r-md); background: var(--sunken); margin-bottom: 6px; }
+.seg button { min-height: 52px; display: grid; place-items: center; align-content: center; gap: 2px; border-radius: 11px; font-size: 13px; font-weight: 500; color: var(--ink-2); }
+.seg svg { width: 19px; height: 19px; }
+.seg [aria-checked="true"] { background: var(--surface); color: var(--ink); box-shadow: var(--shadow); }
+.menu__row { width: 100%; min-height: 48px; display: flex; align-items: center; gap: 12px; padding: 0 12px; border-radius: var(--r-md); font-size: 16px; font-weight: 500; text-align: left; }
+.menu__row svg { width: 20px; height: 20px; color: var(--ink-2); }
+@media (hover: hover) and (pointer: fine) { .ib:hover, .menu__row:hover { background: var(--sunken); } }
+.pop { width: min(100% - 24px, 420px); margin: auto auto 12px; border: 0; padding: 24px 20px 20px; border-radius: 28px; background: var(--surface); color: var(--ink); }
+.pop::backdrop { background: rgba(8, 14, 18, .5); }
+.pop h2 { font-size: 22px; font-weight: 600; letter-spacing: -.02em; }
+.pop ul { list-style: none; padding: 0; margin: 18px 0 22px; display: grid; gap: 16px; }
+.pop li { display: grid; grid-template-columns: 44px 1fr; gap: 14px; font-size: 15px; line-height: 1.4; color: var(--ink-2); }
+.pop li > svg { width: 44px; height: 44px; padding: 11px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); }
+.pop b { display: block; color: var(--ink); font-size: 16px; font-weight: 600; }
+.pop .btn { width: 100%; }
+@media (min-width: 860px) { .pop { margin: auto; } }
 </style>
 </head>
 <body data-view="home" data-payment-mode="card" data-currency="inr" data-voucher-brand="swiggy" data-flight-type="domestic" data-flight-trip="oneway">
@@ -351,14 +390,29 @@ body[data-search="on"] #answer, body[data-search="on"] .dial { display: none; }
     <symbol id="l-uber" viewBox="0 0 24 24"><path d="M0 7.97v4.958c0 1.867 1.302 3.101 3 3.101.826 0 1.562-.316 2.094-.87v.736H6.27V7.97H5.082v4.888c0 1.257-.85 2.106-1.947 2.106-1.11 0-1.946-.827-1.946-2.106V7.971H0zm7.44 0v7.925h1.13v-.725c.521.532 1.257.86 2.06.86a3.006 3.006 0 0 0 3.034-3.01 3.01 3.01 0 0 0-3.033-3.024 2.86 2.86 0 0 0-2.049.861V7.971H7.439zm9.869 2.038c-1.687 0-2.965 1.37-2.965 3 0 1.72 1.334 3.01 3.066 3.01 1.053 0 1.913-.463 2.49-1.233l-.826-.611c-.43.577-.996.847-1.664.847-.973 0-1.753-.7-1.912-1.64h4.697v-.373c0-1.72-1.222-3-2.886-3zm6.295.068c-.634 0-1.098.294-1.381.758v-.713h-1.131v5.774h1.142V12.61c0-.894.544-1.47 1.291-1.47H24v-1.065h-.396zm-6.319.928c.85 0 1.564.588 1.756 1.47H15.52c.203-.882.916-1.47 1.765-1.47zm-6.732.012c1.086 0 1.98.883 1.98 2.004a1.993 1.993 0 0 1-1.98 2.001A1.989 1.989 0 0 1 8.56 13.02a1.99 1.99 0 0 1 1.992-2.004z"/></symbol>
     <symbol id="l-amazon" viewBox="0 0 24 24"><path d="M.045 18.02c.072-.116.187-.124.348-.022 3.636 2.11 7.594 3.166 11.87 3.166 2.852 0 5.668-.533 8.447-1.595l.315-.14c.138-.06.234-.1.293-.13.226-.088.39-.046.525.13.12.174.09.336-.12.48-.256.19-.6.41-1.006.654-1.244.743-2.64 1.316-4.185 1.726a17.617 17.617 0 01-10.951-.577 17.88 17.88 0 01-5.43-3.35c-.1-.074-.151-.15-.151-.22 0-.047.021-.09.051-.13zm6.565-6.218c0-1.005.247-1.863.743-2.577.495-.71 1.17-1.25 2.04-1.615.796-.335 1.756-.575 2.912-.72.39-.046 1.033-.103 1.92-.174v-.37c0-.93-.105-1.558-.3-1.875-.302-.43-.78-.65-1.44-.65h-.182c-.48.046-.896.196-1.246.46-.35.27-.575.63-.675 1.096-.06.3-.206.465-.435.51l-2.52-.315c-.248-.06-.372-.18-.372-.39 0-.046.007-.09.022-.15.247-1.29.855-2.25 1.82-2.88.976-.616 2.1-.975 3.39-1.05h.54c1.65 0 2.957.434 3.888 1.29.135.15.27.3.405.48.12.165.224.314.283.45.075.134.15.33.195.57.06.254.105.42.135.51.03.104.062.3.076.615.01.313.02.493.02.553v5.28c0 .376.06.72.165 1.036.105.313.21.54.315.674l.51.674c.09.136.136.256.136.36 0 .12-.06.226-.18.314-1.2 1.05-1.86 1.62-1.963 1.71-.165.135-.375.15-.63.045a6.062 6.062 0 01-.526-.496l-.31-.347a9.391 9.391 0 01-.317-.42l-.3-.435c-.81.886-1.603 1.44-2.4 1.665-.494.15-1.093.227-1.83.227-1.11 0-2.04-.343-2.76-1.034-.72-.69-1.08-1.665-1.08-2.94l-.05-.076zm3.753-.438c0 .566.14 1.02.425 1.364.285.34.675.512 1.155.512.045 0 .106-.007.195-.02.09-.016.134-.023.166-.023.614-.16 1.08-.553 1.424-1.178.165-.28.285-.58.36-.91.09-.32.12-.59.135-.8.015-.195.015-.54.015-1.005v-.54c-.84 0-1.484.06-1.92.18-1.275.36-1.92 1.17-1.92 2.43l-.035-.02zm9.162 7.027c.03-.06.075-.11.132-.17.362-.243.714-.41 1.05-.5a8.094 8.094 0 011.612-.24c.14-.012.28 0 .41.03.65.06 1.05.168 1.172.33.063.09.099.228.099.39v.15c0 .51-.149 1.11-.424 1.8-.278.69-.664 1.248-1.156 1.68-.073.06-.14.09-.197.09-.03 0-.06 0-.09-.012-.09-.044-.107-.12-.064-.24.54-1.26.806-2.143.806-2.64 0-.15-.03-.27-.087-.344-.145-.166-.55-.257-1.224-.257-.243 0-.533.016-.87.046-.363.045-.7.09-1 .135-.09 0-.148-.014-.18-.044-.03-.03-.036-.047-.02-.077 0-.017.006-.03.02-.063v-.06z"/></symbol>
     <symbol id="l-flipkart" viewBox="0 0 24 24"><path d="M3.833 1.333a.993.993 0 0 0-.333.061V1c0-.551.449-1 1-1h14.667c.551 0 1 .449 1 1v.333H3.833zm17.334 2.334H2.833c-.551 0-1 .449-1 1V23c0 .551.449 1 1 1h7.3l1.098-5.645h-2.24c-.051 0-5.158-.241-5.158-.241l4.639-.327-.078-.366-1.978-.285 1.882-.158-.124-.449-3.075-.467s3.341-.373 3.392-.373h3.232l.247-1.331c.289-1.616.945-2.807 1.973-3.693 1.033-.892 2.344-1.332 3.937-1.332.643 0 1.053.151 1.231.463.118.186.201.516.279.859.074.352.14.671.095.903-.057.345-.461.465-1.197.465h-.253c-1.327 0-2.134.763-2.405 2.31l-.243 1.355h1.54c.574 0 .781.402.622 1.306-.17.941-.539 1.36-1.111 1.36H14.9L13.804 24h7.362c.551 0 1-.449 1-1V4.667a1 1 0 0 0-.999-1zM20.5 2.333A.334.334 0 0 0 20.167 2H3.833a.334.334 0 0 0-.333.333V3h17v-.667z"/></symbol>
+    <symbol id="i-dots-vertical" viewBox="0 0 24 24"><path d="M11 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" /><path d="M11 19a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" /><path d="M11 5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" /></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><path d="M8 12a4 4 0 1 0 8 0a4 4 0 1 0 -8 0" /><path d="M3 12h1m8 -9v1m8 8h1m-9 8v1m-6.4 -15.4l.7 .7m12.1 -.7l-.7 .7m0 11.4l.7 .7m-12.1 -.7l-.7 .7" /></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454l0 .008" /></symbol>
+    <symbol id="i-device-desktop" viewBox="0 0 24 24"><path d="M3 5a1 1 0 0 1 1 -1h16a1 1 0 0 1 1 1v10a1 1 0 0 1 -1 1h-16a1 1 0 0 1 -1 -1v-10" /><path d="M7 20h10" /><path d="M9 16v4" /><path d="M15 16v4" /></symbol>
+    <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M16 18a2 2 0 0 1 2 2a2 2 0 0 1 2 -2a2 2 0 0 1 -2 -2a2 2 0 0 1 -2 2m0 -12a2 2 0 0 1 2 2a2 2 0 0 1 2 -2a2 2 0 0 1 -2 -2a2 2 0 0 1 -2 2m-7 12a6 6 0 0 1 6 -6a6 6 0 0 1 -6 -6a6 6 0 0 1 -6 6a6 6 0 0 1 6 6" /></symbol>
+    <symbol id="i-credit-card" viewBox="0 0 24 24"><path d="M3 8a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v8a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3l0 -8" /><path d="M3 10l18 0" /><path d="M7 15l.01 0" /><path d="M11 15l2 0" /></symbol>
   </defs>
 </svg>
 
 <header class="top">
-  <a class="brand" href="#" data-go="home"><span class="brand__mark" aria-hidden="true"><svg><use href="#i-logo"/></svg></span>CardFlow</a>
-  <button class="top__btn top__btn--news" type="button" data-go="rules">What's new</button>
-  <button class="top__btn top__btn--cards" type="button" data-go="wallet"><svg aria-hidden="true"><use href="#i-wallet"/></svg><span id="wallet-count">My cards</span></button>
+  <a class="brand" href="#" data-go="home" aria-label="CardFlow home"><span class="brand__mark" aria-hidden="true"><svg><use href="#i-logo"/></svg></span><span class="brand__name">CardFlow</span></a>
+  <button class="ib ib--cards" type="button" data-go="wallet" id="cards-btn" aria-label="My cards"><svg aria-hidden="true"><use href="#i-credit-card"/></svg><span id="wallet-count"></span></button>
+  <button class="ib" type="button" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg aria-hidden="true"><use href="#i-dots-vertical"/></svg></button>
+  <div class="menu" id="menu" hidden>
+    <div class="seg" data-group="theme" role="radiogroup" aria-label="Theme"><button type="button" role="radio" data-value="light" aria-checked="false" tabindex="-1"><svg aria-hidden="true"><use href="#i-sun"/></svg>Light</button><button type="button" role="radio" data-value="dark" aria-checked="false" tabindex="-1"><svg aria-hidden="true"><use href="#i-moon"/></svg>Dark</button><button type="button" role="radio" data-value="system" aria-checked="true" tabindex="0"><svg aria-hidden="true"><use href="#i-device-desktop"/></svg>System</button></div>
+    <button class="menu__row" type="button" data-go="rules"><svg aria-hidden="true"><use href="#i-sparkles"/></svg>What's new and questions</button>
+  </div>
 </header>
+<dialog class="pop" id="pop" aria-labelledby="pop-title"><h2 id="pop-title" tabindex="-1" autofocus>New in CardFlow</h2>
+  <ul><li><svg aria-hidden="true"><use href="#i-gift"/></svg><span><b>Voucher or card?</b>See when buying a voucher first gets you more, and from which app.</span></li>
+  <li><svg aria-hidden="true"><use href="#i-search"/></svg><span><b>Search by MCC code</b>Type 5511, or just "car".</span></li>
+  <li><svg aria-hidden="true"><use href="#i-car"/></svg><span><b>Cars and scooters</b>See what is left after the dealer's card fee.</span></li></ul>
+  <button class="btn" type="button" id="pop-ok">Got it</button></dialog>
 
 <main class="page" id="main">
   <div class="split" data-panel="home">
@@ -2007,6 +2061,7 @@ body[data-search="on"] #answer, body[data-search="on"] .dial { display: none; }
     return ways.filter(w => w.netHigh > 0).sort((a, b) => b.netHigh - a.netHigh || b.netValueInr - a.netValueInr);
   }
 
+  const POP_ID = '2026-12-26';
   const NEWS = [
     ['Axis Atlas gets cut on 1 Jan 2027', ['Miles to Air India, KrisFlyer and Accor go from 1:2 to 2:1. Other partners go to 1:1.', 'The yearly fee goes up to ₹10,000 + GST from 1 Jul 2027.', 'Axis did not name partners in its notice, and some may have changed already. Check the ratio in Travel EDGE before you move miles.', 'For new spends, HSBC Premier or HDFC DCB pay more.']],
     ['Axis Magnus gets cut on 1 Jan 2027', ['Spend above ₹1.5 lakh a month earns 24 points per ₹200, down from 35. The extra points stop at 20,000 a month.', 'Travel EDGE pays 5X only on the first ₹50,000 a month.', 'From 1 Jul 2027 the yearly fee is ₹15,000 + GST.']],
@@ -2146,7 +2201,8 @@ body[data-search="on"] #answer, body[data-search="on"] .dial { display: none; }
     const { selectedCardIds: mine, tx, trackers } = getState();
     const n = mine.length;
     const ids = n ? mine : CARD_CATALOG.map(c => c.id);
-    $('#wallet-count').textContent = n ? `${n} card${n === 1 ? '' : 's'}` : 'My cards';
+    $('#wallet-count').textContent = n || '';
+    $('#cards-btn').setAttribute('aria-label', n ? `My cards, ${n} picked` : 'My cards');
     $('#wallet-done').disabled = n === 0;
     $('#wallet-done').textContent = n ? `Done, ${n} card${n === 1 ? '' : 's'}` : 'Tick your cards';
     $$('.dial__item[data-place]').forEach(b => b.setAttribute('aria-current', String(b.dataset.place === body.dataset.picked)));
@@ -2198,7 +2254,21 @@ body[data-search="on"] #answer, body[data-search="on"] .dial { display: none; }
 
   function onStateChange() { saveState(); render(); }
 
-  function pickRadio(name, value) { setGroup(name, value); if (name === 'dealer-fee') $('#fee-input').value = value === '0' ? '' : value; if (name === 'payment-mode' && isDealer(place)) $('#fee-input').value = value === 'upi' ? '' : '1.5'; }
+  function setTheme(t) {
+    if (t === 'system') delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme = t;
+    paintTheme();
+    try { localStorage.setItem('cardflow_theme', t); } catch (_) {}
+    setGroup('theme', t);
+  }
+  function setMenu(on) { $('#menu').hidden = !on; $('#menu-btn').setAttribute('aria-expanded', String(on)); }
+  document.addEventListener('click', e => {
+    if (e.target.closest('#menu-btn')) { setMenu($('#menu').hidden); return; }
+    if (e.target.closest('#pop-ok') || e.target.id === 'pop') { $('#pop').close(); return; }
+    if (!e.target.closest('.seg')) setMenu(false);
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#menu').hidden) { setMenu(false); $('#menu-btn').focus(); } });
+
+  function pickRadio(name, value) { setGroup(name, value); if (name === 'theme') setTheme(value); if (name === 'dealer-fee') $('#fee-input').value = value === '0' ? '' : value; if (name === 'payment-mode' && isDealer(place)) $('#fee-input').value = value === 'upi' ? '' : '1.5'; }
 
   let hold = 0;
   const watcher = new IntersectionObserver(seen => {
@@ -2522,8 +2592,16 @@ body[data-search="on"] #answer, body[data-search="on"] .dial { display: none; }
   loadSavedState();
   ['payment-mode', 'currency', 'voucher-brand', 'flight-type', 'flight-trip'].forEach(g => setGroup(g, body.dataset[camel(g)]));
   openPlace('swiggy', { quiet: true });
+  setGroup('theme', document.documentElement.dataset.theme || 'system');
   const start = location.hash.slice(1);
   show(['wallet', 'rules'].includes(start) ? start : 'home', false);
+
+  try {
+    if (!start && localStorage.getItem('cardflow_seen') !== POP_ID) {
+      localStorage.setItem('cardflow_seen', POP_ID);
+      $('#pop').showModal();
+    }
+  } catch (_) {}
 
   window.CardFlow = { getState, routeTransaction, voucherWays, openPlace, show, render, search, PLACES, CARD_CATALOG };
 })();
