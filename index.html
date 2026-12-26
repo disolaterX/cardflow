@@ -105,63 +105,97 @@ summary::-webkit-details-marker { display: none; }
 .top__btn--cards { background: var(--surface); color: var(--ink); box-shadow: var(--shadow); }
 @media (hover: hover) and (pointer: fine) { .top__btn:hover { color: var(--ink); background: var(--sunken); } }
 
-.page { max-width: 1040px; margin: 0 auto; padding: 12px 20px 56px; }
-.h1 { font-size: 30px; line-height: 1.12; font-weight: 600; letter-spacing: -.03em; text-wrap: balance; }
+.page { max-width: 1080px; margin: 0 auto; padding: 4px 20px 180px; }
+.h1 { font-size: 26px; line-height: 1.15; font-weight: 600; letter-spacing: -.03em; text-wrap: balance; }
 .h2 { font-size: 15px; font-weight: 500; color: var(--ink-2); margin: 28px 0 12px; }
 .lede { color: var(--ink-2); margin-top: 8px; text-wrap: pretty; }
-
-.search { position: relative; margin-top: 20px; }
-.search svg { position: absolute; left: 16px; top: 50%; translate: 0 -50%; color: var(--ink-3); pointer-events: none; }
-.search input { width: 100%; height: 54px; padding: 0 16px 0 48px; border-radius: var(--r-md); border: 1px solid var(--line); background: var(--surface); font-size: 17px; outline: 0; }
-.search input::placeholder { color: var(--ink-3); opacity: 1; }
-.search input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
-
-.brands { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 20px; }
-.gift { aspect-ratio: 1.32; border-radius: var(--r-md); padding: 8px; display: grid; place-items: center; text-align: center; background: var(--b); color: var(--t, #fff); font-weight: 600; font-size: 13px; line-height: 1.15; letter-spacing: -.02em; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1); overflow-wrap: anywhere; }
-.kinds { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px 4px; }
-.kind { min-height: 84px; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 8px; padding: 6px 2px; border-radius: var(--r-md); font-size: 13px; line-height: 1.2; font-weight: 500; text-align: center; color: var(--ink); }
-.kind__ico { width: 52px; height: 52px; border-radius: var(--r-md); background: var(--surface); display: grid; place-items: center; color: var(--accent); box-shadow: var(--shadow); }
-.none { padding: 20px 0; color: var(--ink-2); }
 .textbtn { min-height: 44px; font-size: 15px; font-weight: 500; color: var(--accent); }
+.none { padding: 18px 0 6px; color: var(--ink-2); }
 
-.back { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; margin-left: -6px; padding-right: 12px; font-weight: 500; color: var(--ink-2); }
-.back svg { width: 20px; height: 20px; rotate: 180deg; }
-.pay { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-top: 2px; }
+.search { position: relative; margin-top: 14px; }
+.search > svg { position: absolute; left: 18px; top: 50%; translate: 0 -50%; color: var(--ink-3); pointer-events: none; }
+.search input { width: 100%; height: 56px; padding: 0 60px 0 50px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); font-size: 17px; outline: 0; box-shadow: var(--shadow); }
+.search input::placeholder { color: var(--ink-3); opacity: 1; }
+.search input::-webkit-search-cancel-button { display: none; }
+.search input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.search__btn { position: absolute; right: 6px; top: 6px; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; color: var(--ink); background: var(--sunken); }
+
+.hits { margin-top: 14px; display: grid; }
+.hit { display: flex; align-items: center; gap: 14px; min-height: 64px; padding: 6px 4px; border-radius: var(--r-md); text-align: left; width: 100%; }
+.hit b { display: block; font-weight: 500; font-size: 17px; line-height: 1.3; }
+.hit small { display: block; font-size: 14px; color: var(--ink-3); }
+@media (hover: hover) and (pointer: fine) { .hit:hover { background: var(--sunken); } }
+
+.mark { width: 48px; height: 48px; border-radius: 50%; flex: none; display: grid; place-items: center; background: var(--b, var(--sunken)); color: var(--t, #fff); font-weight: 700; font-size: 20px; letter-spacing: -.05em; line-height: 1; }
+.mark svg { width: 50%; height: 50%; }
+.mark .logo { fill: currentColor; stroke: none; }
+.mark .logo--wide { width: 74%; height: 74%; }
+.mark--word { font-size: 12px; }
+
+.dial { position: fixed; z-index: 2; left: 0; right: 0; bottom: 0; display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 12px calc(50% - 40px) calc(10px + env(safe-area-inset-bottom)); background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); box-shadow: 0 -1px 0 var(--line); }
+.dial::-webkit-scrollbar { display: none; }
+.dial__item { flex: none; width: 80px; height: 90px; display: flex; flex-direction: column; align-items: center; gap: 8px; padding-top: 6px; scroll-snap-align: center; font-size: 13px; font-weight: 500; line-height: 1.15; color: var(--ink-2); text-align: center; }
+.dial__item .mark { transition: scale .3s cubic-bezier(.2, 1.3, .4, 1), box-shadow .2s; }
+.dial__item[aria-current="true"] { color: var(--ink); font-weight: 600; }
+.dial__item[aria-current="true"] .mark { scale: 1.1; box-shadow: 0 0 0 3px var(--bg), 0 0 0 5px var(--ink); }
+.dial__more { scroll-snap-align: none; }
+.dial__more .mark { color: var(--ink); }
+
+#answer { margin-top: 18px; }
+.pay { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .pay__name { font-size: 22px; font-weight: 600; letter-spacing: -.025em; line-height: 1.2; }
-.pay__amt { display: flex; align-items: center; min-height: 48px; padding: 0 14px; border-radius: var(--r-md); background: var(--surface); border: 1px solid var(--line); font-size: 17px; font-weight: 600; letter-spacing: -.02em; flex: none; }
+.pay__code { font-size: 14px; color: var(--ink-2); margin-top: 2px; }
+.pay__amt { display: flex; align-items: center; min-height: 48px; padding: 0 16px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); font-size: 17px; font-weight: 600; letter-spacing: -.02em; flex: none; }
 .pay__amt:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
-.pay__amt input { width: 5.4em; border: 0; background: none; outline: 0; padding: 0; text-align: right; font-weight: 600; letter-spacing: inherit; }
+.pay__amt input { width: 4.6em; border: 0; background: none; outline: 0; padding: 0; text-align: right; font-weight: 600; letter-spacing: inherit; }
 .pills { display: flex; gap: 8px; margin: 14px -20px 0; padding: 2px 20px; overflow-x: auto; scrollbar-width: none; }
 .pills::-webkit-scrollbar { display: none; }
 .pill { flex: none; min-height: 44px; padding: 0 16px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); font-size: 15px; font-weight: 500; color: var(--ink-2); white-space: nowrap; }
 .pill[aria-checked="true"] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
 
-.best { margin-top: 20px; }
-.art { position: relative; display: block; aspect-ratio: 2.05; border-radius: var(--r-md); padding: 18px 20px; color: var(--cfg, #fff); background: linear-gradient(135deg, var(--c1, #26302C), var(--c2, #46544E)); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .12), 0 18px 32px -20px rgba(12, 28, 22, .55); overflow: hidden; }
-.art::after { content: ''; position: absolute; right: 20px; top: 20px; width: 38px; height: 28px; border-radius: var(--r-sm); background: linear-gradient(135deg, #E9EDF0, #B4BDC3); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .14); }
-.art__bank { font-size: 13px; font-weight: 500; opacity: .86; }
-.art__name { position: absolute; left: 20px; right: 20px; bottom: 16px; font-size: 17px; font-weight: 600; letter-spacing: -.02em; line-height: 1.15; }
-.best__use { margin-top: 20px; font-size: 22px; font-weight: 600; letter-spacing: -.02em; line-height: 1.25; }
-.best__how { color: var(--ink-2); margin-top: 2px; }
-.best__num { margin-top: 14px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; }
-.best__num b { font-size: 40px; line-height: 1.05; font-weight: 600; letter-spacing: -.045em; color: var(--accent); }
-.best__num b.is-range { font-size: 30px; letter-spacing: -.035em; }
-.best__num span { font-size: 15px; color: var(--ink-2); }
-.best__up { margin-top: 12px; display: grid; gap: 6px; font-size: 15px; line-height: 1.4; color: var(--ink-2); }
-.best__up li { display: grid; grid-template-columns: 62px 1fr; gap: 8px; }
-.best__up b { font-weight: 600; color: var(--ink); }
-.note { margin-top: 14px; padding: 12px 14px; border-radius: var(--r-md); background: var(--warn-soft); color: var(--warn); font-size: 15px; line-height: 1.45; }
+.stage { perspective: 900px; max-width: 310px; margin: 22px auto 0; }
+.card { text-align: left; --sheen: rgba(255, 255, 255, .17); position: relative; display: block; aspect-ratio: 1.586; border-radius: 18px; overflow: hidden; color: var(--cfg, #fff); background: linear-gradient(112deg, transparent 28%, var(--sheen) 44%, transparent 58%), repeating-linear-gradient(92deg, rgba(255, 255, 255, .03) 0 1px, transparent 1px 3px), linear-gradient(135deg, var(--c1, #26302C), var(--c2, #46544E)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35), inset 0 0 0 1px rgba(255, 255, 255, .1); }
+.card[data-card="liveplus"] { --sheen: #fff; }
+.card::before, .card::after { content: ''; position: absolute; inset: 0; background: var(--cacc, color-mix(in srgb, var(--cfg) 42%, var(--c2))); clip-path: polygon(100% 34%, 100% 100%, 58% 100%); }
+.card::after { background: rgba(0, 0, 0, .2); clip-path: polygon(100% 66%, 100% 100%, 58% 100%); }
+.card__bank, .card__name, .card__chip { position: absolute; left: 20px; z-index: 1; }
+.card__bank { top: 18px; font-size: 14px; font-weight: 500; }
+.card__name { bottom: 16px; right: 34%; font-size: 18px; font-weight: 600; letter-spacing: -.015em; line-height: 1.12; }
+.card__chip { top: 38%; width: 38px; height: 29px; border-radius: 6px; background: linear-gradient(90deg, transparent 32%, rgba(0, 0, 0, .26) 32% 34%, transparent 34% 66%, rgba(0, 0, 0, .26) 66% 68%, transparent 68%), linear-gradient(transparent 48%, rgba(0, 0, 0, .2) 48% 52%, transparent 52%), linear-gradient(135deg, #F0DFAE, #B99A55); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .12); }
+.stage .card { transform: rotateX(9deg) rotateY(-7deg) rotateZ(.8deg); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .4), inset 0 0 0 1px rgba(255, 255, 255, .1), 0 30px 40px -24px color-mix(in oklab, var(--shop, #223) 45%, rgba(8, 14, 18, .7)), 0 6px 12px -5px rgba(8, 14, 18, .3); }
+
+.best { text-align: center; }
+.best__num { margin-top: 20px; font-size: 76px; line-height: 1; font-weight: 600; letter-spacing: -.04em; }
+.best__num small { display: block; font-size: 17px; font-weight: 500; letter-spacing: 0; color: var(--ink-2); margin-bottom: 2px; }
+.best__pct { margin-top: 6px; font-size: 17px; font-weight: 500; }
+.best__use { margin-top: 16px; font-size: 20px; font-weight: 600; letter-spacing: -.02em; line-height: 1.25; text-wrap: balance; }
+.best__how { color: var(--ink-2); margin-top: 3px; text-wrap: pretty; }
+.steps { margin-top: 18px; text-align: left; display: grid; gap: 10px; counter-reset: s; }
+.steps li { counter-increment: s; display: grid; grid-template-columns: 28px 1fr; gap: 12px; line-height: 1.4; padding-top: 2px; }
+.steps li::before { content: counter(s); width: 28px; height: 28px; margin-top: -3px; border-radius: 50%; display: grid; place-items: center; font-size: 14px; font-weight: 600; background: var(--ink); color: var(--bg); }
+.note { margin-top: 16px; padding: 12px 16px; border-radius: var(--r-md); background: var(--warn-soft); color: var(--warn); font-size: 15px; line-height: 1.45; text-align: left; }
 .fold > summary { display: flex; align-items: center; justify-content: space-between; min-height: 48px; font-size: 15px; font-weight: 500; color: var(--ink-2); }
 .fold > summary svg { width: 18px; height: 18px; rotate: 90deg; transition: rotate .2s var(--ease); }
 .fold[open] > summary svg { rotate: -90deg; }
-.best .fold { margin-top: 8px; }
+.best .fold { margin-top: 10px; text-align: left; }
 .facts { display: grid; gap: 8px; padding: 0 0 16px; font-size: 15px; line-height: 1.45; color: var(--ink-2); }
 .facts li { padding-left: 14px; position: relative; text-wrap: pretty; }
 .facts li::before { content: ''; position: absolute; left: 0; top: .62em; width: 4px; height: 4px; border-radius: 50%; background: currentColor; opacity: .6; }
-
-.ask { width: 100%; margin-top: 16px; min-height: 52px; padding: 10px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; border-radius: var(--r-md); background: var(--accent-soft); color: var(--ink); font-size: 15px; }
+.ask { width: 100%; margin-top: 18px; min-height: 52px; padding: 10px 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px; border-radius: 999px; background: var(--accent-soft); color: var(--ink); font-size: 15px; }
 .ask b { font-weight: 600; margin-left: 6px; color: var(--accent); }
 .ask svg { width: 18px; height: 18px; color: var(--accent); }
+
+.pockets { margin-top: 22px; display: grid; gap: 20px; }
+.pocket .card { aspect-ratio: auto; height: 116px; margin: 0 12px; border-radius: 16px 16px 0 0; }
+.pocket .card::before { clip-path: polygon(100% 0, 100% 100%, 72% 100%); }
+.pocket .card::after { clip-path: polygon(100% 52%, 100% 100%, 72% 100%); }
+.pocket .card__chip { display: none; }
+.pocket .card__name { top: 38px; bottom: auto; right: 24%; font-size: 19px; }
+.pocket__front { position: relative; z-index: 1; margin-top: -36px; padding: 16px; border-radius: var(--r-lg); background: var(--surface); box-shadow: var(--shadow), 0 -8px 16px -8px rgba(8, 14, 18, .22); }
+.pocket__marks { display: flex; flex-wrap: wrap; gap: 8px; }
+.pocket__marks + p { margin-top: 12px; }
+.pocket p { font-size: 15px; line-height: 1.4; color: var(--ink-2); }
+
 .list { border-radius: var(--r-lg); background: var(--surface); box-shadow: var(--shadow); overflow: hidden; }
 .list > * + * { box-shadow: inset 0 1px 0 var(--line); }
 .row { display: flex; align-items: center; gap: 14px; min-height: 68px; padding: 11px 18px; cursor: pointer; }
@@ -191,7 +225,6 @@ summary::-webkit-details-marker { display: none; }
 .switch:checked { background: #0B7A58; }
 .switch:checked::after { transform: translateX(18px); }
 
-.empty { display: none; }
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; padding: 0 24px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font-weight: 600; cursor: pointer; }
 .btn[disabled] { opacity: .45; cursor: default; }
 .btn--quiet { background: var(--sunken); color: var(--ink); }
@@ -233,32 +266,42 @@ summary::-webkit-details-marker { display: none; }
 .scan__actions { display: flex; gap: 10px; margin-top: 16px; }
 .scan__actions .btn { flex: 1; padding: 0 14px; }
 
-body:not([data-view="rules"]) .faq { display: none; }
-body:not([data-view="rules"]) .foot { display: none; }
+body[data-view="home"] { background: radial-gradient(130% 620px at 50% 150px, color-mix(in oklab, var(--shop, var(--bg)) 26%, var(--bg)), var(--bg) 80%) no-repeat var(--bg); }
+body:not([data-view="rules"]) .faq, body:not([data-view="rules"]) .foot { display: none; }
+body:not([data-view="home"]) .page { padding-bottom: 56px; }
+body[data-search="on"] #answer, body[data-search="on"] .dial { display: none; }
 @media (max-width: 859px) {
-  body[data-view="home"] #answer, body[data-view="answer"] #picker { display: none; }
-  .top { padding-inline: 16px; }
+  .top { padding: calc(8px + env(safe-area-inset-top)) 20px 10px; }
   .top__btn--news { padding: 0 8px; }
   .top__btn--cards { padding: 0 12px; }
 }
 @media (min-width: 860px) {
-  .page { padding-top: 28px; }
-  .split { display: grid; grid-template-columns: minmax(0, 1fr) 420px; gap: 56px; align-items: start; }
+  .page { padding: 24px 20px 72px; }
+  .top { max-width: 1080px; }
+  .split { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 72px; align-items: start; }
   .h1 { font-size: 40px; }
-  .back { display: none; }
-  #answer { position: sticky; top: 20px; }
-  body:not([data-picked]) #answer > :not(.empty) { display: none; }
-  body:not([data-picked]) .empty { display: grid; place-items: center; text-align: center; min-height: 380px; padding: 32px; border-radius: var(--r-lg); border: 1.5px dashed var(--line); color: var(--ink-3); }
-  .gift { font-size: 15px; }
-  .gift[aria-current="true"] { outline: 2px solid var(--ink); outline-offset: 3px; }
-  .kind[aria-current="true"] .kind__ico { background: var(--accent); color: var(--accent-ink); }
-  .dock { margin-bottom: 0; border-radius: var(--r-md); }
+  #answer { margin-top: 0; }
+  body[data-search="on"] #answer { display: block; }
+  .dial { position: static; display: grid; grid-template-columns: repeat(5, 1fr); gap: 22px 8px; padding: 0; margin-top: 32px; background: none; backdrop-filter: none; -webkit-backdrop-filter: none; box-shadow: none; }
+  .dial__item { width: auto; height: auto; padding: 8px 0; font-size: 15px; gap: 12px; }
+  .dial__item .mark { width: 64px; height: 64px; font-size: 26px; }
+  .dial__item .mark--word { font-size: 15px; }
+  .hits { grid-template-columns: 1fr 1fr; gap: 0 20px; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .best { animation: rise .32s var(--ease); }
-  @keyframes rise { from { opacity: 0; transform: translateY(10px); } }
+  .stage .card.is-new { animation: deal .5s cubic-bezier(.2, 1.2, .35, 1); }
+  @keyframes deal { from { transform: translateY(80px) rotateX(-26deg) scale(.92); opacity: 0; } }
+  .best__num { animation: rise .3s var(--ease); }
+  @keyframes rise { from { opacity: 0; transform: translateY(12px); } }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; } }
+
+    .card--voucher { background: linear-gradient(135deg, color-mix(in oklab, var(--shop), white 14%), color-mix(in oklab, var(--shop), black 38%)); color: #fff; }
+    [tabindex="-1"]:focus { outline: 0; }
+
+.dealer__q { margin: 14px 0 8px; font-size: 14px; color: var(--ink-2); }
+.checked { margin-top: 14px; font-size: 14px; color: var(--ink-2); text-align: left; }
+@media (max-width: 359px) { .top__btn { font-size: 14px; } .brand { font-size: 0; gap: 0; } }
 </style>
 </head>
 <body data-view="home" data-payment-mode="card" data-currency="inr" data-voucher-brand="swiggy" data-flight-type="domestic" data-flight-trip="oneway">
@@ -291,6 +334,23 @@ body:not([data-view="rules"]) .foot { display: none; }
     <symbol id="i-search" viewBox="0 0 24 24"><path d="M3 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0M21 21l-6-6"/></symbol>
     <symbol id="i-dots" viewBox="0 0 24 24"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3"/></symbol>
     <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M9 6l6 6l-6 6"/></symbol>
+    <symbol id="i-car" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M5 17a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /><path d="M15 17a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /><path d="M5 17h-2v-6l2 -5h9l4 5h1a2 2 0 0 1 2 2v4h-2m-4 0h-6m-6 -6h15m-6 0v-5" /></symbol>
+    <symbol id="i-motorbike" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M2 16a3 3 0 1 0 6 0a3 3 0 1 0 -6 0" /><path d="M16 16a3 3 0 1 0 6 0a3 3 0 1 0 -6 0" /><path d="M7.5 14h5l4 -4h-10.5m1.5 4l4 -4" /><path d="M13 6h2l1.5 3l2 4" /></symbol>
+    <symbol id="i-device-laptop" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M3 19l18 0" /><path d="M5 7a1 1 0 0 1 1 -1h12a1 1 0 0 1 1 1v8a1 1 0 0 1 -1 1h-12a1 1 0 0 1 -1 -1l0 -8" /></symbol>
+    <symbol id="i-pill" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M4.5 12.5l8 -8a4.94 4.94 0 0 1 7 7l-8 8a4.94 4.94 0 0 1 -7 -7" /><path d="M8.5 8.5l7 7" /></symbol>
+    <symbol id="i-stethoscope" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M6 4h-1a2 2 0 0 0 -2 2v3.5a5.5 5.5 0 0 0 11 0v-3.5a2 2 0 0 0 -2 -2h-1" /><path d="M8 15a6 6 0 1 0 12 0v-3" /><path d="M11 3v2" /><path d="M6 3v2" /><path d="M18 10a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /></symbol>
+    <symbol id="i-sofa" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M4 11a2 2 0 0 1 2 2v1h12v-1a2 2 0 1 1 4 0v5a1 1 0 0 1 -1 1h-18a1 1 0 0 1 -1 -1v-5a2 2 0 0 1 2 -2" /><path d="M4 11v-3a3 3 0 0 1 3 -3h10a3 3 0 0 1 3 3v3" /><path d="M12 5v9" /></symbol>
+    <symbol id="i-qrcode" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M4 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4" /><path d="M7 17l0 .01" /><path d="M14 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4" /><path d="M7 7l0 .01" /><path d="M4 15a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4" /><path d="M17 7l0 .01" /><path d="M14 14l3 0" /><path d="M20 14l0 .01" /><path d="M14 14l0 3" /><path d="M14 20l3 0" /><path d="M17 17l3 0" /><path d="M20 17l0 3" /></symbol>
+    <symbol id="i-train" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M21 13c0 -3.87 -3.37 -7 -10 -7h-8" /><path d="M3 15h16a2 2 0 0 0 2 -2" /><path d="M3 6v5h17.5" /><path d="M3 11v4" /><path d="M8 11v-5" /><path d="M13 11v-4.5" /><path d="M3 19h18" /></symbol>
+    <symbol id="i-tool" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M7 10h3v-3l-3.5 -3.5a6 6 0 0 1 8 8l6 6a2 2 0 0 1 -3 3l-6 -6a6 6 0 0 1 -8 -8l3.5 3.5" /></symbol>
+    <symbol id="i-barbell" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M2 12h1" /><path d="M6 8h-2a1 1 0 0 0 -1 1v6a1 1 0 0 0 1 1h2" /><path d="M6 7v10a1 1 0 0 0 1 1h1a1 1 0 0 0 1 -1v-10a1 1 0 0 0 -1 -1h-1a1 1 0 0 0 -1 1" /><path d="M9 12h6" /><path d="M15 7v10a1 1 0 0 0 1 1h1a1 1 0 0 0 1 -1v-10a1 1 0 0 0 -1 -1h-1a1 1 0 0 0 -1 1" /><path d="M18 8h2a1 1 0 0 1 1 1v6a1 1 0 0 1 -1 1h-2" /><path d="M22 12h-1" /></symbol>
+    <symbol id="i-cut" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M4 17a3 3 0 1 0 6 0a3 3 0 1 0 -6 0" /><path d="M14 17a3 3 0 1 0 6 0a3 3 0 1 0 -6 0" /><path d="M9.15 14.85l8.85 -10.85" /><path d="M6 4l8.85 10.85" /></symbol>
+    <symbol id="i-world" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0" /><path d="M3.6 9h16.8" /><path d="M3.6 15h16.8" /><path d="M11.5 3a17 17 0 0 0 0 18" /><path d="M12.5 3a17 17 0 0 1 0 18" /></symbol>
+    <symbol id="l-swiggy" viewBox="0 0 24 24"><path d="M12.034 24c-.376-.411-2.075-2.584-3.95-5.513-.547-.916-.901-1.63-.833-1.814.178-.48 3.355-.743 4.333-.308.298.132.29.307.29.409 0 .44-.022 1.619-.022 1.619a.441.441 0 1 0 .883-.002l-.005-2.939c0-.255-.278-.319-.331-.329-.511-.002-1.548-.006-2.661-.006-2.457 0-3.006.101-3.423-.172-.904-.591-2.383-4.577-2.417-6.819C3.849 4.964 5.723 2.225 8.362.868A8.13 8.13 0 0 1 12.026 0c4.177 0 7.617 3.153 8.075 7.209l.001.011c.084.981-5.321 1.189-6.39.904-.164-.044-.206-.212-.206-.284L13.5 4.996a.442.442 0 0 0-.884.002l.009 3.866a.33.33 0 0 0 .268.32l3.354-.001c1.79 0 2.542.207 3.042.588.333.254.461.739.349 1.37C18.633 16.755 12.273 23.71 12.034 24z"/></symbol>
+    <symbol id="l-zomato" viewBox="0 0 24 24"><path d="M19.615 9.45l-1.258.473-.167.71-.446.021-.115.978h.408l-.211 1.51c-.131.939.036 1.381.865 1.381.488 0 .91-.175 1.135-.297l.145-.9c-.167.083-.436.19-.618.19-.247 0-.276-.13-.225-.488l.189-1.396h.843c.03-.206.131-.877.16-1h-.865zm-3.779 1.002c-.115.002-.236.01-.361.026a3.592 3.592 0 0 0-1.347.432l.26.789c.269-.15.615-.28.978-.326.538-.066.757.1.79.375.014.109.004.199-.005.289l-.014.056a3.46 3.46 0 0 0-1.097-.036c-.518.063-.943.273-1.204.6a1.324 1.324 0 0 0-.225 1.034c.127.583.553.84 1.199.76.45-.055.812-.27 1.076-.63a2.665 2.665 0 0 1-.03.304 1.74 1.74 0 0 1-.072.29l1.244.001a3.657 3.657 0 0 1-.001-.365c.036-.459.118-1.143.247-2.051a2.397 2.397 0 0 0-.002-.59c-.08-.644-.628-.969-1.436-.958zm6.536.063c-1.194 0-2.107 1.067-2.107 2.342 0 .959.552 1.693 1.628 1.693 1.2 0 2.107-1.067 2.107-2.35 0-.95-.538-1.685-1.628-1.685zm-11.777.041c-.538 0-1.12.465-1.52 1.236.102-.504.08-1.076.051-1.198a8.964 8.964 0 0 1-1.287.122 6.9 6.9 0 0 1-.073 1.243l-.167 1.145c-.066.45-.138.969-.211 1.297h1.353c.007-.199.058-.511.094-.786l.116-.786c.095-.511.502-1.114.815-1.114.182 0 .175.176.124.504l-.131.885c-.066.45-.138.969-.211 1.297h1.367c.008-.199.051-.512.088-.786l.116-.786c.094-.512.502-1.114.814-1.114.182 0 .175.168.146.396l-.327 2.29H13l.438-2.609c.095-.649.044-1.236-.676-1.236-.523 0-1.09.443-1.49 1.182.087-.61.036-1.182-.677-1.182zm-4.88.008c-1.177 0-2.08 1.053-2.08 2.312 0 .946.546 1.67 1.608 1.67 1.185 0 2.08-1.052 2.08-2.319 0-.938-.531-1.663-1.607-1.663zm-5.126.091c-.05.39-.102.778-.175 1.13.328-.008.619-.016 1.411-.016l-1.81 1.96-.015.703c.444-.03.997-.039 1.63-.039.566 0 1.134.008 1.497.039.065-.458.13-.763.21-1.137-.275.015-.755.023-1.512.023l1.81-1.969.023-.694c-.437.023-.83.03-1.52.03-.749 0-.975-.007-1.549-.03zm4.988.927c.255 0 .408.228.408.701 0 .687-.276 1.251-.626 1.251-.261 0-.414-.236-.414-.702 0-.694.283-1.25.632-1.25zm16.629 0c.254 0 .407.228.407.701 0 .687-.276 1.251-.625 1.251-.262 0-.415-.236-.415-.702 0-.694.284-1.25.633-1.25zM15.51 12.64c.206-.003.403.024.55.058l-.013.118c-.075.44-.39.881-.848.938-.31.037-.578-.148-.608-.39a.538.538 0 0 1 .114-.41c.117-.159.336-.268.599-.3.069-.009.138-.013.206-.014Z"/></symbol>
+    <symbol id="l-uber" viewBox="0 0 24 24"><path d="M0 7.97v4.958c0 1.867 1.302 3.101 3 3.101.826 0 1.562-.316 2.094-.87v.736H6.27V7.97H5.082v4.888c0 1.257-.85 2.106-1.947 2.106-1.11 0-1.946-.827-1.946-2.106V7.971H0zm7.44 0v7.925h1.13v-.725c.521.532 1.257.86 2.06.86a3.006 3.006 0 0 0 3.034-3.01 3.01 3.01 0 0 0-3.033-3.024 2.86 2.86 0 0 0-2.049.861V7.971H7.439zm9.869 2.038c-1.687 0-2.965 1.37-2.965 3 0 1.72 1.334 3.01 3.066 3.01 1.053 0 1.913-.463 2.49-1.233l-.826-.611c-.43.577-.996.847-1.664.847-.973 0-1.753-.7-1.912-1.64h4.697v-.373c0-1.72-1.222-3-2.886-3zm6.295.068c-.634 0-1.098.294-1.381.758v-.713h-1.131v5.774h1.142V12.61c0-.894.544-1.47 1.291-1.47H24v-1.065h-.396zm-6.319.928c.85 0 1.564.588 1.756 1.47H15.52c.203-.882.916-1.47 1.765-1.47zm-6.732.012c1.086 0 1.98.883 1.98 2.004a1.993 1.993 0 0 1-1.98 2.001A1.989 1.989 0 0 1 8.56 13.02a1.99 1.99 0 0 1 1.992-2.004z"/></symbol>
+    <symbol id="l-amazon" viewBox="0 0 24 24"><path d="M.045 18.02c.072-.116.187-.124.348-.022 3.636 2.11 7.594 3.166 11.87 3.166 2.852 0 5.668-.533 8.447-1.595l.315-.14c.138-.06.234-.1.293-.13.226-.088.39-.046.525.13.12.174.09.336-.12.48-.256.19-.6.41-1.006.654-1.244.743-2.64 1.316-4.185 1.726a17.617 17.617 0 01-10.951-.577 17.88 17.88 0 01-5.43-3.35c-.1-.074-.151-.15-.151-.22 0-.047.021-.09.051-.13zm6.565-6.218c0-1.005.247-1.863.743-2.577.495-.71 1.17-1.25 2.04-1.615.796-.335 1.756-.575 2.912-.72.39-.046 1.033-.103 1.92-.174v-.37c0-.93-.105-1.558-.3-1.875-.302-.43-.78-.65-1.44-.65h-.182c-.48.046-.896.196-1.246.46-.35.27-.575.63-.675 1.096-.06.3-.206.465-.435.51l-2.52-.315c-.248-.06-.372-.18-.372-.39 0-.046.007-.09.022-.15.247-1.29.855-2.25 1.82-2.88.976-.616 2.1-.975 3.39-1.05h.54c1.65 0 2.957.434 3.888 1.29.135.15.27.3.405.48.12.165.224.314.283.45.075.134.15.33.195.57.06.254.105.42.135.51.03.104.062.3.076.615.01.313.02.493.02.553v5.28c0 .376.06.72.165 1.036.105.313.21.54.315.674l.51.674c.09.136.136.256.136.36 0 .12-.06.226-.18.314-1.2 1.05-1.86 1.62-1.963 1.71-.165.135-.375.15-.63.045a6.062 6.062 0 01-.526-.496l-.31-.347a9.391 9.391 0 01-.317-.42l-.3-.435c-.81.886-1.603 1.44-2.4 1.665-.494.15-1.093.227-1.83.227-1.11 0-2.04-.343-2.76-1.034-.72-.69-1.08-1.665-1.08-2.94l-.05-.076zm3.753-.438c0 .566.14 1.02.425 1.364.285.34.675.512 1.155.512.045 0 .106-.007.195-.02.09-.016.134-.023.166-.023.614-.16 1.08-.553 1.424-1.178.165-.28.285-.58.36-.91.09-.32.12-.59.135-.8.015-.195.015-.54.015-1.005v-.54c-.84 0-1.484.06-1.92.18-1.275.36-1.92 1.17-1.92 2.43l-.035-.02zm9.162 7.027c.03-.06.075-.11.132-.17.362-.243.714-.41 1.05-.5a8.094 8.094 0 011.612-.24c.14-.012.28 0 .41.03.65.06 1.05.168 1.172.33.063.09.099.228.099.39v.15c0 .51-.149 1.11-.424 1.8-.278.69-.664 1.248-1.156 1.68-.073.06-.14.09-.197.09-.03 0-.06 0-.09-.012-.09-.044-.107-.12-.064-.24.54-1.26.806-2.143.806-2.64 0-.15-.03-.27-.087-.344-.145-.166-.55-.257-1.224-.257-.243 0-.533.016-.87.046-.363.045-.7.09-1 .135-.09 0-.148-.014-.18-.044-.03-.03-.036-.047-.02-.077 0-.017.006-.03.02-.063v-.06z"/></symbol>
+    <symbol id="l-flipkart" viewBox="0 0 24 24"><path d="M3.833 1.333a.993.993 0 0 0-.333.061V1c0-.551.449-1 1-1h14.667c.551 0 1 .449 1 1v.333H3.833zm17.334 2.334H2.833c-.551 0-1 .449-1 1V23c0 .551.449 1 1 1h7.3l1.098-5.645h-2.24c-.051 0-5.158-.241-5.158-.241l4.639-.327-.078-.366-1.978-.285 1.882-.158-.124-.449-3.075-.467s3.341-.373 3.392-.373h3.232l.247-1.331c.289-1.616.945-2.807 1.973-3.693 1.033-.892 2.344-1.332 3.937-1.332.643 0 1.053.151 1.231.463.118.186.201.516.279.859.074.352.14.671.095.903-.057.345-.461.465-1.197.465h-.253c-1.327 0-2.134.763-2.405 2.31l-.243 1.355h1.54c.574 0 .781.402.622 1.306-.17.941-.539 1.36-1.111 1.36H14.9L13.804 24h7.362c.551 0 1-.449 1-1V4.667a1 1 0 0 0-.999-1zM20.5 2.333A.334.334 0 0 0 20.167 2H3.833a.334.334 0 0 0-.333.333V3h17v-.667z"/></symbol>
   </defs>
 </svg>
 
@@ -301,28 +361,29 @@ body:not([data-view="rules"]) .foot { display: none; }
 </header>
 
 <main class="page" id="main">
-  <div class="split" data-panel="home answer">
+  <div class="split" data-panel="home">
     <section id="picker" aria-labelledby="pick-title">
       <h1 class="h1" id="pick-title" tabindex="-1">What are you paying for?</h1>
       <div class="search">
         <svg aria-hidden="true"><use href="#i-search"/></svg>
-        <input id="search" type="search" placeholder="Shop, app or bill" aria-label="Search for a shop, app or bill" autocomplete="off" enterkeyhint="search">
+        <input id="search" type="search" placeholder="Shop, type or MCC code" aria-label="Search for a shop, a type or an MCC code" autocomplete="off" enterkeyhint="search">
+        <button class="search__btn" type="button" id="scan-btn" aria-haspopup="dialog" aria-label="Scan the shop's QR"><svg aria-hidden="true"><use href="#i-qrcode"/></svg></button>
+        <button class="search__btn" type="button" id="search-close" aria-label="Close search" hidden><svg aria-hidden="true"><use href="#i-x"/></svg></button>
       </div>
-      <div class="brands" id="brands"></div>
-      <h2 class="h2" id="kinds-title">Or pick a type</h2>
-      <div class="kinds" id="kinds"></div>
-      <p class="none" id="none" hidden>No match. <button class="textbtn" type="button" data-place="other">Use "Anything else"</button></p>
-      <button class="textbtn" type="button" id="scan-btn" aria-haspopup="dialog">Not sure? Scan the shop's QR</button>
+      <div id="found" hidden>
+        <p class="none" id="none" hidden></p>
+        <div class="hits" id="hits"></div>
+      </div>
+      <nav class="dial" id="dial" aria-label="Shops"></nav>
     </section>
 
     <section id="answer" aria-label="Your best card">
-      <div class="empty"><p>Pick a shop or a bill<br>and your best card shows here.</p></div>
-      <button class="back" type="button" data-back><svg aria-hidden="true"><use href="#i-arrow-right"/></svg>Back</button>
       <div class="pay">
-        <h2 class="pay__name" id="pay-name" tabindex="-1"></h2>
+        <div><h2 class="pay__name" id="pay-name" tabindex="-1"></h2><p class="pay__code" id="pay-code"></p></div>
         <label class="pay__amt"><span class="visually-hidden">Amount in rupees</span><span aria-hidden="true">₹</span><input id="amount-input" type="text" inputmode="numeric" value="5,000" maxlength="11" autocomplete="off"></label>
       </div>
       <div class="pills" id="where-group" role="radiogroup" aria-label="Where are you paying?" data-group="where" hidden></div>
+        <div id="dealer" hidden><p class="dealer__q" id="dealer-q">Fee the dealer adds for card</p><div class="pills" data-group="dealer-fee" role="radiogroup" aria-labelledby="dealer-q"><button class="pill" type="button" role="radio" data-value="0">None</button><button class="pill" type="button" role="radio" data-value="1">1%</button><button class="pill" type="button" role="radio" data-value="1.5">1.5%</button><button class="pill" type="button" role="radio" data-value="2">2%</button></div></div>
       <div id="result" aria-live="polite"></div>
 
       <details class="list fold opts" id="opts">
@@ -338,7 +399,6 @@ body:not([data-view="rules"]) .foot { display: none; }
           <div class="field" data-for="vouchers"><span class="field__label" id="l-brand">Which gift card?</span>
             <div class="pills" role="radiogroup" aria-labelledby="l-brand" data-group="voucher-brand"><button class="pill" type="button" role="radio" data-value="swiggy">Swiggy</button><button class="pill" type="button" role="radio" data-value="amazon">Amazon</button><button class="pill" type="button" role="radio" data-value="flipkart">Flipkart</button><button class="pill" type="button" role="radio" data-value="myntra">Myntra</button><button class="pill" type="button" role="radio" data-value="other">Other</button></div></div>
           <label class="sw" data-for="dining"><span>It is the weekend<small>And the restaurant is not in a hotel or mall food court</small></span><input class="switch" type="checkbox" role="switch" id="opt-weekend"></label>
-          <label class="sw" data-for="food_delivery"><span>I can buy a Swiggy gift card first<small>Often earns more than paying in the app</small></span><input class="switch" type="checkbox" role="switch" id="opt-food-voucher"></label>
           <label class="sw" id="f-tata"><span>It is a Tata brand<small>BigBasket, Croma, 1mg, Air India, Taj, Westside, Titan, Tanishq</small></span><input class="switch" type="checkbox" role="switch" id="opt-tata"></label>
           <div class="field"><label class="field__label" for="fee-input">Extra fee for paying by card</label>
             <div class="field__in"><input id="fee-input" type="text" inputmode="decimal" placeholder="0" aria-describedby="fee-help"><span aria-hidden="true">%</span></div><p class="field__help" id="fee-help">Shown on the payment page. Leave empty if there is none.</p></div>
@@ -355,8 +415,9 @@ body:not([data-view="rules"]) .foot { display: none; }
   </div>
 
   <section class="narrow" data-panel="wallet" aria-labelledby="wallet-title" hidden>
-    <h1 class="h1" id="wallet-title" tabindex="-1">Which cards do you have?</h1>
-    <p class="lede">Saved only on this device.</p>
+    <h1 class="h1" id="wallet-title" tabindex="-1">My cards</h1>
+    <div class="pockets" id="pockets"></div>
+    <h2 class="h2" id="wallet-sub">Tick the cards you have. Saved only on this device.</h2>
     <div class="search"><svg aria-hidden="true"><use href="#i-search"/></svg><input id="wallet-search" type="search" placeholder="Bank or card name" aria-label="Search cards" autocomplete="off"></div>
     <div id="wallet-list"></div>
     <p class="none" id="wallet-none" hidden>CardFlow does not have that card yet.</p>
@@ -403,7 +464,7 @@ body:not([data-view="rules"]) .foot { display: none; }
     <details><summary>What changes on Axis Atlas in 2027?</summary><p>From 1 January 2027, EDGE Mile transfers to Air India, KrisFlyer and Accor go from 1:2 to 2:1, and other partners to 1:1. The annual fee rises to ₹10,000 + GST from July 2027.</p></details>
     <details><summary>Is CardFlow free, and does it store my data?</summary><p>Yes, it is free. It runs in your browser, and the cards you pick are saved only on your device.</p></details>
 </section>
-<footer class="foot">Checked against bank terms, Oct to Dec 2026. Banks change rules often, so check big payments with your bank first.</footer>
+<footer class="foot">Checked against bank terms where we could read them, Oct to Dec 2026. Voucher rates come from the apps' own pages and some blogs. Banks change rules often, so check big payments with your bank first.</footer>
 
 <script>
 (() => {
@@ -442,8 +503,8 @@ body:not([data-view="rules"]) .foot { display: none; }
       base: { pct: 1 },
       at: { amazon: cat => cat === 'utilities'
         ? { pct: 2, warn: 'ICICI\'s page does not confirm 2% on bills paid on Amazon. Check your first cashback.' }
-        : { pct: 3, hi: 5, warn: ['flights', 'hotels', 'bus'].includes(cat) ? 'One blog says travel on Amazon no longer earns 5% / 3%. Check before a big booking.' : null } },
-      zero: ['fuel', 'rent', 'tax', 'education', 'utilities', 'wallet'], unknown: ['vouchers', 'jewellery'],
+        : ['flights', 'hotels', 'jewellery'].includes(cat) ? null : { pct: 3, hi: 5 } },
+      zero: ['fuel', 'rent', 'tax', 'education', 'utilities', 'wallet', 'jewellery'], unknown: ['vouchers'],
       fx: 1.99, dcc: 1.99, fees: { rent: [1, 0], utilities: [1, 50000], wallet: [1, 4999], fuel: [1, 10000] },
       hiHint: 'with Prime', redeem: ['Without Amazon Prime', 'With Amazon Prime']
     },
@@ -483,7 +544,7 @@ body:not([data-view="rules"]) .foot { display: none; }
         airtelother: { pct: 10, cap: 250, warn: 'The limit equals the 1% cashback you earn that month. This assumes ₹25,000 of other spend on the card. With none, you get ₹0.' },
         zomato: { pct: 10, cap: 200, min: 499 }, blinkit: { pct: 10, cap: 200, min: 499 }
       },
-      zero: ['vouchers', 'fuel', 'utilities'], unknown: ['rent', 'tax', 'insurance', 'education', 'wallet', 'jewellery'],
+      zero: ['vouchers', 'fuel', 'utilities', 'rent', 'tax', 'insurance', 'education', 'wallet', 'jewellery'],
       fx: 3.5, dcc: 3.5, fxWarn: 'Not confirmed whether foreign spend earns, so it is shown as 0.', fees: AXIS_FEES
     },
     idfc_wealth: {
@@ -512,14 +573,14 @@ body:not([data-view="rules"]) .foot { display: none; }
     phonepe_sbi: {
       name: 'PhonePe SBI SELECT BLACK', bank: 'SBI Card', mark: 'PhonePe', meta: 'Reward points', tagline: '10% in the PhonePe app · 5% online · 1% in shops, all capped',
       unit: 'pts', base: { pct: 1, cap: 2000 }, online: { pct: 5, cap: 1000 },
-      at: { phonepe: cat => ({ pct: 10, cap: cat === 'insurance' ? 500 : 1500 }) },
-      zero: ['utilities', 'insurance', 'jewellery'], unknown: ['fuel', 'rent', 'wallet', 'tax', 'vouchers', 'education']
+      at: { phonepe: cat => ['utilities', 'insurance', 'flights', 'hotels', 'bus'].includes(cat) ? { pct: 10, cap: cat === 'insurance' ? 500 : 1500 } : null },
+      zero: ['utilities', 'insurance', 'jewellery', 'fuel', 'rent', 'wallet', 'tax', 'vouchers', 'education']
     },
     bob_eterna: {
       name: 'BOBCARD Eterna', bank: 'BOBCARD', mark: 'Eterna', meta: 'Reward points', tagline: '3.75% on dining, travel, online and abroad · 0.75% elsewhere',
       unit: 'pts', val: 0.25, slab: 100, base: { pct: 3 }, online: { pct: 15, cap: 5000, over: 3 },
       cat: { dining: { pct: 15, cap: 5000, over: 3 }, flights: { pct: 15, cap: 5000, over: 3, warn: 'A comparison site says airlines booked direct earn only 3 points. Travel agents earn 15.' }, hotels: { pct: 15, cap: 5000, over: 3, warn: 'A comparison site says hotels booked direct earn only 3 points. Travel agents earn 15.' } },
-      zero: ['fuel', 'rent', 'wallet', 'tax', 'education', 'insurance', 'grocery'], unknown: ['utilities', 'vouchers', 'jewellery'],
+      zero: ['fuel', 'rent', 'wallet', 'tax', 'education', 'insurance', 'grocery', 'bus'], unknown: ['utilities', 'vouchers', 'jewellery'],
       fx: 2, fxRate: { pct: 15, cap: 5000, over: 3 }, dcc: 2, dccRate: { pct: 3 },
       warn: 'From 5 Jan 2027 cashing in points reportedly costs ₹99 + GST and needs 2,000 points.'
     },
@@ -577,12 +638,13 @@ body:not([data-view="rules"]) .foot { display: none; }
     { id: 'education', label: 'Education', mcc: '8211 / 8299' },
     { id: 'wallet', label: 'Wallet Load', mcc: '6540' },
     { id: 'jewellery', label: 'Jewellery & Gold', mcc: '5944 / 5094' },
-    { id: 'fuel', label: 'Fuel', mcc: '5541 / 5542' }
+    { id: 'fuel', label: 'Fuel', mcc: '5541 / 5542' },
+    { id: 'vehicle', label: 'Vehicle spend', mcc: '5511 / 5571' }
   ];
 
   const VOUCHER_BRANDS = [
-    { id: 'swiggy', label: 'Swiggy', dcbMult: 5, dcbFeePct: 0, epmMult: 1, epmFeePct: 0, note: 'SmartBuy Swiggy shows up to 5X with ₹0 service charge (₹10,000 order limit). SmartBuy voucher bonus is capped at 3,000 pts/month across all brands since 1 Jul 2026. iShop Swiggy reportedly lost 6X in Jan 2026.' },
-    { id: 'myntra', label: 'Myntra', dcbMult: 5, dcbFeePct: 0, epmMult: 6, epmFeePct: 0, note: 'SmartBuy Myntra earns 5X with no fee. Live+ gives only 1.5% on Myntra.' },
+    { id: 'swiggy', label: 'Swiggy', dcbMult: 3, dcbFeePct: 0, epmMult: 1, epmFeePct: 0, note: 'SmartBuy Swiggy shows up to 5X with ₹0 service charge (₹10,000 order limit). SmartBuy voucher bonus is capped at 3,000 pts/month across all brands since 1 Jul 2026. iShop Swiggy reportedly lost 6X in Jan 2026.' },
+    { id: 'myntra', label: 'Myntra', dcbMult: 3, dcbFeePct: 0, epmMult: 6, epmFeePct: 0, note: 'SmartBuy Myntra earns 5X with no fee. Live+ gives only 1.5% on Myntra.' },
     { id: 'flipkart', label: 'Flipkart', dcbMult: 3, dcbFeePct: 2.95, epmMult: 6, epmFeePct: 4.13, note: 'SmartBuy fee 2.95%, iShop about 4.13%. Live+ gives only 1.5% on Flipkart.' },
     { id: 'amazon', label: 'Amazon Pay', dcbMult: 1, dcbFeePct: 0, epmMult: 1, epmFeePct: 4.13, note: 'Amazon Pay vouchers carry ~2.95% fee on SmartBuy and ~4.13% on iShop; iShop Amazon Pay reportedly lost 6X in Jan 2026. Cannot be spent over UPI.' },
     { id: 'other', label: 'Other brand', dcbMult: 3, dcbFeePct: 0, epmMult: 6, epmFeePct: 0, note: 'On SmartBuy pick "Accelerated Rewards", not "Insta Deal". Check the iShop fee.' }
@@ -846,7 +908,7 @@ body:not([data-view="rules"]) .foot { display: none; }
     const amt = Math.max(1, Number(tx.amount) || 0);
     const fee = round2(amt * pct / 100);
     res.feeInr = round2(res.feeInr + fee);
-    res.feeLabel = res.feeLabel ? `${res.feeLabel} + ${pct}% platform fee` : `${pct}% platform fee`;
+    res.feeLabel = res.feeLabel ? `${res.feeLabel} + ${pct}% extra fee` : `${pct}% ${tx.category === 'vehicle' ? 'dealer' : 'platform'} fee`;
     return finalize(res, amt);
   }
 
@@ -893,6 +955,15 @@ body:not([data-view="rules"]) .foot { display: none; }
       warnings: [],
       avoid: false
     };
+
+    const rule = tx.currency === 'foreign' ? null : shopRule(cardId, tx);
+    if (rule && (tx.paymentMode === 'upi') === (card.type === 'upi')) {
+      res.excluded = res.avoid = true;
+      res.unknown = rule === 'unknown';
+      res.route = 'Check with the bank';
+      res.warnings.push(rule === 'zero' ? `This kind of shop earns nothing on ${card.shortName}.` : `We could not read what ${card.shortName} earns at vehicle dealers and garages, so it is not ranked. Ask the bank before a big payment.`);
+      return finalize(res, amt);
+    }
 
     if (tx.paymentMode === 'upi') return evaluateUpiCard(card, tx, trackers, res);
 
@@ -985,7 +1056,7 @@ body:not([data-view="rules"]) .foot { display: none; }
           const brand = VOUCHER_BRANDS.find(b => b.id === brandId) || VOUCHER_BRANDS[0];
           mult = brand.dcbMult;
           bonusCapPts = 3000;
-          res.warnings.push('Since 1 Jul 2026 SmartBuy brand-voucher bonus is capped at 3,000 pts/month across all brands (news reports; HDFC terms page not readable). Above that, vouchers earn base 3.33%.');
+          res.warnings.push('Since 1 Jul 2026 SmartBuy brand-voucher bonus is capped at 3,000 pts/month across all brands. Above that, vouchers earn base 3.33%.');
           route = `SmartBuy voucher · pick Accelerated Rewards`;
           if (brand.dcbFeePct > 0) {
             res.feeInr += amt * (brand.dcbFeePct / 100);
@@ -1138,6 +1209,7 @@ body:not([data-view="rules"]) .foot { display: none; }
           res.statusBadges.push({ type: 'warning', label: '18k/mo Hopper limit' });
         }
         res.reasons.push('36 pts per ₹100 on Hopper hotels. Bonus up to 18,000 pts a month.');
+        res.warnings.unshift('Only if Hopper matches the hotel price. People report Hopper costing 10–20% more.');
         return finalize(res, amt);
       }
 
@@ -1536,6 +1608,8 @@ body:not([data-view="rules"]) .foot { display: none; }
 
       let mult = 1;
       let route = 'Pay by card';
+      const partner = !isForeign && !isDcc && ['myntra', 'electronics-reliance-digital'].includes(tx.shop);
+      if (partner) { mult = 5; route = 'Pay by card (5X here)'; }
       if (!isForeign && ['flights', 'hotels', 'vouchers'].includes(cat)) {
         mult = cat === 'hotels' ? 10 : cat === 'vouchers' && tx.voucherBrand === 'amazon' ? 1 : 5;
         route = cat === 'vouchers' ? `SmartBuy voucher (${mult}X)` : `Book on SmartBuy (${mult}X)`;
@@ -1546,12 +1620,12 @@ body:not([data-view="rules"]) .foot { display: none; }
       }
       addHdfcFee(res, cat, amt);
       const base = floorSlab(amt, 200) * 5;
-      const bonusCap = cat === 'vouchers' ? 3000 : 4000;
+      const bonusCap = partner ? 5000 : cat === 'vouchers' ? 3000 : 4000;
       if (base * (mult - 1) > bonusCap) {
         res.capHit = true;
         res.statusBadges.push({ type: 'warning', label: `${fmt(bonusCap)}/mo SmartBuy limit` });
       }
-      if (mult > 1) res.warnings.push(`SmartBuy bonus is counted up to ${fmt(bonusCap)} pts a month. HDFC lists that limit for Regalia, not Regalia Gold by name.`);
+      if (mult > 1 && !partner) res.warnings.push(`SmartBuy bonus is counted up to ${fmt(bonusCap)} pts a month. HDFC lists that limit for Regalia, not Regalia Gold by name.`);
       let pts = base + Math.min(base * (mult - 1), bonusCap);
       if (cat === 'insurance' && pts > 2000) {
         pts = 2000;
@@ -1561,7 +1635,7 @@ body:not([data-view="rules"]) .foot { display: none; }
       res.route = route;
       res.points = pts;
       res.grossValueInr = pts * ptVal;
-      res.reasons.push(`5 pts per ₹200${mult > 1 ? ' (' + mult + 'X on SmartBuy)' : ''}. Points are worth less than DCB's.`);
+      res.reasons.push(`5 pts per ₹200${mult > 1 ? ' (' + mult + (partner ? 'X here)' : 'X on SmartBuy)') : ''}. Points are worth less than DCB's.`);
       return finalize(res, amt);
     }
 
@@ -1608,6 +1682,7 @@ body:not([data-view="rules"]) .foot { display: none; }
           res.statusBadges.push({ type: 'warning', label: '18k/mo Hopper limit' });
         }
         res.reasons.push('24 pts per ₹100 on Hopper hotels. Bonus up to 18,000 pts a month.');
+        res.warnings.unshift('Only if Hopper matches the hotel price. People report Hopper costing 10–20% more.');
         res.warnings.push('Hotels paid directly earn only 2 pts per ₹100.');
         return finalize(res, amt);
       }
@@ -1696,6 +1771,7 @@ body:not([data-view="rules"]) .foot { display: none; }
       })
       .sort((a, b) => {
         if (!a.unknown !== !b.unknown) return a.unknown ? 1 : -1;
+        if (tx.paymentMode === 'upi' && a.avoid !== b.avoid) return a.avoid ? 1 : -1;
         if (b.netHigh !== a.netHigh) return b.netHigh - a.netHigh;
         if (b.netValueInr !== a.netValueInr) return b.netValueInr - a.netValueInr;
         if (a.excluded !== b.excluded) return a.excluded ? 1 : -1;
@@ -1730,44 +1806,206 @@ body:not([data-view="rules"]) .foot { display: none; }
     kiwi: '2% to 5% by UPI', supermoney: '3% by UPI, up to a limit', tataneu_upi: 'Up to 1.5% by UPI'
   };
 
-  const PLACES = [
-    { id: 'amazon', name: 'Amazon', cat: 'shopping', where: 'amazon', bg: '#1B2430', words: 'online' },
-    { id: 'flipkart', name: 'Flipkart', cat: 'shopping', where: 'flipkart', bg: '#1F62D0', words: 'online' },
-    { id: 'swiggy', name: 'Swiggy', cat: 'food_delivery', where: 'swiggy', bg: '#C94A00', words: 'food order' },
-    { id: 'zomato', name: 'Zomato', cat: 'food_delivery', where: 'zomato', bg: '#C4202F', words: 'food order' },
-    { id: 'blinkit', name: 'Blinkit', cat: 'grocery', where: 'blinkit', bg: '#F6CB45', fg: '#1D2A10', words: 'groceries quick' },
-    { id: 'bigbasket', name: 'Big Basket', cat: 'grocery', where: 'online', bg: '#4C7A1D', tata: true, more: true, words: 'bigbasket bbnow groceries tata' },
-    { id: 'makemytrip', name: 'Make MyTrip', cat: 'flights', where: 'online', bg: '#B3262B', words: 'makemytrip mmt flight travel' },
+  const TYPES = {
+    shop: { name: 'Any other shop', cat: 'everyday', where: 'shop', mcc: '5999', ico: 'bag', bg: '#4A5560', words: 'store pos machine everyday retail local kirana offline anything' },
+    other: { name: 'Any other website', cat: 'everyday', where: 'online', ico: 'world', bg: '#3C5A78', words: 'online website anything' },
+    dining: { name: 'Restaurant', cat: 'dining', mcc: '5812', ico: 'dining', bg: '#8A4A22', words: 'starbucks mcdonalds dominos kfc pizza burger coffee food eat cafe bar dinner hotel restaurant' },
+    grocery: { name: 'Groceries', cat: 'grocery', mcc: '5411', ico: 'cart', bg: '#3B7A2E', words: 'dmart more spencers star ratnadeep natures vijetha metro supermarket kirana food' },
+    bills: { name: 'Bills', cat: 'utilities', mcc: '4900', ico: 'bolt', bg: '#3E4C9A', words: 'electricity gas water mobile recharge broadband utilities phone' },
+    car: { name: 'Car dealer', cat: 'vehicle', where: 'shop', mcc: '5511', ico: 'car', bg: '#234E70', amt: 100000, words: 'toyota mahindra maruti suzuki hyundai tata kia honda mg skoda volkswagen renault nissan jeep byd bmw mercedes audi volvo spinny cars24 vehicle showroom dealership new used suv booking' },
+    bike: { name: 'Scooter or bike dealer', cat: 'vehicle', where: 'shop', mcc: '5571', ico: 'motorbike', bg: '#7A3B52', amt: 50000, words: 'honda activa hero tvs bajaj royal enfield yamaha suzuki ktm ather ola vida chetak jawa triumph electric scooty scooter motorcycle vehicle showroom dealership two wheeler' },
+    service: { name: 'Vehicle service', cat: 'vehicle', where: 'shop', mcc: '7538', ico: 'tool', bg: '#4F5B4A', words: 'car bike repair garage workshop service centre' },
+    tyres: { name: 'Tyres and parts', cat: 'vehicle', where: 'shop', mcc: '5532', ico: 'tool', bg: '#4F5B4A', words: 'tyre tire battery accessories spare car bike' },
+    electronics: { name: 'Electronics', cat: 'shopping', where: 'shop', mcc: '5732', ico: 'device-laptop', bg: '#35506B', words: 'apple imagine samsung oneplus bajaj poorvika sangeetha phone laptop mobile tv fridge appliance' },
+    clothes: { name: 'Clothes and malls', cat: 'shopping', where: 'shop', mcc: '5651', ico: 'shirt', bg: '#8B3A62', words: 'zudio zara hm uniqlo marks levis nike adidas puma bata fabindia central shopping apparel mall fashion department store' },
+    furniture: { name: 'Furniture', cat: 'everyday', where: 'shop', mcc: '5712', ico: 'sofa', bg: '#6B5335', words: 'pepperfry urban ladder home centre wakefit godrej sofa bed home interior' },
+    pharmacy: { name: 'Pharmacy', cat: 'everyday', where: 'shop', mcc: '5912', ico: 'pill', bg: '#1F7A6B', words: 'medplus 1mg netmeds pharmeasy medicine medical chemist' },
+    hospital: { name: 'Hospital or doctor', cat: 'everyday', where: 'shop', mcc: '8062', ico: 'stethoscope', bg: '#A23B4A', words: 'apollo yashoda kims fortis manipal narayana practo clinic dentist lab test medical' },
+    flights: { name: 'Flights', cat: 'flights', mcc: '4511', ico: 'plane', bg: '#0E7C86', words: 'indigo air ticket airline' },
+    hotels: { name: 'Hotels', cat: 'hotels', mcc: '7011', ico: 'bed', bg: '#5A4391', words: 'stay booking oyo' },
+    train: { name: 'Train', cat: 'everyday', where: 'online', mcc: '4112', ico: 'train', bg: '#2C5AA0', words: 'irctc railway ticket' },
+    bus: { name: 'Bus', cat: 'bus', mcc: '4131', ico: 'bus', bg: '#A33A2C', words: 'redbus ticket' },
+    fuel: { name: 'Fuel', cat: 'fuel', mcc: '5541', ico: 'fuel', bg: '#2F6B46', words: 'hp bharat nayara jio petrol diesel cng pump indianoil hpcl bpcl shell' },
+    gold: { name: 'Jewellery', cat: 'jewellery', mcc: '5944', ico: 'gem', bg: '#8A6A1F', words: 'caratlane malabar kalyan joyalukkas grt bluestone gold silver diamond' },
+    rent: { name: 'Rent', cat: 'rent', mcc: '6513', ico: 'home', bg: '#54616B', words: 'house landlord cred' },
+    insurance: { name: 'Insurance', cat: 'insurance', mcc: '6300', ico: 'shield', bg: '#2E6A8A', words: 'policy premium lic health policybazaar' },
+    school: { name: 'School fees', cat: 'education', mcc: '8211', ico: 'school', bg: '#7A5A1E', words: 'education college tuition university' },
+    tax: { name: 'Tax', cat: 'tax', mcc: '9311', ico: 'landmark', bg: '#5B5148', words: 'income tax government gst challan' },
+    abroad: { name: 'Abroad', cat: 'everyday', cur: 'foreign', ico: 'globe', bg: '#1E6E8C', words: 'foreign currency dollar usd international ai subscription chatgpt claude netflix' },
+    gym: { name: 'Gym or club', cat: 'everyday', where: 'shop', mcc: '7997', ico: 'barbell', bg: '#6A3F2B', words: 'golds anytime cultfit fitness cult membership sports' },
+    salon: { name: 'Salon', cat: 'everyday', where: 'shop', mcc: '7230', ico: 'cut', bg: '#8E4673', words: 'spa haircut barber beauty parlour' },
+    giftcards: { name: 'Gift cards', cat: 'vouchers', ico: 'gift', bg: '#9A4B1E', words: 'voucher smartbuy ishop' },
+    wallet: { name: 'Add to wallet', cat: 'wallet', mcc: '6540', ico: 'topup', bg: '#54616B', words: 'wallet load paytm mobikwik top up' }
+  };
+
+  const BRANDS = [
+    { id: 'swiggy', name: 'Swiggy', cat: 'food_delivery', where: 'swiggy', bg: '#DE5309', logo: 'swiggy', words: 'food order' },
+    { id: 'zomato', name: 'Zomato', cat: 'food_delivery', where: 'zomato', bg: '#C4202F', logo: 'zomato', wide: true, words: 'food order' },
+    { id: 'blinkit', name: 'Blinkit', cat: 'grocery', where: 'blinkit', bg: '#F6CB45', fg: '#1D2A10', mark: 'blinkit', words: 'groceries quick' },
+    { id: 'amazon', name: 'Amazon', cat: 'shopping', where: 'amazon', bg: '#1B2430', logo: 'amazon', words: 'online' },
+    { id: 'flipkart', name: 'Flipkart', cat: 'shopping', where: 'flipkart', bg: '#1F62D0', logo: 'flipkart', words: 'online' },
     { id: 'myntra', name: 'Myntra', cat: 'shopping', where: 'myntra', bg: '#C22A6B', words: 'clothes fashion' },
-    { id: 'uber', name: 'Uber', cat: 'everyday', where: 'uber', bg: '#101312', words: 'cab taxi ride' },
-    { id: 'instamart', name: 'Instamart', cat: 'grocery', where: 'swiggy', bg: '#A83B75', more: true, words: 'swiggy groceries' },
-    { id: 'zepto', name: 'Zepto', cat: 'grocery', where: 'online', bg: '#55208A', more: true, words: 'groceries quick' },
-    { id: 'bookmyshow', name: 'BookMyShow', cat: 'everyday', where: 'uber', bg: '#B8273C', more: true, words: 'movie cinema tickets' },
-    { id: 'croma', name: 'Croma', cat: 'shopping', where: 'online', bg: '#0B7D77', tata: true, more: true, words: 'electronics phone laptop tata' },
-    { id: 'tanishq', name: 'Tanishq', cat: 'jewellery', bg: '#7B2331', tata: true, more: true, words: 'gold tata' },
-    { id: 'airindia', name: 'Air India', cat: 'flights', where: 'online', bg: '#A3182C', tata: true, more: true, words: 'flight airline tata' },
-    { id: 'cleartrip', name: 'Cleartrip', cat: 'flights', where: 'cleartrip', bg: '#C4511A', more: true, words: 'flight' },
-    { id: 'airtel', name: 'Airtel bill', cat: 'utilities', where: 'airtel', bg: '#BF1622', more: true, words: 'mobile recharge broadband dth airtel thanks' },
-    { id: 'phonepe', name: 'PhonePe bills', cat: 'utilities', where: 'phonepe', bg: '#54259B', more: true, words: 'recharge electricity' },
-    { id: 'shop', name: 'In a shop', cat: 'everyday', where: 'shop', ico: 'bag', words: 'store pos machine everyday retail' },
-    { id: 'dining', name: 'Restaurant', cat: 'dining', ico: 'dining', words: 'food eat cafe bar dinner' },
-    { id: 'grocery', name: 'Groceries', cat: 'grocery', ico: 'cart', words: 'supermarket dmart kirana' },
-    { id: 'bills', name: 'Bills', cat: 'utilities', ico: 'bolt', words: 'electricity gas water mobile recharge broadband utilities' },
-    { id: 'clothes', more: true, name: 'Clothes', cat: 'shopping', where: 'shop', ico: 'shirt', words: 'shopping apparel mall' },
-    { id: 'flights', name: 'Flights', cat: 'flights', ico: 'plane', words: 'indigo air ticket' },
-    { id: 'hotels', name: 'Hotels', cat: 'hotels', ico: 'bed', words: 'stay booking' },
-    { id: 'fuel', name: 'Fuel', cat: 'fuel', ico: 'fuel', words: 'petrol diesel cng pump' },
-    { id: 'rent', more: true, name: 'Rent', cat: 'rent', ico: 'home', words: 'house landlord cred' },
-    { id: 'insurance', more: true, name: 'Insurance', cat: 'insurance', ico: 'shield', words: 'policy premium lic health policybazaar' },
-    { id: 'abroad', more: true, name: 'Abroad', cat: 'everyday', cur: 'foreign', ico: 'globe', words: 'foreign currency dollar usd international ai subscription chatgpt claude netflix' },
-    { id: 'tax', more: true, name: 'Tax', cat: 'tax', ico: 'landmark', words: 'income tax government gst challan' },
-    { id: 'school', more: true, name: 'School fees', cat: 'education', ico: 'school', words: 'education college tuition' },
-    { id: 'gold', more: true, name: 'Jewellery', cat: 'jewellery', ico: 'gem', words: 'gold silver' },
-    { id: 'giftcards', more: true, name: 'Gift cards', cat: 'vouchers', ico: 'gift', words: 'voucher smartbuy ishop' },
-    { id: 'wallet', more: true, name: 'Add to wallet', cat: 'wallet', ico: 'topup', words: 'wallet load paytm mobikwik top up' },
-    { id: 'bus', more: true, name: 'Bus', cat: 'bus', ico: 'bus', words: 'redbus ticket' },
-    { id: 'other', more: true, name: 'Anything else', cat: 'everyday', ico: 'card', words: 'online website other' }
+    { id: 'uber', name: 'Uber', cat: 'everyday', where: 'uber', bg: '#101312', logo: 'uber', wide: true, words: 'cab taxi ride' },
+    { id: 'makemytrip', name: 'MakeMyTrip', cat: 'flights', where: 'online', bg: '#B3262B', words: 'make my trip mmt flight travel' },
+    { id: 'bigbasket', name: 'BigBasket', cat: 'grocery', where: 'online', bg: '#4C7A1D', tata: true, words: 'bbnow big basket groceries tata' },
+    { id: 'instamart', name: 'Instamart', cat: 'grocery', where: 'swiggy', bg: '#A83B75', words: 'swiggy groceries' },
+    { id: 'zepto', name: 'Zepto', cat: 'grocery', where: 'online', bg: '#55208A', words: 'groceries quick' },
+    { id: 'bookmyshow', name: 'BookMyShow', cat: 'everyday', where: 'uber', bg: '#B8273C', words: 'movie cinema tickets' },
+    { id: 'pvr', name: 'PVR INOX', cat: 'everyday', where: 'online', bg: '#6B4A12', words: 'movie cinema tickets' },
+    { id: 'airindia', name: 'Air India', cat: 'flights', where: 'online', bg: '#A3182C', tata: true, words: 'flight airline tata' },
+    { id: 'cleartrip', name: 'Cleartrip', cat: 'flights', where: 'cleartrip', bg: '#C4511A', words: 'flight' },
+    { id: 'airtel', name: 'Airtel bill', cat: 'utilities', where: 'airtel', bg: '#BF1622', words: 'mobile recharge broadband dth airtel thanks' },
+    { id: 'phonepe', name: 'PhonePe bills', cat: 'utilities', where: 'phonepe', bg: '#54259B', words: 'recharge electricity' }
   ];
+
+  const CHAINS = {
+    grocery: 'Reliance Smart',
+    electronics: 'Croma*, Reliance Digital, Vijay Sales',
+    clothes: 'Lifestyle, Shoppers Stop, Westside*, Pantaloons, Max, Trends, Decathlon',
+    furniture: 'IKEA',
+    pharmacy: 'Apollo Pharmacy',
+    gold: 'Tanishq*'
+  };
+  const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const PLACES = [
+    ...BRANDS.map(b => ({ ...b, brand: true })),
+    ...Object.entries(TYPES).map(([id, t]) => ({ id, ...t })),
+    ...Object.entries(CHAINS).flatMap(([type, list]) => list.split(', ').map(n => {
+      const name = n.replace('*', ''), t = TYPES[type];
+      return { ...t, id: `${type}-${slug(name)}`, name, kind: t.name, tata: n.endsWith('*'), words: `${t.name} ${name.replace(/['&.-]/g, '')} ${n.endsWith('*') ? 'tata' : ''}` };
+    }))
+  ];
+  const DIAL = ['zomato', 'blinkit', 'swiggy', 'amazon', 'flights', 'flipkart', 'dining', 'myntra', 'bills', 'fuel', 'hotels', 'car', 'uber', 'shop'];
+
+  const MCC_LIST = {
+    car: '5511 Car dealer|5521 Used car dealer', bike: '5571 Scooter or bike dealer',
+    service: '7538 Vehicle service|7531 Body repair|7535 Car painting|7542 Car wash', tyres: '5532 Tyre shop|5533 Car parts shop|7534 Tyre repair',
+    fuel: '5541 Petrol pump|5542 Self-service fuel pump|5172 Petroleum products|5983 Gas and fuel dealer', bills: '4814 Phone and internet bill|4899 Cable and DTH|4900 Electricity, gas or water',
+    electronics: '5732 Electronics shop|5722 Home appliances|5045 Computers|5734 Software shop|5946 Camera shop',
+    clothes: '5311 Department store|5310 Discount store|5611 Men\'s clothes|5621 Women\'s clothes|5631 Women\'s accessories|5641 Children\'s clothes|5651 Family clothes|5661 Shoe shop|5691 Clothes shop|5699 Accessories shop|5948 Bags and luggage',
+    grocery: '5411 Supermarket|5422 Meat shop|5441 Sweet shop|5451 Dairy|5462 Bakery|5499 Convenience store|5300 Wholesale club',
+    dining: '5812 Restaurant|5813 Bar|5814 Fast food', pharmacy: '5912 Pharmacy', hospital: '8062 Hospital|8011 Doctor|8021 Dentist|8071 Lab tests|8099 Medical services',
+    furniture: '5712 Furniture shop|5719 Home furnishings|5200 Home store|5211 Building materials|5231 Paint and glass|5251 Hardware shop',
+    gold: '5944 Jewellery or watch shop|5094 Precious metals', gym: '7997 Gym or club|5941 Sports shop', salon: '7230 Salon|7298 Spa|5977 Cosmetics shop',
+    flights: '4511 Airline', hotels: '7011 Hotel', train: '4112 Train|4111 Metro or local train', bus: '4131 Bus',
+    rent: '6513 Rent', insurance: '6300 Insurance|5960 Insurance by phone or web', school: '8211 School|8220 College or university|8299 Classes and coaching',
+    tax: '9311 Tax|9399 Government service|9222 Fine|9211 Court fee|9402 Post office', wallet: '6540 Wallet or prepaid card', giftcards: '5947 Gift shop or gift cards',
+    other: '4722 Travel agent|4121 Taxi|7832 Cinema|7922 Event tickets|5815 Digital books and films|5816 Online games|5817 Apps|5818 Digital goods',
+    shop: '5331 Variety store|5399 General store|5942 Book shop|5943 Stationery shop|5945 Toy shop|5995 Pet shop|5999 Other shop|4784 Toll|7523 Parking|7512 Car rental|7372 Software services|7399 Business services|7299 Personal services'
+  };
+  const MCC = Object.fromEntries(Object.entries(MCC_LIST).flatMap(([type, list]) => list.split('|').map(s => [s.slice(0, 4), [s.slice(5), type]])));
+  const typeOfMcc = code => {
+    const n = Number(code);
+    if (n >= 3000 && n <= 3350) return 'flights';
+    if (n >= 3501 && n <= 3999) return 'hotels';
+    return MCC[code]?.[1] || 'shop';
+  };
+
+  const MCC_ZERO = {
+    kiwi: '5511 5521 5531 5532 5533 7531 7535 7538 7523 7512 5451 4784', scapia: '7538 7372 7399',
+    bob_eterna: '8062 8011 5411 5499 5331 7230 5814 4112 4131 4784', sbi_cashback: '5942 5943 5947 4112 4784', phonepe_sbi: '5947 4784'
+  };
+  const VEHICLE_UNKNOWN = ['premier', 'travelone', 'liveplus', 'hsbc_rupay', 'kotak_airplus'];
+  function shopRule(cardId, tx) {
+    if (tx.mcc && MCC_ZERO[cardId]?.includes(tx.mcc)) return 'zero';
+    if (tx.category === 'vehicle' && (VEHICLE_UNKNOWN.includes(cardId) || (cardId === 'kiwi' && tx.mcc === '5571'))) return 'unknown';
+    return null;
+  }
+
+  const DEALER_TIPS = [
+    'Most dealers ask for about 2% extra on cards. Buyers on Reddit and X report settling between 0% and 1.75%, so bargain before you swipe.',
+    'Ask how much they take by card. Some allow only the booking amount.',
+    'Pay a small amount first and ask your bank which shop code it shows. If the machine is set up as a repair shop (7538), some cards pay nothing.',
+    'Do not turn this payment into an EMI. Most banks cancel the reward when you do.',
+    'It counts toward yearly fee waivers on many cards, so it can be worth more than shown here.',
+    'No bank promises rewards on vehicles in writing. We read what they exclude, and vehicle dealers are not on the list for the cards ranked here.'
+  ];
+
+  const VOUCHER_DATE = '26 Dec 2026';
+  const VOUCHERS = {
+    'amazon': { name: 'Amazon Shopping', hdfc: [5, 10000, 4.13], ishop: 12000, open: { Woohoo: 3, GyFTR: 1.75, Maximize: 1.5 } },
+    'flipkart': { name: 'Flipkart', hdfc: [5, 10000, 2.95], ishop: 12000, open: { Woohoo: 3, Maximize: 2.05 } },
+    'myntra': { name: 'Myntra', hdfc: [3.5, 10000], ishop: 10000, open: { GyFTR: 3 }, trap: 'Not for gold, silver or fine jewellery.' },
+    'swiggy': { name: 'Swiggy', hdfc: [2.5, 10000], open: { GyFTR: 4 }, trap: 'Bank offers do not work together with it.' },
+    'zomato': { name: 'Zomato', hdfc: [2.5, 2000], open: { GyFTR: 4, Woohoo: 2.5, Maximize: 3.5 } },
+    'blinkit': { name: 'Blinkit', hdfc: [1, 2000], ishop: 2000, open: { Woohoo: 2.75, GyFTR: 2.5 } },
+    'zepto': { name: 'Zepto', hdfc: [0, 10000], trap: 'Not for gold, jewellery or tobacco.' },
+    'bigbasket': { name: 'BigBasket', hdfc: [1.5, 2000], ishop: 2000, open: { Woohoo: 3 }, trap: 'Not for electronics, gold, infant food or tobacco.' },
+    'uber': { name: 'Uber', hdfc: [1.5], open: { Woohoo: 5 }, trap: 'Not for Auto rides, and no other offers with it.' },
+    'makemytrip': { name: 'MakeMyTrip', hdfc: [5.5], trap: 'At most 3 vouchers a booking, and no other offers with it.' },
+    'cleartrip': { name: 'Cleartrip', hdfc: [5] },
+    'bookmyshow': { name: 'BookMyShow', open: { Woohoo: 4, Maximize: 4 } },
+    'pvr': { name: 'PVR INOX', hdfc: [17.5], open: { Maximize: 21.5 }, trap: 'Not for orders with only food.' },
+    'grocery-reliance-smart': { name: 'Reliance Smart', hdfc: [2.5], store: true },
+    'electronics-croma': { name: 'Croma', hdfc: [2, 75000], ishop: 100000, open: { Woohoo: 3, GyFTR: 3 } },
+    'electronics-reliance-digital': { name: 'Reliance Digital', hdfc: [0], store: true, trap: 'Not for mobiles.' },
+    'electronics-vijay-sales': { name: 'Vijay Sales', hdfc: [1, 75000], store: true },
+    'clothes-lifestyle': { name: 'Lifestyle', hdfc: [8], store: true },
+    'clothes-shoppers-stop': { name: 'Shoppers Stop', hdfc: [10] },
+    'clothes-westside': { name: 'Westside', hdfc: [7.5], store: true, trap: 'Use the whole voucher in one bill.' },
+    'clothes-pantaloons': { name: 'Pantaloons', hdfc: [6.5], open: { GyFTR: 7 }, store: true },
+    'clothes-max': { name: 'Max', hdfc: [8], store: true },
+    'clothes-decathlon': { name: 'Decathlon', hdfc: [5] },
+    'clothes-trends': { name: 'Reliance Trends', open: { GyFTR: 5 } },
+    'furniture-ikea': { name: 'IKEA', hdfc: [5] },
+    'pharmacy-apollo-pharmacy': { name: 'Apollo Pharmacy', hdfc: [12.5] },
+    'gold-tanishq': { name: 'Tanishq', open: { Woohoo: 3.1 }, trap: 'Use the whole voucher in one bill. Anything left over is lost.' }
+  };
+  const HDFC_POINTS = { dcb: [150, 3, 1, 1], infinia: [150, 3, 1, 1], regalia: [200, 5, 0.5, 0.75] };
+  const HDFC_PLAIN = ['millennia', 'tataneu', 'swiggy_ornge', 'swiggy_blck'];
+  const MAXIMIZE_FEE = 2.85;
+
+  function voucherWays(place, ids, tx, trackers) {
+    const v = VOUCHERS[place.id];
+    if (!v) return [];
+    const amt = tx.amount;
+    const make = (cardId, app, max, calc, notes, warn, pick) => {
+      const face = Math.min(amt, max || Infinity);
+      const rest = amt - face;
+      const restBest = rest > 0 ? routeTransaction(ids, { ...tx, amount: rest }, trackers) : null;
+      const other = restBest && !restBest.fallbackToBank ? restBest.best : null;
+      const [lo, hi, feeInr = 0, feeLabel = null] = calc(face);
+      const ms = cardId === 'dcb' ? calcDcbMilestoneBonus(face, 'vouchers', trackers).pts : cardId === 'epm' ? calcEpmMilestoneBonus(face, 'vouchers', trackers).value : 0;
+      const net = round2(lo + ms - feeInr + (other?.netValueInr || 0)), high = round2(hi + ms - feeInr + (other?.netHigh || 0));
+      const card = CARD_CATALOG.find(c => c.id === cardId) || null;
+      return {
+        cardId: cardId || 'voucher', card, netValueInr: net, netHigh: high, netReturnPct: round2(net / amt * 100), returnHigh: round2(high / amt * 100),
+        redeem: cardId ? redeemPaths(cardId, trackers) : null, route: app, feeInr, feeLabel, excluded: false, warnings: warn ? [warn] : [],
+        reasons: [...notes,
+          ...(max ? [`You can buy up to ₹${fmt(max)} a month.`] : []),
+          ...(v.store ? ['It works in the store, not online.'] : []), ...(v.trap ? [v.trap] : []),
+          'Vouchers cannot be returned. Buy only what you will spend now.'],
+        voucher: { app, pick, brandName: v.name, face, rest, restCard: other ? other.card : null, use: v.store ? 'at the store' : `at ${place.name}` }
+      };
+    };
+    const ways = [];
+    if (v.hdfc) {
+      const [off, max, fee = 0] = v.hdfc;
+      const feeOf = f => [round2(f * fee / 100), fee ? `${fee}% SmartBuy fee with GST` : null];
+      ids.filter(id => HDFC_POINTS[id]).forEach(id => {
+        const [slab, mult, lo, hi] = HDFC_POINTS[id];
+        const points = paid => floorSlab(paid, slab) * 5;
+        const instant = f => { const p = points(f * (1 - off / 100)); return [f * off / 100 + p * lo, f * off / 100 + p * hi, ...feeOf(f)]; };
+        const extra = f => { const p = points(f) + Math.min(points(f) * (mult - 1), 3000); return [p * lo, p * hi, ...feeOf(f)]; };
+        const a = make(id, 'HDFC SmartBuy', max, instant, [`Insta Deals gives ${off}% off now, plus normal points.`], null, 'Insta Deals');
+        const b = make(id, 'HDFC SmartBuy', max, extra, [`Accelerated Rewards gives ${mult} times the points, up to 3,000 extra points a month across all vouchers.`], null, 'Accelerated Rewards');
+        ways.push(a.netHigh > b.netHigh ? a : b);
+      });
+      const plain = ids.find(id => HDFC_PLAIN.includes(id));
+      if (off > fee && plain) ways.push(make(plain, 'HDFC SmartBuy', max, f => [f * off / 100, f * off / 100, ...feeOf(f)], [`Insta Deals gives ${off}% off now. Card rewards are not counted.`], null, 'Insta Deals'));
+    }
+    if (v.ishop && ids.includes('epm')) {
+      ways.push(make('epm', 'ICICI iShop', v.ishop, f => { const p = floorSlab(f, 200) * 6, n = p + Math.min(p * 5, 18000); return [n, n, round2(f * 0.0413), '4.13% iShop fee with GST']; },
+        ['Up to 6 times the points.'], 'The iShop rate, fee and limit come from blogs. Check all three on iShop before you pay.'));
+    }
+    Object.entries(v.open || {}).forEach(([app, off]) => {
+      const fee = app === 'Maximize' ? MAXIMIZE_FEE : 0;
+      ways.push(make(null, app, null, f => [f * off / 100, f * off / 100, round2(f * fee / 100), fee ? `${fee}% card fee` : null],
+        [`${off}% off. Anyone can buy here.`, 'Card rewards are not counted, because many banks pay nothing on gift cards.'],
+        fee ? 'Maximize shows its card fee only at checkout. We counted 2.85%, last seen in Feb 2026.' : null));
+    });
+    return ways.filter(w => w.netHigh > 0).sort((a, b) => b.netHigh - a.netHigh || b.netValueInr - a.netValueInr);
+  }
 
   const NEWS = [
     ['Axis Atlas gets cut on 1 Jan 2027', ['Miles to Air India, KrisFlyer and Accor go from 1:2 to 2:1. Other partners go to 1:1.', 'The yearly fee goes up to ₹10,000 + GST from 1 Jul 2027.', 'Axis did not name partners in its notice, and some may have changed already. Check the ratio in Travel EDGE before you move miles.', 'For new spends, HSBC Premier or HDFC DCB pay more.']],
@@ -1775,15 +2013,14 @@ body:not([data-view="rules"]) .foot { display: none; }
     ['Paying a foreign site in rupees costs extra', ['The bank adds a fee: Axis 3.5%, ICICI Emeralde 2% and HDFC 1.75%, all plus GST. HSBC adds nothing.', 'Pick the local currency when the site asks.']],
     ['HSBC Premier has one ₹1 lakh limit', ['Rent, tax, bills, insurance, jewellery, school fees and wallets share it every month. After that they earn nothing.', 'Add-on cards use the same limit. Split a big tax bill across two months.']],
     ['HSBC Live+ now gives 10% on more things', ['Restaurants, food delivery, groceries, shopping and bills earn 10%, up to ₹1,200 a month.', 'Amazon, Flipkart and Myntra earn 1.5%, not 10%.']],
-    ['Buying gift cards on a bank site', ['On HDFC SmartBuy, choose "Accelerated Rewards", not "Insta Deal".', 'ICICI iShop adds about 4.13% on Flipkart and Amazon gift cards. Check the fee before you pay.']],
+    ['Buying gift cards on a bank site', ['HDFC SmartBuy has two choices: Insta Deals takes money off now, Accelerated Rewards gives extra points. Pick the shop in CardFlow to see which pays more.', 'ICICI iShop adds about 4.13% on Flipkart and Amazon gift cards. Check the fee before you pay.']],
     ['Do not load wallets with HDFC, ICICI or Axis', ['You earn no points. HDFC, ICICI and Axis can also add 1%.']]
   ];
 
-  let place = null;
-  let byBrand = false;
+  let place = null, placeMcc = '', extra = '', amountTouched = false;
 
   const owned = () => $$('input[name="wallet"]:checked').map(i => i.value);
-  const isUpiCard = id => CARD_CATALOG.find(c => c.id === id)?.type === 'upi';
+  const wide = window.matchMedia('(min-width: 860px)');
 
   function setGroup(name, value) {
     body.dataset[camel(name)] = value;
@@ -1803,9 +2040,9 @@ body:not([data-view="rules"]) .foot { display: none; }
     return {
       selectedCardIds: owned(),
       tx: {
-        paymentMode: d.paymentMode, currency: d.currency, category: place ? place.cat : 'everyday', where: d.where,
+        paymentMode: d.paymentMode, currency: d.currency, category: place ? place.cat : 'everyday', mcc: placeMcc, shop: place?.id, where: d.where,
         voucherBrand: d.voucherBrand, flightType: d.flightType, flightTrip: d.flightTrip,
-        isWeekend: $('#opt-weekend').checked, foodUseVoucher: $('#opt-food-voucher').checked, tataBrand: $('#opt-tata').checked,
+        isWeekend: $('#opt-weekend').checked, foodUseVoucher: false, tataBrand: $('#opt-tata').checked,
         amount: digits($('#amount-input').value), platformFeePct: Math.min(20, Math.max(0, parseFloat($('#fee-input').value) || 0))
       },
       trackers
@@ -1834,120 +2071,221 @@ body:not([data-view="rules"]) .foot { display: none; }
   }
 
   function show(view, push = true) {
-    if (view === 'answer' && !place) view = 'home';
     body.dataset.view = view;
-    $$('[data-panel]').forEach(p => { p.hidden = !p.dataset.panel.split(' ').includes(view); });
-    if (push) history.pushState({ view, place: place?.id }, '', view === 'home' ? location.pathname : `#${view}`);
+    $$('[data-panel]').forEach(p => { p.hidden = p.dataset.panel !== view; });
+    if (push) history.pushState({ view }, '', view === 'home' ? location.pathname : `#${view}`);
     window.scrollTo(0, 0);
+    if (view === 'wallet') drawPockets();
     render();
-    const target = { home: '#pick-title', answer: '#pay-name', wallet: '#wallet-title', rules: '#rules-title' }[view];
-    if (push) $(target).focus({ preventScroll: true });
+    if (view === 'home') centerDial(false);
+    if (push) $({ home: '#pick-title', wallet: '#wallet-title', rules: '#rules-title' }[view]).focus({ preventScroll: true });
   }
 
+  const surest = d => (d.best?.netValueInr < 0 && d.results.find(r => !r.excluded && r.netValueInr > 0)) || d.best;
+  const isDealer = p => ['car', 'bike'].includes(p?.id);
+  const defaultWhere = p => p.where || (WHERE[p.cat] || [['online']])[0][0];
+
   function openPlace(id, opts = {}) {
-    place = PLACES.find(p => p.id === id);
-    byBrand = !!place.bg;
+    const next = PLACES.find(p => p.id === id);
+    if (!next) return;
+    place = opts.name ? { ...next, name: opts.name, kind: next.kind || (opts.name === next.name ? '' : next.name) } : next;
+    placeMcc = opts.mcc || place.mcc || '';
     body.dataset.picked = id;
-    setGroup('where', place.where || (WHERE[place.cat] || [['online']])[0][0]);
-    if (id === 'other') setGroup('where', 'online');
+    body.style.setProperty('--shop', place.bg);
+    setGroup('where', defaultWhere(place));
     setGroup('payment-mode', opts.upi ? 'upi' : 'card');
     setGroup('currency', place.cur || 'inr');
     $('#opt-tata').checked = !!place.tata;
     $('#opt-weekend').checked = [0, 6].includes(new Date().getDay());
-    $('#opt-food-voucher').checked = false;
-    $('#fee-input').value = '';
+    $('#fee-input').value = isDealer(place) && !opts.upi ? '1.5' : '';
     $('#opts').open = false;
-    haptic(6);
-    if (window.matchMedia('(min-width: 860px)').matches) { show('home', false); } else show('answer');
+    if (opts.amount) { $('#amount-input').value = fmt(opts.amount); amountTouched = true; }
+    else if (!amountTouched) $('#amount-input').value = fmt(place.amt || 5000);
+    if (!DIAL.includes(id) && extra !== id) { extra = id; drawDial(); }
+    render();
+    if (!opts.fromDial) centerDial(!opts.quiet);
   }
 
   const moneyRange = r => rangeOf(r.netValueInr, r.netHigh, fmtSignedInr);
   const pctRange = r => rangeOf(r.netReturnPct, r.returnHigh, fmtPct);
+  const cardName = r => r.card.name.replace(/ Credit Card$/, '');
   const notes = r => [...r.reasons, ...(r.feeInr > 0 && r.feeLabel ? [`Fee already taken off: ₹${fmt(r.feeInr)} (${r.feeLabel}).`] : []), ...r.warnings];
   const facts = list => `<ul class="facts">${list.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
+  const cardArt = (id, isNew) => {
+    const c = CARD_CATALOG.find(x => x.id === id);
+    return `<div class="card${isNew ? ' is-new' : ''}" data-card="${id}" aria-hidden="true"><span class="card__bank">${esc(c.bank)}</span><span class="card__chip"></span><span class="card__name">${esc(c.shortName)}</span></div>`;
+  };
+  const mark = p => `<span class="mark${p.mark ? ' mark--word' : ''}" style="--b:${p.bg}${p.fg ? `;--t:${p.fg}` : ''}" aria-hidden="true">${p.logo ? `<svg class="logo${p.wide ? ' logo--wide' : ''}"><use href="#l-${p.logo}"/></svg>` : p.brand ? esc(p.mark || p.name[0]) : icon(p.ico)}</span>`;
+  const placeSub = (p, mcc = p.mcc) => [p.kind, mcc && `MCC ${mcc}`].filter(Boolean).join(', ');
 
   function altRow(r) {
     const zero = r.excluded || r.netHigh <= 0;
     return `<details class="alt" data-card="${r.cardId}" data-zero="${zero}"><summary class="row"><span class="mini" data-card="${r.cardId}" aria-hidden="true"></span>
-      <span class="row__text"><span class="row__name">${esc(r.card.name.replace(/ Credit Card$/, ''))}</span><span class="row__sub">${esc(r.unknown ? 'Not confirmed, so not ranked' : zero ? 'Earns nothing here' : r.route)}</span></span>
+      <span class="row__text"><span class="row__name">${esc(r.voucher ? `${r.voucher.app} voucher` : cardName(r))}</span><span class="row__sub">${esc(r.unknown ? 'Not confirmed, so not ranked' : zero ? 'Earns nothing here' : r.voucher ? (r.card ? `Bought with ${cardName(r)}` : 'By UPI or any card') : r.route)}</span></span>
       <span class="row__val">${r.unknown ? '' : `${moneyRange(r)}<small>${pctRange(r)}</small>`}</span></summary>${facts(notes(r))}</details>`;
+  }
+
+  let shownCard = '';
+  function hero(r) {
+    const range = r.redeem && r.netHigh > r.netValueInr + 0.5;
+    const all = notes(r);
+    const alert = r.warnings.find(w => /limit|stops|cap|only|need|fee/i.test(w));
+    const fresh = shownCard !== r.cardId;
+    shownCard = r.cardId;
+    return `<div class="best" data-card="${r.cardId}"><div class="stage">${r.card ? cardArt(r.cardId, fresh) : `<div class="card card--voucher${fresh ? ' is-new' : ''}" aria-hidden="true"><span class="card__bank">${esc(r.voucher.app)}</span><span class="card__name">${esc(r.voucher.brandName)} voucher</span></div>`}</div>
+      <p class="best__num">${range ? '<small>up to</small>' : ''}${fmtSignedInr(r.netHigh)}</p>
+      <p class="best__pct">${range ? (r.netValueInr < 0 ? `or a loss of ₹${fmt(-r.netValueInr)}, by how you use the points` : 'or at least ' + fmtSignedInr(r.netValueInr) + ' back') : fmtPct(r.netReturnPct) + ' back'}</p>
+      ${r.voucher ? `<p class="best__use">Buy a voucher first</p>
+      <ol class="steps"><li><span>Open <b>${esc(r.voucher.app)}</b> and buy ${/^[AEIOU]/.test(r.voucher.brandName) && r.voucher.brandName !== 'Uber' ? 'an' : 'a'} ${esc(r.voucher.brandName)} voucher for ₹${fmt(r.voucher.face)}.${r.voucher.pick ? ` Choose <b>${r.voucher.pick}</b>.` : ''}</span></li><li><span>${r.card ? `Pay for it with <b>${esc(cardName(r))}</b>.` : 'Pay for it by UPI or any card.'}</span></li><li><span>Use the voucher ${esc(r.voucher.use)}.</span></li>${r.voucher.rest ? `<li><span>Pay the other ₹${fmt(r.voucher.rest)} ${r.voucher.restCard ? `with <b>${esc(r.voucher.restCard.name.replace(/ Credit Card$/, ''))}</b>` : 'by UPI'}.</span></li>` : ''}</ol><p class="checked">Voucher rate checked ${VOUCHER_DATE}. Look at the final price before you pay.</p>`
+      : `<p class="best__use">Use ${esc(cardName(r))}</p><p class="best__how">${esc(r.route)}</p>`}
+      ${alert ? `<p class="note">${esc(alert)}</p>` : ''}
+      <details class="fold"><summary>${r.voucher ? 'Good to know' : 'Why this card?'}${icon('chevron')}</summary>${facts([...(range ? [`${fmtSignedInr(r.netHigh)}: ${r.redeem[1]}.`, `${fmtSignedInr(r.netValueInr)}: ${r.redeem[0]}.`] : []), ...all.filter(x => x !== alert)])}</details></div>`;
   }
 
   function render() {
     const { selectedCardIds: mine, tx, trackers } = getState();
     const n = mine.length;
-    const selectedCardIds = n ? mine : CARD_CATALOG.map(c => c.id);
+    const ids = n ? mine : CARD_CATALOG.map(c => c.id);
     $('#wallet-count').textContent = n ? `${n} card${n === 1 ? '' : 's'}` : 'My cards';
     $('#wallet-done').disabled = n === 0;
     $('#wallet-done').textContent = n ? `Done, ${n} card${n === 1 ? '' : 's'}` : 'Tick your cards';
-    $$('[data-place]').forEach(b => b.setAttribute('aria-current', String(b.dataset.place === place?.id)));
+    $$('.dial__item[data-place]').forEach(b => b.setAttribute('aria-current', String(b.dataset.place === body.dataset.picked)));
     if (!place) return;
 
-    const cat = place.cat;
     const inIndia = tx.paymentMode === 'card' && tx.currency === 'inr';
-    const spots = inIndia && !byBrand ? whereOptions(selectedCardIds, cat) : [];
+    const spots = inIndia && !place.brand && !VOUCHERS[place.id] && place.cat !== 'vehicle' ? whereOptions(ids, place.cat) : [];
     const wg = $('#where-group');
     wg.hidden = spots.length === 0;
     wg.innerHTML = spots.map(([w, l]) => `<button class="pill" type="button" role="radio" data-value="${w}">${esc(l)}</button>`).join('');
     if (spots.length && !spots.some(([w]) => w === body.dataset.where)) body.dataset.where = tx.where = spots[0][0];
     setGroup('where', body.dataset.where);
+    $('#dealer').hidden = !isDealer(place) || !inIndia;
+    if (isDealer(place)) setGroup('dealer-fee', String(tx.platformFeePct));
 
-    $$('[data-for]').forEach(el => { el.hidden = el.dataset.for !== cat; });
+    $$('[data-for]').forEach(el => { el.hidden = el.dataset.for !== place.cat; });
     $$('[data-card-for]').forEach(el => { el.hidden = !mine.includes(el.dataset.cardFor); });
     $('#f-currency').hidden = tx.paymentMode === 'upi';
-    $('#f-tata').hidden = !selectedCardIds.includes('tataneu');
+    $('#f-tata').hidden = !ids.includes('tataneu');
     $('#pay-name').textContent = place.name;
+    $('#pay-code').textContent = placeSub(place, placeMcc);
+    $('#pay-code').hidden = !$('#pay-code').textContent;
 
     const out = $('#result');
-    if (tx.amount <= 0) { out.innerHTML = '<div class="best"><p class="best__use">Enter an amount</p></div>'; return; }
-    const { best, fallbackToBank, results } = routeTransaction(selectedCardIds, tx, trackers);
-    let rest = results;
-    const ask = n ? '' : `<button class="ask" type="button" data-go="wallet"><span>Best of all ${CARD_CATALOG.length} cards.<b>Show only mine</b></span>${icon('arrow-right')}</button>`;
+    if (tx.amount <= 0) { shownCard = ''; out.innerHTML = '<div class="best"><p class="best__use">Enter an amount</p></div>'; return; }
+    const direct = routeTransaction(ids, tx, trackers);
+    const viaVoucher = inIndia ? voucherWays(place, ids, tx, trackers) : [];
+    const lead = viaVoucher[0] && (direct.fallbackToBank || viaVoucher[0].netHigh > direct.best.netHigh + 1) ? viaVoucher[0] : direct.fallbackToBank ? null : surest(direct);
+    const ask = n ? '' : `<button class="ask" type="button" data-go="wallet"><span>Best of ${CARD_CATALOG.length} cards.<b>Show only mine</b></span>${icon('arrow-right')}</button>`;
     let top;
-    if (fallbackToBank) {
+    if (!lead) {
+      shownCard = '';
       top = `<div class="best"><p class="best__use">${tx.paymentMode === 'upi' ? 'Pay from your bank by UPI' : 'Do not use a card'}</p>
         <p class="best__how">${tx.paymentMode === 'upi' ? 'None of your cards earn on UPI here.' : 'Your cards earn nothing here, or the fee costs more than you get.'}</p></div>`;
-    } else {
-      rest = results.slice(1);
-      const range = best.redeem && best.netHigh > best.netValueInr + 0.5;
-      const all = notes(best);
-      const alert = best.warnings.find(w => /limit|stops|cap|only|need|fee/i.test(w));
-      top = `<div class="best" data-card="${best.cardId}">
-        <div class="art" data-card="${best.cardId}" aria-hidden="true"><span class="art__bank">${esc(best.card.bank)}</span><span class="art__name">${esc(best.card.shortName)}</span></div>
-        <p class="best__use">Use ${esc(best.card.name.replace(/ Credit Card$/, ''))}</p>
-        <p class="best__how">${esc(best.route)}</p>
-        <p class="best__num"><b${range ? ' class="is-range"' : ''}>${fmtSignedInr(best.netValueInr)}${range ? ` to ${fmtSignedInr(best.netHigh)}` : ''}</b><span>back, ${fmtPct(best.netReturnPct)}${range ? ` to ${fmtPct(best.returnHigh)}` : ''}</span></p>
-        ${range ? `<ul class="best__up"><li><b>${fmtSignedInr(best.netValueInr)}</b> ${esc(best.redeem[0])}</li><li><b>${fmtSignedInr(best.netHigh)}</b> ${esc(best.redeem[1])}</li></ul>` : ''}
-        ${alert ? `<p class="note">${esc(alert)}</p>` : ''}
-        <details class="fold"><summary>Why this card?${icon('chevron')}</summary>${facts(all.filter(x => x !== alert))}</details></div>`;
-    }
+    } else top = hero(lead);
+    const rest = direct.results.filter(r => r !== lead);
     const good = rest.filter(r => !r.excluded && r.netHigh > 0);
     const near = good.slice(0, 2);
     const far = rest.filter(r => !near.includes(r));
-    out.innerHTML = ask + top
-      + (near.length ? `<h3 class="h2">Next best</h3><div class="list">${near.map(altRow).join('')}</div>` : '')
-      + (far.length ? `<details class="list fold opts"><summary>${fallbackToBank ? (n ? 'Your' : 'All') : 'Other'} cards (${far.length})${icon('chevron')}</summary>${far.map(altRow).join('')}</details>` : '');
+    const otherVouchers = viaVoucher.filter((r, i) => r !== lead && viaVoucher.findIndex(x => x.voucher.app === r.voucher.app) === i).slice(0, 3);
+    const list = (t, rows) => rows.length ? `<h3 class="h2">${t}</h3><div class="list">${rows.map(altRow).join('')}</div>` : '';
+    out.innerHTML = top + tipFor(place) + ask
+      + list(lead?.voucher ? 'Or pay directly' : 'Next best', near)
+      + list(lead?.voucher ? 'Other vouchers' : 'Or buy a voucher first', otherVouchers)
+      + (far.length ? `<details class="list fold opts"><summary>${lead ? 'Other' : n ? 'Your' : 'All'} cards (${far.length})${icon('chevron')}</summary>${far.map(altRow).join('')}</details>` : '');
   }
+
+  const tipFor = p => isDealer(p) ? `<details class="list fold opts"><summary>Before you pay the dealer${icon('chevron')}</summary><div class="opts__body">${facts(DEALER_TIPS)}</div></details>` : '';
 
   function onStateChange() { saveState(); render(); }
 
-  const placeButton = p => p.bg
-    ? `<button class="gift" type="button" data-place="${p.id}" style="--b:${p.bg}${p.fg ? `;--t:${p.fg}` : ''}">${p.name}</button>`
-    : `<button class="kind" type="button" data-place="${p.id}"><span class="kind__ico">${icon(p.ico)}</span>${p.name}</button>`;
+  function pickRadio(name, value) { setGroup(name, value); if (name === 'dealer-fee') $('#fee-input').value = value === '0' ? '' : value; if (name === 'payment-mode' && isDealer(place)) $('#fee-input').value = value === 'upi' ? '' : '1.5'; }
 
-  let showAll = false;
-  function drawPlaces() {
-    const q = $('#search').value.trim().toLowerCase();
-    const hit = PLACES.filter(p => q ? `${p.name} ${p.words}`.toLowerCase().includes(q) : !p.more || (showAll && !p.bg));
-    const brands = hit.filter(p => p.bg), kinds = hit.filter(p => !p.bg);
-    $('#brands').innerHTML = brands.map(placeButton).join('');
-    $('#kinds').innerHTML = kinds.map(placeButton).join('') + (q || showAll ? '' : `<button class="kind" type="button" id="more"><span class="kind__ico">${icon('dots')}</span>More</button>`);
-    $('#brands').hidden = !brands.length;
-    $('#kinds-title').hidden = !kinds.length || !!q;
-    $('#kinds').style.marginTop = q ? '20px' : '';
-    $('#none').hidden = hit.length > 0;
-    return hit;
+  let hold = 0;
+  const watcher = new IntersectionObserver(seen => {
+    if (wide.matches || hold) return;
+    const hit = seen.find(e => e.isIntersecting);
+    if (hit && hit.target.dataset.place !== body.dataset.picked) { haptic(6); openPlace(hit.target.dataset.place, { fromDial: true }); }
+  }, { root: $('#dial'), rootMargin: '0px -49% 0px -49%' });
+
+  function drawDial() {
+    const ids = extra ? [...DIAL.slice(0, 2), extra, ...DIAL.slice(2)] : DIAL;
+    watcher.disconnect();
+    $('#dial').innerHTML = ids.map(id => PLACES.find(p => p.id === id)).map(p => `<button class="dial__item" type="button" data-place="${p.id}">${mark(p)}${esc(p.name.replace('Scooter or bike dealer', 'Bike dealer').replace('Any other shop', 'Other shop'))}</button>`).join('')
+      + `<button class="dial__item dial__more" type="button" id="more"><span class="mark" aria-hidden="true">${icon('dots')}</span>More</button>`;
+    $$('.dial__item[data-place]').forEach(b => watcher.observe(b));
   }
+
+  function centerDial(smooth) {
+    const dial = $('#dial'), item = $(`.dial__item[data-place="${CSS.escape(body.dataset.picked || '')}"]`);
+    if (!item || wide.matches) return;
+    clearTimeout(hold);
+    hold = setTimeout(() => { hold = 0; }, 700);
+    dial.scrollTo({ left: item.offsetLeft + item.offsetWidth / 2 - dial.clientWidth / 2, behavior: smooth && !reduceMotion() ? 'smooth' : 'instant' });
+  }
+
+  function search(q) {
+    const tokens = q.toLowerCase().replace(/['&.]/g, '').split(/[\s-]+/).filter(Boolean);
+    if (!tokens.length) return Object.keys(TYPES).map(id => ({ p: PLACES.find(p => p.id === id && !p.brand) }));
+    if (/^\d{1,4}$/.test(q.trim())) {
+      const code = q.trim();
+      const known = Object.entries(MCC).filter(([c]) => c.startsWith(code)).slice(0, 12).map(([c, [name, type]]) => ({ p: { ...PLACES.find(p => p.id === type), name, kind: '' }, id: type, mcc: c, name }));
+      if (known.length || code.length < 4) return known;
+      const t = typeOfMcc(code);
+      return [{ p: { ...PLACES.find(p => p.id === t), kind: '' }, id: t, mcc: code }];
+    }
+    return PLACES.map(p => {
+      const name = p.name.toLowerCase().replace(/['&.]/g, '').split(/[\s-]+/);
+      const words = [...name, ...(p.words || '').toLowerCase().split(/\s+/)];
+      if (!tokens.every(t => words.some(w => w.startsWith(t)))) return null;
+      const score = (words.includes(tokens[0]) ? 0 : 0.7) + (name.join(' ').startsWith(tokens.join(' ')) ? 0 : name.some(w => w.startsWith(tokens[0])) ? 1 : 2) + (p.kind ? 0.5 : 0);
+      return { p, score };
+    }).filter(Boolean).sort((a, b) => a.score - b.score).slice(0, 24);
+  }
+
+  let found = [];
+  function drawHits() {
+    const q = $('#search').value;
+    found = search(q);
+    const none = $('#none');
+    none.hidden = found.length > 0;
+    if (!found.length) {
+      none.textContent = /^\d+$/.test(q.trim()) ? 'We do not know that code. Pick the type instead.' : `We do not have "${q.trim()}". Pick what kind of shop it is.`;
+      found = search('').map(h => ({ ...h, name: /^\d+$/.test(q.trim()) ? '' : q.trim() }));
+    }
+    $('#hits').innerHTML = found.map((h, i) => `<button class="hit" type="button" data-hit="${i}">${mark(h.p)}<span><b>${esc(h.p.name)}</b><small>${esc(placeSub(h.p, h.mcc || h.p.mcc))}</small></span></button>`).join('');
+  }
+  function setSearch(on) {
+    if ((body.dataset.search === 'on') === on) return;
+    body.dataset.search = on ? 'on' : 'off';
+    $('#found').hidden = !on;
+    $('#scan-btn').hidden = on;
+    $('#search-close').hidden = !on;
+    if (on) drawHits();
+    else { $('#search').value = ''; $('#search').blur(); window.scrollTo(0, 0); requestAnimationFrame(() => centerDial(false)); }
+  }
+  function takeHit(i) {
+    const h = found[i];
+    if (!h) return;
+    openPlace(h.id || h.p.id, { mcc: h.mcc, name: h.name, quiet: true });
+    setSearch(false);
+    $('#pay-name').focus({ preventScroll: true });
+  }
+
+  function drawPockets() {
+    const { selectedCardIds: mine, trackers } = getState();
+    const box = $('#pockets');
+    if (!mine.length) { box.innerHTML = ''; return; }
+    const won = new Map(mine.map(id => [id, []]));
+    PLACES.filter(p => (p.brand || !p.kind) && !['giftcards', 'wallet', 'shop', 'other'].includes(p.id)).forEach(p => {
+      const d = routeTransaction(mine, { paymentMode: 'card', currency: p.cur || 'inr', category: p.cat, mcc: p.mcc, shop: p.id, where: defaultWhere(p), voucherBrand: 'other', flightType: 'domestic', flightTrip: 'oneway', isWeekend: false, tataBrand: !!p.tata, amount: p.amt || 5000, platformFeePct: isDealer(p) ? 1.5 : 0 }, trackers);
+      if (!d.fallbackToBank) won.get(surest(d).cardId).push(p);
+    });
+    const rows = [...won].sort((a, b) => b[1].length - a[1].length);
+    box.innerHTML = rows.map(([id, ps]) => `<article class="pocket">${cardArt(id)}<div class="pocket__front">${ps.length
+      ? `<div class="pocket__marks">${ps.slice(0, 5).map(mark).join('')}</div><p>Best for ${esc(ps.slice(0, 7).map(p => p.name).join(', '))}${ps.length > 7 ? ` and ${ps.length - 7} more` : ''}</p>`
+      : `<p>${isUpi(id) ? 'Use it for UPI payments' : 'Your other cards earn more at every shop here'}</p>`}</div></article>`).join('');
+  }
+  const isUpi = id => CARD_CATALOG.find(c => c.id === id)?.type === 'upi';
 
   function drawWallet() {
     const groups = new Map();
@@ -1964,86 +2302,54 @@ body:not([data-view="rules"]) .foot { display: none; }
   }
 
   $('#news').innerHTML = NEWS.map(([t, list]) => `<details class="fold"><summary>${t}${icon('chevron')}</summary>${facts(list)}</details>`).join('');
-  drawPlaces();
   drawWallet();
+  drawDial();
 
   document.addEventListener('click', e => {
     const radio = e.target.closest('[data-group] [role="radio"]');
-    if (radio) { setGroup(radio.closest('[data-group]').dataset.group, radio.dataset.value); haptic(6); onStateChange(); return; }
-    if (e.target.closest('#more')) { showAll = true; drawPlaces(); $('[data-place="clothes"]').focus({ preventScroll: true }); return; }
+    if (radio) { pickRadio(radio.closest('[data-group]').dataset.group, radio.dataset.value); haptic(6); onStateChange(); return; }
+    if (e.target.closest('#more')) { $('#search').focus(); setSearch(true); return; }
+    if (e.target.closest('#search-close')) { setSearch(false); return; }
+    const hit = e.target.closest('[data-hit]');
+    if (hit) { takeHit(Number(hit.dataset.hit)); return; }
     const pick = e.target.closest('[data-place]');
-    if (pick) { openPlace(pick.dataset.place); return; }
+    if (pick) { haptic(6); setSearch(false); openPlace(pick.dataset.place); return; }
     const go = e.target.closest('[data-go]');
-    if (go) {
-      e.preventDefault();
-      if (go.id === 'wallet-done' && place) { show(window.matchMedia('(min-width: 860px)').matches ? 'home' : 'answer'); return; }
-      show(go.dataset.go);
-      return;
-    }
-    if (e.target.closest('[data-back]')) show('home');
+    if (go) { e.preventDefault(); setSearch(false); show(go.dataset.go); }
   });
 
   document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && body.dataset.search === 'on') { setSearch(false); return; }
     const radio = e.target.closest?.('[data-group] [role="radio"]');
     if (!radio || !['ArrowRight', 'ArrowDown', 'ArrowLeft', 'ArrowUp'].includes(e.key)) return;
     e.preventDefault();
     const name = radio.closest('[data-group]').dataset.group;
     const list = $$('[role="radio"]', radio.closest('[data-group]'));
     const next = list[(list.indexOf(radio) + (['ArrowRight', 'ArrowDown'].includes(e.key) ? 1 : -1) + list.length) % list.length].dataset.value;
-    setGroup(name, next);
+    pickRadio(name, next);
     onStateChange();
     $(`[data-group="${name}"] [data-value="${next}"]`)?.focus();
   });
 
-  window.addEventListener('popstate', e => {
-    const s = e.state || { view: 'home' };
-    show(s.view, false);
-  });
+  window.addEventListener('popstate', e => show((e.state || { view: 'home' }).view, false));
+  wide.addEventListener('change', () => centerDial(false));
 
-  $('#search').addEventListener('input', drawPlaces);
-  $('#search').addEventListener('keydown', e => {
-    if (e.key !== 'Enter') return;
-    const hit = drawPlaces();
-    if (e.target.value.trim() && hit[0]) { e.target.blur(); openPlace(hit[0].id); }
-  });
+  $('#search').addEventListener('focus', () => setSearch(true));
+  $('#search').addEventListener('input', () => { setSearch(true); drawHits(); });
+  $('#search').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.value.trim()) takeHit(0); });
   $('#wallet-search').addEventListener('input', e => {
     const q = e.target.value.trim().toLowerCase();
     $$('#wallet-list .row').forEach(r => { r.hidden = !r.dataset.find.includes(q); });
     $$('#wallet-list .group').forEach(g => { g.hidden = !$$('.row', g).some(r => !r.hidden); });
     $('#wallet-none').hidden = $$('#wallet-list .row').some(r => !r.hidden);
   });
-  $('#wallet-list').addEventListener('change', onStateChange);
-  $('#amount-input').addEventListener('input', e => { const v = digits(e.target.value); e.target.value = v ? fmt(v) : ''; onStateChange(); });
+  $('#wallet-list').addEventListener('change', () => { onStateChange(); drawPockets(); });
+  $('#amount-input').addEventListener('input', e => { amountTouched = true; const v = digits(e.target.value); e.target.value = v ? fmt(v) : ''; onStateChange(); });
   $('#amount-input').addEventListener('focus', e => e.target.select());
   $('#amount-input').addEventListener('keydown', e => { if (e.key === 'Enter') e.target.blur(); });
   $('#fee-input').addEventListener('input', e => { e.target.value = e.target.value.replace(/[^\d.]/g, '').replace(/(\..*)\./g, '$1').slice(0, 5); onStateChange(); });
   $$('#opts [data-tracker]:not([type="checkbox"])').forEach(el => el.addEventListener('input', () => { const v = Math.min(digits(el.value), Number(el.dataset.max)); el.value = v ? fmt(v) : ''; onStateChange(); }));
   $$('#opts .switch').forEach(s => s.addEventListener('change', onStateChange));
-
-  const MCC_MAP = [
-    [['5812', '5813', '5814'], 'dining'],
-    [['5411', '5422', '5441', '5451', '5462', '5499'], 'grocery'],
-    [['5541', '5542', '5983', '5172'], 'fuel'],
-    [['4812', '4814', '4899', '4900'], 'utilities'],
-    [['6513'], 'rent'],
-    [['9211', '9222', '9311', '9399', '9402'], 'tax'],
-    [['5960', '6300', '6381'], 'insurance'],
-    [['8211', '8220', '8241', '8244', '8249', '8299'], 'education'],
-    [['6540'], 'wallet'],
-    [['5094', '5944'], 'jewellery'],
-    [['4511'], 'flights'],
-    [['7011'], 'hotels'],
-    [['4131'], 'bus'],
-    [['5311', '5611', '5621', '5631', '5641', '5651', '5661', '5691', '5699', '5732', '5945', '5977'], 'shopping']
-  ];
-
-  function mccToCategory(mcc) {
-    const n = Number(mcc);
-    if (n >= 3000 && n <= 3350) return 'flights';
-    if (n >= 3501 && n <= 3999) return 'hotels';
-    const hit = MCC_MAP.find(([codes]) => codes.includes(mcc));
-    return hit ? hit[1] : 'everyday';
-  }
 
   function parseTlv(str) {
     const out = {};
@@ -2120,15 +2426,14 @@ body:not([data-view="rules"]) .foot { display: none; }
     if (!p) { $('#scan-status').textContent = 'This isn\'t a payment QR. Try the shop\'s UPI QR'; return false; }
     stopScan();
     const personal = !p.mcc || p.mcc === '0000';
-    const cat = personal ? null : mccToCategory(p.mcc);
-    const catObj = cat && CATEGORIES.find(c => c.id === cat);
+    const type = personal ? null : typeOfMcc(p.mcc);
     const name = p.name ? decodeURIComponent(p.name.replace(/\+/g, ' ')) : '';
-    scanFound = { ...p, cat, personal };
+    scanFound = { ...p, type, shop: name, personal };
     if (personal) {
       $('#scan-nomcc-name').textContent = name;
     } else {
       $('#scan-mcc').textContent = p.mcc;
-      $('#scan-cat').textContent = catObj ? catObj.label : 'Everyday & Retail';
+      $('#scan-cat').textContent = MCC[p.mcc]?.[0] || TYPES[type].name;
       $('#scan-name').textContent = name;
       $('#scan-amt-row').hidden = !p.amount;
       $('#scan-amt').textContent = p.amount ? `₹${fmt(p.amount)}` : '';
@@ -2201,26 +2506,26 @@ body:not([data-view="rules"]) .foot { display: none; }
       $('#scan-status').textContent = 'Couldn\'t read that photo';
     }
   });
-  const placeFor = cat => (PLACES.find(p => p.cat === cat && !p.bg) || {}).id || 'other';
   $('#scan-use').addEventListener('click', () => {
     if (!scanFound || scanFound.personal) return;
     $('#scan-dialog').close();
-    if (scanFound.amount) $('#amount-input').value = fmt(scanFound.amount);
-    openPlace(scanFound.cat === 'food_delivery' ? 'swiggy' : placeFor(scanFound.cat || 'everyday'), { upi: true });
+    openPlace(scanFound.type, { upi: true, mcc: scanFound.mcc, name: scanFound.shop, amount: scanFound.amount, quiet: true });
   });
   $('#scan-again').addEventListener('click', openScan);
   $('#scan-pick').addEventListener('click', () => {
     $('#scan-dialog').close();
-    if (scanFound?.amount) $('#amount-input').value = fmt(scanFound.amount);
-    show('home');
+    if (scanFound?.amount) { $('#amount-input').value = fmt(scanFound.amount); amountTouched = true; }
+    show('home', false);
+    setSearch(true);
   });
 
   loadSavedState();
   ['payment-mode', 'currency', 'voucher-brand', 'flight-type', 'flight-trip'].forEach(g => setGroup(g, body.dataset[camel(g)]));
+  openPlace('swiggy', { quiet: true });
   const start = location.hash.slice(1);
   show(['wallet', 'rules'].includes(start) ? start : 'home', false);
 
-  window.CardFlow = { getState, routeTransaction, openPlace, show, render };
+  window.CardFlow = { getState, routeTransaction, voucherWays, openPlace, show, render, search, PLACES, CARD_CATALOG };
 })();
 </script>
 </body>
