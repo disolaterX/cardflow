@@ -253,7 +253,8 @@ summary::-webkit-details-marker { display: none; }
 .tick svg { width: 16px; height: 16px; stroke-width: 2.6; }
 .row:has(input:checked) .tick { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
 .row:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: -3px; border-radius: var(--r-lg); }
-.dock { position: sticky; bottom: 0; margin: 24px -20px -56px; padding: 14px 20px calc(14px + env(safe-area-inset-bottom)); background: color-mix(in srgb, var(--bg) 90%, transparent); backdrop-filter: blur(14px); }
+.pocket { isolation: isolate; }
+.dock { position: sticky; z-index: 2; bottom: 0; margin: 24px -20px -56px; padding: 14px 20px calc(14px + env(safe-area-inset-bottom)); background: color-mix(in srgb, var(--bg) 90%, transparent); backdrop-filter: blur(14px); }
 .dock .btn { width: 100%; }
 
 .news { display: grid; gap: 12px; margin-top: 22px; }
@@ -341,6 +342,15 @@ body[data-search="on"] #answer, body[data-search="on"] .dial { display: none; }
 .pop b { display: block; color: var(--ink); font-size: 16px; font-weight: 600; }
 .pop .btn { width: 100%; }
 @media (min-width: 860px) { .pop { margin: auto; } }
+
+.way { margin-top: 14px; }
+.way[hidden] { display: none; }
+.way__seg { display: grid; grid-template-columns: 1fr 1fr; padding: 4px; border-radius: 20px; background: var(--surface); box-shadow: var(--shadow); }
+.way__seg button { min-height: 56px; padding: 6px 8px; border-radius: 16px; display: grid; place-content: center; text-align: center; color: var(--ink-2); font-size: 15px; line-height: 1.3; }
+.way__seg b { font-size: 13px; font-weight: 500; }
+.way__seg span { font-size: 17px; font-weight: 600; letter-spacing: -.01em; }
+.way__seg [aria-checked="true"] { background: var(--ink); color: var(--bg); }
+.way__why { margin: 8px 6px 0; font-size: 14px; line-height: 1.4; color: var(--ink-2); text-align: center; text-wrap: balance; }
 </style>
 </head>
 <body data-view="home" data-payment-mode="card" data-currency="inr" data-voucher-brand="swiggy" data-flight-type="domestic" data-flight-trip="oneway">
@@ -438,6 +448,10 @@ body[data-search="on"] #answer, body[data-search="on"] .dial { display: none; }
       </div>
       <div class="pills" id="where-group" role="radiogroup" aria-label="Where are you paying?" data-group="where" hidden></div>
         <div id="dealer" hidden><p class="dealer__q" id="dealer-q">Fee the dealer adds for card</p><div class="pills" data-group="dealer-fee" role="radiogroup" aria-labelledby="dealer-q"><button class="pill" type="button" role="radio" data-value="0">None</button><button class="pill" type="button" role="radio" data-value="1">1%</button><button class="pill" type="button" role="radio" data-value="1.5">1.5%</button><button class="pill" type="button" role="radio" data-value="2">2%</button></div></div>
+      <div class="way" id="way" hidden><div class="way__seg" data-group="way" role="radiogroup" aria-label="How do you want to pay?">
+        <button type="button" role="radio" data-value="most"><b>Most back</b><span id="way-most"></span></button>
+        <button type="button" role="radio" data-value="simple"><b>Just pay</b><span id="way-simple"></span></button></div>
+        <p class="way__why" id="way-why"></p></div>
       <div id="result" aria-live="polite"></div>
 
       <details class="list fold opts" id="opts">
@@ -1087,19 +1101,19 @@ body[data-search="on"] #answer, body[data-search="on"] .dial { display: none; }
           route = 'Pay by card · weekend 2X';
           res.statusBadges.push({ type: 'success', label: 'Weekend 2X (6.67%)' });
           res.reasons.push('Weekend restaurant spend earns 10 pts per ₹150.');
-        } else if (cat === 'flights' && !isForeign) {
+        } else if (cat === 'flights' && !isForeign && !tx.direct) {
           mult = 5;
           bonusCapPts = 10000;
           route = 'Book on SmartBuy (5X)';
           res.statusBadges.push({ type: 'success', label: 'SmartBuy 5X' });
           res.reasons.push('SmartBuy flights earn 5X (16.67%). Bonus up to 10,000 pts a month.');
-        } else if (cat === 'hotels' && !isForeign) {
+        } else if (cat === 'hotels' && !isForeign && !tx.direct) {
           mult = 10;
           bonusCapPts = 10000;
           route = 'Book on SmartBuy (10X)';
           res.statusBadges.push({ type: 'success', label: 'SmartBuy 10X' });
           res.reasons.push('SmartBuy hotels earn 10X (33.33%). Bonus up to 10,000 pts a month.');
-        } else if (cat === 'bus' && !isForeign) {
+        } else if (cat === 'bus' && !isForeign && !tx.direct) {
           mult = 5;
           bonusCapPts = 10000;
           route = 'Book on SmartBuy (5X)';
@@ -1225,7 +1239,7 @@ body[data-search="on"] #answer, body[data-search="on"] .dial { display: none; }
         return finalize(res, amt);
       }
 
-      if (cat === 'flights' && !isForeign) {
+      if (cat === 'flights' && !isForeign && !tx.direct) {
         const basePts = amt * 0.03;
         const rawBonus = amt * 0.15;
         const bonusPts = Math.min(rawBonus, 18000);
@@ -1248,7 +1262,7 @@ body[data-search="on"] #answer, body[data-search="on"] .dial { display: none; }
         return finalize(res, amt);
       }
 
-      if (cat === 'hotels' && !isForeign) {
+      if (cat === 'hotels' && !isForeign && !tx.direct) {
         const basePts = amt * 0.03;
         const rawBonus = amt * 0.33;
         const bonusPts = Math.min(rawBonus, 18000);
@@ -1314,19 +1328,19 @@ body[data-search="on"] #answer, body[data-search="on"] .dial { display: none; }
       let catCap = Infinity;
       let route = 'Pay by card';
 
-      if (cat === 'bus' && !isForeign) {
+      if (cat === 'bus' && !isForeign && !tx.direct) {
         mult = 6;
         bonusCap = 18000;
         route = 'Book on iShop (6X)';
         res.statusBadges.push({ type: 'success', label: 'iShop 6X (~18%)' });
         res.reasons.push('iShop bus tickets earn 6X (about 18%).');
-      } else if (cat === 'hotels' && !isForeign) {
+      } else if (cat === 'hotels' && !isForeign && !tx.direct) {
         mult = 12;
         bonusCap = 18000;
         route = 'Book on iShop (12X)';
         res.statusBadges.push({ type: 'success', label: 'iShop 12X (~36%)' });
         res.reasons.push('iShop hotels earn 12X. Bonus up to 18,000 pts a month.');
-      } else if (cat === 'flights' && !isForeign) {
+      } else if (cat === 'flights' && !isForeign && !tx.direct) {
         mult = 6;
         bonusCap = 18000;
         route = 'Book on iShop (6X)';
@@ -1488,7 +1502,7 @@ body[data-search="on"] #answer, body[data-search="on"] .dial { display: none; }
         return finalize(res, amt);
       }
 
-      const isTravel = ['flights', 'hotels'].includes(cat);
+      const isTravel = ['flights', 'hotels'].includes(cat) && !tx.direct;
       const ratePer100 = isTravel ? 5 : 2;
       const cappedAmt = isTravel ? Math.min(amt, 200000) : amt;
       const overflowAmt = isTravel ? Math.max(0, amt - 200000) : 0;
@@ -1555,8 +1569,8 @@ body[data-search="on"] #answer, body[data-search="on"] .dial { display: none; }
       } else {
         const base = floorSlab(amt, 150) * 5;
         let mult = 1, bonusCap = 15000;
-        if (cat === 'flights' && !isForeign) { mult = 5; res.route = 'Book on SmartBuy (5X)'; }
-        else if (cat === 'hotels' && !isForeign) { mult = 10; res.route = 'Book on SmartBuy (10X)'; }
+        if (cat === 'flights' && !isForeign && !tx.direct) { mult = 5; res.route = 'Book on SmartBuy (5X)'; }
+        else if (cat === 'hotels' && !isForeign && !tx.direct) { mult = 10; res.route = 'Book on SmartBuy (10X)'; }
         else if (cat === 'vouchers') {
           mult = tx.voucherBrand === 'amazon' ? 1 : 3; bonusCap = 3000; res.route = 'SmartBuy voucher · pick Accelerated Rewards';
           if (tx.voucherBrand === 'flipkart') {
@@ -1611,7 +1625,7 @@ body[data-search="on"] #answer, body[data-search="on"] .dial { display: none; }
         return finalize(res, amt);
       }
 
-      const isTravel = ['flights', 'hotels'].includes(cat);
+      const isTravel = ['flights', 'hotels'].includes(cat) && !tx.direct;
       const travelCap = 50000;
       const travelAmt = isTravel ? Math.min(amt, travelCap) : 0;
       const restAmt = amt - travelAmt;
@@ -1664,7 +1678,7 @@ body[data-search="on"] #answer, body[data-search="on"] .dial { display: none; }
       let route = 'Pay by card';
       const partner = !isForeign && !isDcc && ['myntra', 'electronics-reliance-digital'].includes(tx.shop);
       if (partner) { mult = 5; route = 'Pay by card (5X here)'; }
-      if (!isForeign && ['flights', 'hotels', 'vouchers'].includes(cat)) {
+      if (!isForeign && ['flights', 'hotels', 'vouchers'].includes(cat) && !(tx.direct && cat !== 'vouchers')) {
         mult = cat === 'hotels' ? 10 : cat === 'vouchers' && tx.voucherBrand === 'amazon' ? 1 : 5;
         route = cat === 'vouchers' ? `SmartBuy voucher (${mult}X)` : `Book on SmartBuy (${mult}X)`;
         if (cat === 'vouchers' && tx.voucherBrand === 'flipkart') {
@@ -1709,7 +1723,7 @@ body[data-search="on"] #answer, body[data-search="on"] .dial { display: none; }
         return finalize(res, amt);
       }
 
-      if (cat === 'flights' && !isForeign) {
+      if (cat === 'flights' && !isForeign && !tx.direct) {
         const basePts = amt * 0.02;
         const bonusPts = Math.min(amt * 0.14, 18000);
         const legs = tx.flightTrip === 'return' ? 2 : 1;
@@ -1726,7 +1740,7 @@ body[data-search="on"] #answer, body[data-search="on"] .dial { display: none; }
         return finalize(res, amt);
       }
 
-      if (cat === 'hotels' && !isForeign) {
+      if (cat === 'hotels' && !isForeign && !tx.direct) {
         res.points = Math.round(amt * 0.02 + Math.min(amt * 0.22, 18000));
         res.grossValueInr = res.points * ptVal;
         res.route = 'Book on Hopper (24 pts per ₹100)';
@@ -1741,7 +1755,7 @@ body[data-search="on"] #answer, body[data-search="on"] .dial { display: none; }
         return finalize(res, amt);
       }
 
-      const rate = isForeign ? 4 : 2;
+      const rate = isForeign || cat === 'flights' ? 4 : 2;
       res.points = Math.round(amt * (rate / 100));
       res.grossValueInr = res.points * ptVal;
       res.route = isForeign ? 'Pay in local currency (4 pts per ₹100)' : 'Pay by card';
@@ -1782,7 +1796,7 @@ body[data-search="on"] #answer, body[data-search="on"] .dial { display: none; }
         return finalize(res, amt);
       }
 
-      const isPortalTravel = ['flights', 'hotels'].includes(cat);
+      const isPortalTravel = ['flights', 'hotels'].includes(cat) && !tx.direct;
       const baseMiles = floorSlab(amt, 100) * 2;
       const bonusMiles = isPortalTravel ? Math.min(floorSlab(amt, 100) * 3, 15000) : 0;
       res.points = baseMiles + bonusMiles;
@@ -1821,6 +1835,7 @@ body[data-search="on"] #answer, body[data-search="on"] .dial { display: none; }
         lo.pointValueHigh = Math.max(hi.pointValueInr || 0, lo.pointValueInr || 0);
         lo.avoid = lo.avoid && hi.avoid;
         lo.redeem = redeemPaths(id, trackers);
+        lo.portal = lo.route.match(/^Book on ([^(]+?)( \(|$)/)?.[1] || null;
         return lo;
       })
       .sort((a, b) => {
@@ -2016,7 +2031,7 @@ body[data-search="on"] #answer, body[data-search="on"] .dial { display: none; }
     const make = (cardId, app, max, calc, notes, warn, pick) => {
       const face = Math.min(amt, max || Infinity);
       const rest = amt - face;
-      const restBest = rest > 0 ? routeTransaction(ids, { ...tx, amount: rest }, trackers) : null;
+      const restBest = rest > 0 ? routeTransaction(ids, { ...tx, direct: true, amount: rest }, trackers) : null;
       const other = restBest && !restBest.fallbackToBank ? restBest.best : null;
       const [lo, hi, feeInr = 0, feeLabel = null] = calc(face);
       const ms = cardId === 'dcb' ? calcDcbMilestoneBonus(face, 'vouchers', trackers).pts : cardId === 'epm' ? calcEpmMilestoneBonus(face, 'vouchers', trackers).value : 0;
@@ -2137,6 +2152,17 @@ body[data-search="on"] #answer, body[data-search="on"] .dial { display: none; }
   }
 
   const surest = d => (d.best?.netValueInr < 0 && d.results.find(r => !r.excluded && r.netValueInr > 0)) || d.best;
+  function drawWay(portal, most, easy) {
+    $('#way').hidden = !portal;
+    if (!portal) return;
+    const money = r => r ? `${r.netHigh > r.netValueInr + 0.5 ? 'up to ' : ''}${fmtSignedInr(r.netHigh)}` : '₹0';
+    const extra = most.netHigh - (easy ? easy.netHigh : 0);
+    const job = most.voucher ? `buy a voucher on ${portal} first` : `book on ${portal}, and prices there can be higher`;
+    $('#way-most').textContent = money(most);
+    $('#way-simple').textContent = money(easy);
+    $('#way-why').textContent = `${extra >= 1 ? `${most.netHigh > most.netValueInr + 0.5 ? 'Up to ' : ''}₹${fmt(extra)} more` : 'More'} if you ${job}.${most.voucher ? ' No time, or limit used up? Pick Just pay.' : ''}`;
+    setGroup('way', body.dataset.way === 'simple' ? 'simple' : 'most');
+  }
   const isDealer = p => ['car', 'bike'].includes(p?.id);
   const defaultWhere = p => p.where || (WHERE[p.cat] || [['online']])[0][0];
 
@@ -2191,7 +2217,7 @@ body[data-search="on"] #answer, body[data-search="on"] .dial { display: none; }
       <p class="best__num">${range ? '<small>up to</small>' : ''}${fmtSignedInr(r.netHigh)}</p>
       <p class="best__pct">${range ? (r.netValueInr < 0 ? `or a loss of ₹${fmt(-r.netValueInr)}, by how you use the points` : 'or at least ' + fmtSignedInr(r.netValueInr) + ' back') : fmtPct(r.netReturnPct) + ' back'}</p>
       ${r.voucher ? `<p class="best__use">Buy a voucher first</p>
-      <ol class="steps"><li><span>Open <b>${esc(r.voucher.app)}</b> and buy ${/^[AEIOU]/.test(r.voucher.brandName) && r.voucher.brandName !== 'Uber' ? 'an' : 'a'} ${esc(r.voucher.brandName)} voucher for ₹${fmt(r.voucher.face)}.${r.voucher.pick ? ` Choose <b>${r.voucher.pick}</b>.` : ''}</span></li><li><span>${r.card ? `Pay for it with <b>${esc(cardName(r))}</b>.` : 'Pay for it by UPI or any card.'}</span></li><li><span>Use the voucher ${esc(r.voucher.use)}.</span></li>${r.voucher.rest ? `<li><span>Pay the other ₹${fmt(r.voucher.rest)} ${r.voucher.restCard ? `with <b>${esc(r.voucher.restCard.name.replace(/ Credit Card$/, ''))}</b>` : 'by UPI'}.</span></li>` : ''}</ol><p class="checked">Voucher rate checked ${VOUCHER_DATE}. Look at the final price before you pay.</p>`
+      <ol class="steps"><li><span>Open <b>${esc(r.voucher.app)}</b> and buy ${/^[AEIOU]/.test(r.voucher.brandName) ? 'an' : 'a'} ${esc(r.voucher.brandName)} voucher for ₹${fmt(r.voucher.face)}.${r.voucher.pick ? ` Choose <b>${r.voucher.pick}</b>.` : ''}</span></li><li><span>${r.card ? `Pay for it with <b>${esc(cardName(r))}</b>.` : 'Pay for it by UPI or any card.'}</span></li><li><span>Use the voucher ${esc(r.voucher.use)}.</span></li>${r.voucher.rest ? `<li><span>Pay the other ₹${fmt(r.voucher.rest)} ${r.voucher.restCard ? `with <b>${esc(r.voucher.restCard.name.replace(/ Credit Card$/, ''))}</b>` : 'by UPI'}.</span></li>` : ''}</ol><p class="checked">Voucher rate checked ${VOUCHER_DATE}. Look at the final price before you pay.</p>`
       : `<p class="best__use">Use ${esc(cardName(r))}</p><p class="best__how">${esc(r.route)}</p>`}
       ${alert ? `<p class="note">${esc(alert)}</p>` : ''}
       <details class="fold"><summary>${r.voucher ? 'Good to know' : 'Why this card?'}${icon('chevron')}</summary>${facts([...(range ? [`${fmtSignedInr(r.netHigh)}: ${r.redeem[1]}.`, `${fmtSignedInr(r.netValueInr)}: ${r.redeem[0]}.`] : []), ...all.filter(x => x !== alert)])}</details></div>`;
@@ -2227,10 +2253,17 @@ body[data-search="on"] #answer, body[data-search="on"] .dial { display: none; }
     $('#pay-code').hidden = !$('#pay-code').textContent;
 
     const out = $('#result');
-    if (tx.amount <= 0) { shownCard = ''; out.innerHTML = '<div class="best"><p class="best__use">Enter an amount</p></div>'; return; }
-    const direct = routeTransaction(ids, tx, trackers);
+    if (tx.amount <= 0) { drawWay(null); shownCard = ''; out.innerHTML = '<div class="best"><p class="best__use">Enter an amount</p></div>'; return; }
+    const all = routeTransaction(ids, tx, trackers);
+    const plain = inIndia ? routeTransaction(ids, { ...tx, direct: true }, trackers) : all;
     const viaVoucher = inIndia ? voucherWays(place, ids, tx, trackers) : [];
-    const lead = viaVoucher[0] && (direct.fallbackToBank || viaVoucher[0].netHigh > direct.best.netHigh + 1) ? viaVoucher[0] : direct.fallbackToBank ? null : surest(direct);
+    const top1 = d => d.fallbackToBank ? null : surest(d);
+    const bestCard = top1(all), easy = top1(plain);
+    const most = viaVoucher[0] && viaVoucher[0].netHigh > (bestCard ? all.best.netHigh + tx.amount * 0.005 : 0) ? viaVoucher[0] : bestCard;
+    const portal = most?.voucher?.app || most?.portal;
+    const simple = !!portal && body.dataset.way === 'simple';
+    const lead = simple ? easy : most;
+    drawWay(portal, most, easy);
     const ask = n ? '' : `<button class="ask" type="button" data-go="wallet"><span>Best of ${CARD_CATALOG.length} cards.<b>Show only mine</b></span>${icon('arrow-right')}</button>`;
     let top;
     if (!lead) {
@@ -2238,15 +2271,19 @@ body[data-search="on"] #answer, body[data-search="on"] .dial { display: none; }
       top = `<div class="best"><p class="best__use">${tx.paymentMode === 'upi' ? 'Pay from your bank by UPI' : 'Do not use a card'}</p>
         <p class="best__how">${tx.paymentMode === 'upi' ? 'None of your cards earn on UPI here.' : 'Your cards earn nothing here, or the fee costs more than you get.'}</p></div>`;
     } else top = hero(lead);
-    const rest = direct.results.filter(r => r !== lead);
-    const good = rest.filter(r => !r.excluded && r.netHigh > 0);
-    const near = good.slice(0, 2);
+    const ranked = simple || lead?.voucher ? plain : all;
+    const rest = ranked.results.filter(r => r.cardId !== lead?.cardId || lead.voucher);
+    const near = rest.filter(r => !r.excluded && r.netHigh > 0).slice(0, 2);
     const far = rest.filter(r => !near.includes(r));
-    const otherVouchers = viaVoucher.filter((r, i) => r !== lead && viaVoucher.findIndex(x => x.voucher.app === r.voucher.app) === i).slice(0, 3);
+    const vouchers = viaVoucher.filter((r, i) => r !== lead && viaVoucher.findIndex(x => x.voucher.app === r.voucher.app) === i).slice(0, 3);
+    const portals = simple ? all.results.filter(r => r.portal && !r.excluded && r.netHigh > 0).slice(0, 2) : [];
+    const swipes = !simple && lead?.portal ? plain.results.filter(r => !r.excluded && r.netHigh > 0).slice(0, 2) : [];
     const list = (t, rows) => rows.length ? `<h3 class="h2">${t}</h3><div class="list">${rows.map(altRow).join('')}</div>` : '';
     out.innerHTML = top + tipFor(place) + ask
-      + list(lead?.voucher ? 'Or pay directly' : 'Next best', near)
-      + list(lead?.voucher ? 'Other vouchers' : 'Or buy a voucher first', otherVouchers)
+      + list(lead?.voucher ? 'Or just pay by card' : 'Next best', near)
+      + list('Or just pay by card', swipes)
+      + list('More if you book on a portal', portals)
+      + list(lead?.voucher ? 'Other vouchers' : 'Or buy a voucher first', vouchers)
       + (far.length ? `<details class="list fold opts"><summary>${lead ? 'Other' : n ? 'Your' : 'All'} cards (${far.length})${icon('chevron')}</summary>${far.map(altRow).join('')}</details>` : '');
   }
 
@@ -2268,7 +2305,7 @@ body[data-search="on"] #answer, body[data-search="on"] .dial { display: none; }
   });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#menu').hidden) { setMenu(false); $('#menu-btn').focus(); } });
 
-  function pickRadio(name, value) { setGroup(name, value); if (name === 'theme') setTheme(value); if (name === 'dealer-fee') $('#fee-input').value = value === '0' ? '' : value; if (name === 'payment-mode' && isDealer(place)) $('#fee-input').value = value === 'upi' ? '' : '1.5'; }
+  function pickRadio(name, value) { setGroup(name, value); if (name === 'theme') setTheme(value); if (name === 'way') { try { localStorage.setItem('cardflow_way', value); } catch (_) {} drawPockets(); } if (name === 'dealer-fee') $('#fee-input').value = value === '0' ? '' : value; if (name === 'payment-mode' && isDealer(place)) $('#fee-input').value = value === 'upi' ? '' : '1.5'; }
 
   let hold = 0;
   const watcher = new IntersectionObserver(seen => {
@@ -2347,7 +2384,7 @@ body[data-search="on"] #answer, body[data-search="on"] .dial { display: none; }
     if (!mine.length) { box.innerHTML = ''; return; }
     const won = new Map(mine.map(id => [id, []]));
     PLACES.filter(p => (p.brand || !p.kind) && !['giftcards', 'wallet', 'shop', 'other'].includes(p.id)).forEach(p => {
-      const d = routeTransaction(mine, { paymentMode: 'card', currency: p.cur || 'inr', category: p.cat, mcc: p.mcc, shop: p.id, where: defaultWhere(p), voucherBrand: 'other', flightType: 'domestic', flightTrip: 'oneway', isWeekend: false, tataBrand: !!p.tata, amount: p.amt || 5000, platformFeePct: isDealer(p) ? 1.5 : 0 }, trackers);
+      const d = routeTransaction(mine, { paymentMode: 'card', currency: p.cur || 'inr', category: p.cat, mcc: p.mcc, shop: p.id, where: defaultWhere(p), voucherBrand: 'other', flightType: 'domestic', flightTrip: 'oneway', isWeekend: false, tataBrand: !!p.tata, amount: p.amt || 5000, platformFeePct: isDealer(p) ? 1.5 : 0, direct: body.dataset.way === 'simple' }, trackers);
       if (!d.fallbackToBank) won.get(surest(d).cardId).push(p);
     });
     const rows = [...won].sort((a, b) => b[1].length - a[1].length);
@@ -2592,6 +2629,7 @@ body[data-search="on"] #answer, body[data-search="on"] .dial { display: none; }
   loadSavedState();
   ['payment-mode', 'currency', 'voucher-brand', 'flight-type', 'flight-trip'].forEach(g => setGroup(g, body.dataset[camel(g)]));
   openPlace('swiggy', { quiet: true });
+  try { body.dataset.way = localStorage.getItem('cardflow_way') === 'simple' ? 'simple' : 'most'; } catch (_) {}
   setGroup('theme', document.documentElement.dataset.theme || 'system');
   const start = location.hash.slice(1);
   show(['wallet', 'rules'].includes(start) ? start : 'home', false);
