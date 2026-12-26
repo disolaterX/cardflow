@@ -104,6 +104,19 @@
 [data-card="hsbc_rupay"]    { --c1: #3B0B10; --c2: #A3121D; --cfg: #FFF1F2; }
 [data-card="kiwi"]          { --c1: #0E1E19; --c2: #2D6A4F; --cfg: #ECF7F1; }
 [data-card="supermoney"]    { --c1: #35102C; --c2: #7B2453; --cfg: #FBEFF5; }
+[data-card="sbi_cashback"]  { --c1: #10204A; --c2: #2B4C9B; --cfg: #EEF2FC; }
+[data-card="amazon_icici"]  { --c1: #14181F; --c2: #3B4656; --cfg: #F3F5F8; --cacc: #FF9900; }
+[data-card="flipkart_axis"] { --c1: #0C2C6B; --c2: #2566C8; --cfg: #EEF4FF; }
+[data-card="swiggy_ornge"]  { --c1: #8A3300; --c2: #D9560B; --cfg: #FFF4EC; }
+[data-card="swiggy_blck"]   { --c1: #0B0B0C; --c2: #33302E; --cfg: #F4EFEB; --cacc: #F2600C; }
+[data-card="millennia"]     { --c1: #0A2547; --c2: #1C5A8C; --cfg: #EAF3FA; }
+[data-card="airtel_axis"]   { --c1: #5C0710; --c2: #B3121F; --cfg: #FFF0F1; }
+[data-card="idfc_wealth"]   { --c1: #2B0B12; --c2: #6B1D2B; --cfg: #FAEEF0; }
+[data-card="times_black"]   { --c1: #08090B; --c2: #2A2D33; --cfg: #EDEFF2; }
+[data-card="scapia"]        { --c1: #14233A; --c2: #3E5F86; --cfg: #EDF3FA; }
+[data-card="phonepe_sbi"]   { --c1: #1D0F33; --c2: #4E2A86; --cfg: #F3EDFB; }
+[data-card="bob_eterna"]    { --c1: #1F1A17; --c2: #5E4A3C; --cfg: #F7F1EC; }
+[data-card="amex_mrcc"]     { --c1: #0B3A4A; --c2: #1F7891; --cfg: #E9F5F8; }
 
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -463,6 +476,7 @@ body[data-category="dining"] .ctxrow,
 body[data-category="food_delivery"] .ctxrow,
 body[data-category="vouchers"] .ctxrow,
 body[data-category="flights"] .ctxrow,
+body[data-where-on="yes"] .ctxrow,
 body[data-tata="yes"][data-category="everyday"] .ctxrow,
 body[data-tata="yes"][data-category="shopping"] .ctxrow,
 body[data-tata="yes"][data-category="grocery"] .ctxrow,
@@ -476,6 +490,7 @@ body[data-category="dining"] .ctx[data-ctx-for="dining"],
 body[data-category="food_delivery"] .ctx[data-ctx-for="food_delivery"],
 body[data-category="vouchers"] .ctx[data-ctx-for="vouchers"],
 body[data-category="flights"] .ctx[data-ctx-for="flights"],
+body[data-where-on="yes"] .ctx[data-ctx-for="where"],
 body[data-tata="yes"][data-category="everyday"] .ctx[data-ctx-for="tata"],
 body[data-tata="yes"][data-category="shopping"] .ctx[data-ctx-for="tata"],
 body[data-tata="yes"][data-category="grocery"] .ctx[data-ctx-for="tata"],
@@ -1095,7 +1110,7 @@ body[data-tata="yes"][data-category="utilities"] .ctx[data-ctx-for="tata"] { dis
           <span class="wcard__body">
             <span class="wcard__name">Regalia Gold</span>
             <span class="wcard__meta">HDFC Bank · Rewards</span>
-            <span class="wcard__note" data-slot="tagline">SmartBuy 5X · points worth less than DCB</span>
+            <span class="wcard__note" data-slot="tagline">SmartBuy 5X flights, 10X hotels · points worth less than DCB</span>
           </span>
         </label>
 
@@ -1111,7 +1126,7 @@ body[data-tata="yes"][data-category="utilities"] .ctx[data-ctx-for="tata"] { dis
           <span class="wcard__body">
             <span class="wcard__name">HSBC TravelOne</span>
             <span class="wcard__meta">HSBC · Travel</span>
-            <span class="wcard__note" data-slot="tagline">16 pts on Hopper flights · 4 pts on airlines and forex · 1:1 Accor</span>
+            <span class="wcard__note" data-slot="tagline">16 pts on Hopper flights · 24 on Hopper hotels · 4 on airlines and forex</span>
           </span>
         </label>
 
@@ -1228,6 +1243,12 @@ body[data-tata="yes"][data-category="utilities"] .ctx[data-ctx-for="tata"] { dis
 
         <div class="ctxrow" id="contextual-options" aria-live="polite">
           <div class="ctxrow__inner">
+            <div class="ctx" data-ctx-for="where">
+              <p class="ctx__label" id="lbl-where">Where exactly?</p>
+              <div class="chips" id="where-group" role="radiogroup" aria-labelledby="lbl-where" data-group="where"></div>
+              <p class="ctx__note"><svg class="ico ico--sm"><use href="#i-info"/></svg><span>Some of your cards pay more in certain shops and apps.</span></p>
+            </div>
+
             <div class="ctx" data-ctx-for="tata">
               <label class="switch-row switch-row--bare" for="opt-tata">
                 <span class="switch-row__text">
@@ -1418,7 +1439,7 @@ body[data-tata="yes"][data-category="utilities"] .ctx[data-ctx-for="tata"] { dis
         <section class="card" id="wallet-comparison-card" aria-labelledby="compare-title">
           <header class="card__head">
             <h2 class="h-card" id="compare-title">Your ranked picks</h2>
-            <p class="sub">Where you see two numbers, the low one is using points on the bank's own site. The high one is moving them to a hotel or airline programme.</p>
+            <p class="sub">Where you see two numbers, the high one needs an extra step, like moving points to a hotel or airline, or having Amazon Prime.</p>
           </header>
           <div class="compare__cols" id="compare-cols" aria-hidden="true"><span>#</span><span></span><span>Card &amp; route</span><span>Return</span><span>Net</span></div>
           <ol class="compare__list" id="wallet-comparison"></ol>
@@ -1524,7 +1545,7 @@ body[data-tata="yes"][data-category="utilities"] .ctx[data-ctx-for="tata"] { dis
             <div class="delta"><span class="delta__label">Group B transfers</span><span class="delta__vals"><span class="delta__from">1 : 2</span><svg class="ico"><use href="#i-arrow-right"/></svg><span class="delta__to">1 : 1</span></span></div>
             <div class="delta"><span class="delta__label">Annual fee (from Jul)</span><span class="delta__vals"><span class="delta__from">₹5,000</span><svg class="ico"><use href="#i-arrow-right"/></svg><span class="delta__to">₹10,000 + GST</span></span></div>
           </div>
-          <p class="tile__foot"><svg class="ico ico--sm"><use href="#i-info"/></svg>Already have EDGE Miles? Move them by 31 Dec 2026 to get the old rate. For new spends, use HSBC Premier or DCB.</p>
+          <p class="tile__foot"><svg class="ico ico--sm"><use href="#i-info"/></svg>Already have EDGE Miles? Axis's notice does not name partners, and some may have changed already. Check the ratio in Travel EDGE before you move miles. For new spends, use HSBC Premier or DCB.</p>
         </article>
 
         <article class="card tile" data-rule="dcc">
@@ -1535,6 +1556,7 @@ body[data-tata="yes"][data-category="utilities"] .ctx[data-ctx-for="tata"] { dis
           <div class="ratelist">
             <div class="rate" data-tone="danger"><span class="rate__who">HDFC DCB / RG</span><span class="rate__val">1.75% + GST</span></div>
             <div class="rate" data-tone="danger"><span class="rate__who">ICICI EPM</span><span class="rate__val">2.00% + GST</span></div>
+            <div class="rate" data-tone="danger"><span class="rate__who">Axis cards</span><span class="rate__val">3.50% + GST</span></div>
             <div class="rate" data-tone="success"><span class="rate__who">HSBC</span><span class="rate__val">₹0</span></div>
           </div>
           <p class="tile__foot"><svg class="ico ico--sm"><use href="#i-info"/></svg>Abroad, always pay in the local currency</p>
@@ -1660,6 +1682,139 @@ body[data-tata="yes"][data-category="utilities"] .ctx[data-ctx-for="tata"] { dis
     { id: 'tataneu_upi', name: 'Tata Neu Infinity RuPay', shortName: 'Tata Neu RuPay', bank: 'HDFC Bank', network: 'RuPay UPI', type: 'upi', supportsUpi: true }
   ];
 
+  const AXIS_FEES = { rent: [1, 0], utilities: [1, 24999], wallet: [1, 9999], fuel: [1, 49999] };
+  const listed = (shops, rate) => Object.fromEntries(shops.map(w => [w, cat => ['amazon', 'flipkart'].includes(w) && !['everyday', 'shopping', 'grocery'].includes(cat) ? undefined : rate]));
+  const rateAt = (c, w, cat) => { const a = c.at?.[w]; return typeof a === 'function' ? a(cat) : a; };
+  const RATE_CARDS = {
+    sbi_cashback: {
+      name: 'SBI Cashback', bank: 'SBI Card', mark: 'Cashback', meta: 'Cashback', tagline: '5% online · 1% in shops · up to ₹2,000 each a cycle',
+      base: { pct: 1, cap: 2000 }, online: { pct: 5, cap: 2000 },
+      zero: ['utilities', 'insurance', 'fuel', 'rent', 'wallet', 'education', 'jewellery', 'tax'], unknown: ['vouchers', 'bus'],
+      fees: { wallet: [1, 1000] }
+    },
+    amazon_icici: {
+      name: 'Amazon Pay ICICI', bank: 'ICICI Bank', mark: 'Amazon Pay', meta: 'Cashback · free card', tagline: '5% on Amazon with Prime, 3% without · 1% elsewhere',
+      base: { pct: 1 },
+      at: { amazon: cat => cat === 'utilities'
+        ? { pct: 2, warn: 'ICICI\'s page does not confirm 2% on bills paid on Amazon. Check your first cashback.' }
+        : { pct: 3, hi: 5, warn: ['flights', 'hotels', 'bus'].includes(cat) ? 'One blog says travel on Amazon no longer earns 5% / 3%. Check before a big booking.' : null } },
+      zero: ['fuel', 'rent', 'tax', 'education', 'utilities', 'wallet'], unknown: ['vouchers', 'jewellery'],
+      fx: 1.99, dcc: 1.99, fees: { rent: [1, 0], utilities: [1, 50000], wallet: [1, 4999], fuel: [1, 10000] },
+      hiHint: 'with Prime', redeem: ['Without Amazon Prime', 'With Amazon Prime']
+    },
+    flipkart_axis: {
+      name: 'Flipkart Axis Bank', bank: 'Axis Bank', mark: 'Flipkart', meta: 'Cashback', tagline: '7.5% Myntra · 5% Flipkart and Cleartrip · 1% elsewhere',
+      base: { pct: 1 },
+      at: { myntra: { pct: 7.5, cap: 4000, per: 'quarter' }, flipkart: { pct: 5, cap: 4000, per: 'quarter' }, cleartrip: { pct: 5, cap: 4000, per: 'quarter' } },
+      zero: ['fuel', 'vouchers', 'utilities', 'insurance', 'education', 'rent', 'jewellery', 'wallet', 'tax'],
+      fx: 3.5, dcc: 3.5, fxWarn: 'Not confirmed whether foreign spend earns, so it is shown as 0.', fees: AXIS_FEES,
+      warn: 'Axis also pays 4% at some preferred merchants. That list is not in CardFlow yet.'
+    },
+    swiggy_ornge: {
+      name: 'Swiggy HDFC Ornge', bank: 'HDFC Bank', mark: 'Ornge', meta: 'Cashback', tagline: '5% on Swiggy and listed sites, up to ₹1,500 a cycle',
+      base: { pct: 1, cap: 1000, min: 100 },
+      at: listed(['swiggy', 'amazon', 'flipkart', 'uber', 'cleartrip', 'travelsite'], { pct: 5, cap: 1500, min: 249 }),
+      zero: ['fuel', 'rent', 'wallet', 'vouchers', 'jewellery', 'tax', 'education']
+    },
+    swiggy_blck: {
+      name: 'Swiggy HDFC BLCK', bank: 'HDFC Bank', mark: 'BLCK', meta: 'Cashback', tagline: '10% on Swiggy · 5% on listed sites · up to ₹1,500 each',
+      base: { pct: 1, cap: 1000, min: 100 },
+      at: { swiggy: { pct: 10, cap: 1500, min: 249 }, ...listed(['amazon', 'flipkart', 'uber', 'cleartrip', 'travelsite'], { pct: 5, cap: 1500, min: 100 }) },
+      zero: ['fuel', 'rent', 'wallet', 'vouchers', 'jewellery', 'tax', 'education']
+    },
+    millennia: {
+      name: 'HDFC Millennia', bank: 'HDFC Bank', mark: 'Millennia', meta: 'CashPoints', tagline: '5% on Amazon, Flipkart, Myntra, Swiggy, Zomato, Uber · 1% elsewhere',
+      unit: 'pts', base: { pct: 1, cap: 1000 },
+      at: listed(['amazon', 'flipkart', 'myntra', 'swiggy', 'zomato', 'uber'], { pct: 5, cap: 1000 }),
+      zero: ['rent', 'tax', 'wallet', 'fuel'], unknown: ['vouchers'],
+      fees: { rent: [1, 0, 3000], utilities: [1, 50000, 3000], fuel: [1, 15000, 3000] },
+      warn: 'CashPoints are worth ₹1 on your statement (₹50 fee each time) but only ₹0.30 on SmartBuy.'
+    },
+    airtel_axis: {
+      name: 'Airtel Axis Bank', bank: 'Axis Bank', mark: 'Airtel', meta: 'Cashback', tagline: '25% on Airtel bills · 10% on other bills, Zomato and Blinkit, all capped',
+      base: { pct: 1 },
+      at: {
+        airtel: { pct: 25, cap: 500, warn: 'The limit is twice the 1% cashback you earn that month. This assumes ₹25,000 of other spend on the card. With none, you get ₹0.' },
+        airtelother: { pct: 10, cap: 250, warn: 'The limit equals the 1% cashback you earn that month. This assumes ₹25,000 of other spend on the card. With none, you get ₹0.' },
+        zomato: { pct: 10, cap: 200, min: 499 }, blinkit: { pct: 10, cap: 200, min: 499 }
+      },
+      zero: ['vouchers', 'fuel', 'utilities'], unknown: ['rent', 'tax', 'insurance', 'education', 'wallet', 'jewellery'],
+      fx: 3.5, dcc: 3.5, fxWarn: 'Not confirmed whether foreign spend earns, so it is shown as 0.', fees: AXIS_FEES
+    },
+    idfc_wealth: {
+      name: 'IDFC FIRST Wealth', bank: 'IDFC FIRST', mark: 'Wealth', meta: 'Points · free card', tagline: '0% forex · 1.25% on dining and travel · about 0.4% elsewhere',
+      unit: 'pts', val: 0.25, slab: 200, base: { pct: 1.5 },
+      cat: { dining: { pct: 5 }, food_delivery: { pct: 5 }, flights: { pct: 5 }, hotels: { pct: 5 }, insurance: { pct: 0.5 }, utilities: { pct: 0.5 } },
+      zero: ['fuel'], unknown: ['rent', 'wallet'],
+      fx: 0, fxWarn: 'No points on foreign spend since 26 Oct 2026, but no forex fee either.'
+    },
+    times_black: {
+      name: 'Times Black ICICI', bank: 'ICICI Bank', mark: 'Times Black', meta: 'Reward points', tagline: '2 pts per ₹100 · 2.5 abroad · 1.49% forex',
+      unit: 'pts', val: 0.4, valHi: 1, base: { pct: 2 },
+      cat: Object.fromEntries(['utilities', 'insurance', 'education', 'tax'].map(c => [c, { pct: 2, cap: 5000 }])),
+      zero: ['rent', 'wallet', 'fuel'],
+      fx: 1.49, fxRate: { pct: 2.5 }, dcc: 1.49, dccRate: { pct: 2 }, fees: { rent: [1, 0], utilities: [1, 50000], wallet: [1, 4999], fuel: [1, 10000] },
+      hiHint: 'at ₹1 a point', redeem: ['Use points against your statement at ₹0.40 each', 'Use points where they are worth ₹1, or move them 1:1 to Air India'],
+      warn: 'iShop bonus points are not counted. Only blogs list them.'
+    },
+    scapia: {
+      name: 'Scapia Federal (Visa)', bank: 'Federal Bank', mark: 'Scapia', meta: 'Travel coins', tagline: '2% in coins · 4% in the Scapia app · 0% forex',
+      unit: 'coins', val: 0.2, base: { pct: 10, min: 20 }, at: { scapia: { pct: 20, min: 20 } },
+      zero: ['vouchers', 'utilities', 'rent', 'tax', 'insurance', 'education', 'wallet', 'fuel'],
+      fx: 0, fxWarn: 'Foreign spend earns no coins, but there is no forex fee.', fees: { rent: [1, 0, 3000], utilities: [1, 50000, 3000], fuel: [1, 50000, 3000] },
+      warn: 'Coins can only be spent on travel in the Scapia app.'
+    },
+    phonepe_sbi: {
+      name: 'PhonePe SBI SELECT BLACK', bank: 'SBI Card', mark: 'PhonePe', meta: 'Reward points', tagline: '10% in the PhonePe app · 5% online · 1% in shops, all capped',
+      unit: 'pts', base: { pct: 1, cap: 2000 }, online: { pct: 5, cap: 1000 },
+      at: { phonepe: cat => ({ pct: 10, cap: cat === 'insurance' ? 500 : 1500 }) },
+      zero: ['utilities', 'insurance', 'jewellery'], unknown: ['fuel', 'rent', 'wallet', 'tax', 'vouchers', 'education']
+    },
+    bob_eterna: {
+      name: 'BOBCARD Eterna', bank: 'BOBCARD', mark: 'Eterna', meta: 'Reward points', tagline: '3.75% on dining, travel, online and abroad · 0.75% elsewhere',
+      unit: 'pts', val: 0.25, slab: 100, base: { pct: 3 }, online: { pct: 15, cap: 5000, over: 3 },
+      cat: { dining: { pct: 15, cap: 5000, over: 3 }, flights: { pct: 15, cap: 5000, over: 3, warn: 'A comparison site says airlines booked direct earn only 3 points. Travel agents earn 15.' }, hotels: { pct: 15, cap: 5000, over: 3, warn: 'A comparison site says hotels booked direct earn only 3 points. Travel agents earn 15.' } },
+      zero: ['fuel', 'rent', 'wallet', 'tax', 'education', 'insurance', 'grocery'], unknown: ['utilities', 'vouchers', 'jewellery'],
+      fx: 2, fxRate: { pct: 15, cap: 5000, over: 3 }, dcc: 2, dccRate: { pct: 3 },
+      warn: 'From 5 Jan 2027 cashing in points reportedly costs ₹99 + GST and needs 2,000 points.'
+    },
+    amex_mrcc: {
+      name: 'Amex Membership Rewards', bank: 'American Express', mark: 'Rewards', meta: 'MR points', tagline: '1 pt per ₹50 · best value on Taj vouchers · closed to new applicants',
+      unit: 'pts', val: 0.33, valHi: 0.58, slab: 50, base: { pct: 2 },
+      zero: ['fuel', 'insurance', 'utilities'], unknown: ['vouchers', 'rent', 'tax', 'education', 'wallet', 'jewellery'],
+      hiHint: 'on Taj vouchers', redeem: ['Swap 24,000 points for other vouchers (about ₹0.33 each)', 'Swap 24,000 points for ₹14,000 of Taj vouchers (₹0.58 each)'],
+      warn: 'The monthly bonus of up to 2,000 points is not counted.'
+    }
+  };
+  Object.entries(RATE_CARDS).forEach(([id, c]) => CARD_CATALOG.push({ id, name: c.name, shortName: c.name, bank: c.bank, network: '', type: 'core', supportsUpi: false }));
+
+  const WHERE = {
+    everyday: [['shop', 'In a shop'], ['online', 'Online'], ['amazon', 'Amazon'], ['flipkart', 'Flipkart'], ['uber', 'Uber / BookMyShow'], ['phonepe', 'PhonePe app']],
+    shopping: [['shop', 'In a shop'], ['online', 'Online'], ['amazon', 'Amazon'], ['flipkart', 'Flipkart'], ['myntra', 'Myntra']],
+    dining: [['shop', 'At the restaurant'], ['swiggy', 'Swiggy Dineout']],
+    food_delivery: [['swiggy', 'Swiggy'], ['zomato', 'Zomato'], ['online', 'Other app']],
+    grocery: [['shop', 'In a shop'], ['online', 'Online'], ['amazon', 'Amazon'], ['flipkart', 'Flipkart'], ['swiggy', 'Swiggy Instamart'], ['blinkit', 'Blinkit']],
+    flights: [['online', 'Airline or other site'], ['cleartrip', 'Cleartrip'], ['travelsite', 'EaseMyTrip / Yatra / Ixigo'], ['amazon', 'Amazon'], ['phonepe', 'PhonePe app'], ['scapia', 'Scapia app']],
+    hotels: [['online', 'Hotel or other site'], ['cleartrip', 'Cleartrip'], ['travelsite', 'EaseMyTrip / Yatra / Ixigo'], ['amazon', 'Amazon'], ['phonepe', 'PhonePe app'], ['scapia', 'Scapia app']],
+    bus: [['online', 'Bus site'], ['travelsite', 'EaseMyTrip / Yatra / Ixigo'], ['amazon', 'Amazon'], ['phonepe', 'PhonePe app']],
+    utilities: [['online', 'Biller\'s site'], ['amazon', 'Amazon'], ['phonepe', 'PhonePe app'], ['airtel', 'Airtel bill in Airtel Thanks'], ['airtelother', 'Other bill in Airtel Thanks']],
+    insurance: [['online', 'Insurer\'s site'], ['phonepe', 'PhonePe app']]
+  };
+
+  function whereOptions(cardIds, cat) {
+    const all = WHERE[cat] || [];
+    const cared = new Set();
+    cardIds.forEach(id => {
+      const c = RATE_CARDS[id];
+      if (id === 'liveplus' && cat === 'shopping') ['amazon', 'flipkart', 'myntra'].forEach(w => cared.add(w));
+      if (!c) return;
+      Object.keys(c.at || {}).forEach(w => { if (rateAt(c, w, cat)) cared.add(w); });
+      if (c.online && !c.zero.includes(cat) && !c.cat?.[cat]) cared.add('online');
+    });
+    const list = all.filter(([w], i) => i === 0 || cared.has(w) || (cat === 'food_delivery' && cared.size > 0));
+    return list.length > 1 ? list.map(([w, l]) => [w, w === 'shop' && cat !== 'dining' && !cared.has('online') ? 'Somewhere else' : l]) : [];
+  }
+
   const CATEGORIES = [
     { id: 'everyday', label: 'Everyday & Retail', mcc: 'General POS / Online' },
     { id: 'shopping', label: 'Shopping & Apparel', mcc: '5311 / 5651' },
@@ -1768,6 +1923,90 @@ body[data-tata="yes"][data-category="utilities"] .ctx[data-ctx-for="tata"] { dis
     res.netValueInr = round2(res.grossValueInr + res.milestoneValueInr - res.feeInr);
     res.netReturnPct = amt > 0 ? round2((res.netValueInr / amt) * 100) : 0;
     return res;
+  }
+
+  function evaluateRateCard(card, tx, res) {
+    const c = RATE_CARDS[card.id];
+    const amt = Math.max(1, Number(tx.amount) || 0);
+    const cat = tx.category;
+    const label = (CATEGORIES.find(x => x.id === cat) || CATEGORIES[0]).label;
+    const isHigh = tx.valuation === 'transfer';
+    const isForeign = tx.currency === 'foreign';
+    const isDcc = tx.currency === 'dcc';
+    const abroad = isForeign || isDcc;
+    const where = tx.where || (WHERE[cat] || [['online']])[0][0];
+    const pick = w => rateAt(c, w, cat);
+    const val = (isHigh && c.valHi) || c.val || 1;
+    res.pointsUnit = c.unit || '₹ CB';
+    res.pointValueInr = val;
+
+    const special = abroad ? null : pick(where);
+    const fxPct = isForeign ? c.fx : c.dcc;
+    const isZero = c.zero.includes(cat) && !special;
+    const notKnown = (c.unknown || []).includes(cat) ? `Not confirmed what ${label} earns on ${card.shortName}, so it is not ranked.`
+      : abroad && fxPct == null ? `Not confirmed what ${isForeign ? 'foreign spend' : 'rupee billing abroad'} costs on ${card.shortName}, so it is not ranked.` : null;
+    if (notKnown) {
+      res.unknown = res.excluded = res.avoid = true;
+      res.route = 'Check with the bank';
+      res.statusBadges.push({ type: 'muted', label: 'Not confirmed' });
+      res.warnings.push(notKnown);
+      return finalize(res, amt);
+    }
+
+    const fees = [];
+    const fee = c.fees?.[cat];
+    if (fee && amt > fee[1]) {
+      res.feeInr += Math.min(fee[2] || Infinity, amt * fee[0] / 100) * 1.18;
+      fees.push(`${fee[0]}% + GST ${card.bank} fee on ${label.toLowerCase()}`);
+    }
+    if (abroad && fxPct > 0) {
+      res.feeInr += amt * fxPct * 1.18 / 100;
+      fees.push(`${fxPct}% + GST ${isForeign ? 'forex markup' : 'DCC fee'}`);
+    }
+    res.feeLabel = fees.join(' + ') || null;
+
+    if (isZero) {
+      res.excluded = res.avoid = true;
+      res.statusBadges.push({ type: 'danger', label: 'Earns nothing' });
+      res.warnings.push(`${label} earns nothing on ${card.shortName}.`);
+      return finalize(res, amt);
+    }
+
+    let rate = abroad ? (isForeign ? c.fxRate : c.dccRate) || { pct: 0 }
+      : special || c.cat?.[cat] || (where !== 'shop' && c.online) || c.base;
+    if (special && amt < (rate.min || 0)) {
+      res.warnings.push(`Needs at least ₹${rate.min} for ${rate.pct}%.`);
+      rate = c.base;
+    }
+    const pct = (isHigh && rate.hi) || rate.pct;
+    const slabbed = c.slab ? floorSlab(amt, c.slab) * c.slab : amt;
+    const counted = amt < (rate.min || 0) ? 0 : slabbed;
+    const limit = rate.cap ? rate.cap / pct * 100 : Infinity;
+    res.points = round2((Math.min(counted, limit) * pct + Math.max(0, counted - limit) * (rate.over || 0)) / 100);
+    res.grossValueInr = res.points * val;
+
+    const worth = fmtPct(round2(pct * val));
+    const spot = (WHERE[cat] || []).find(([w]) => w === where);
+    const per = rate.per || 'month';
+    const capText = rate.cap ? `up to ${c.unit ? `${fmt(rate.cap)} ${c.unit}` : `₹${fmt(rate.cap)}`} a ${per}` : '';
+    if (abroad) res.route = isForeign ? 'Pay in local currency' : 'Pay by card';
+    else if (special) res.route = `${spot[1]} (${worth})`;
+    if (special && rate !== c.base) res.statusBadges.push({ type: 'success', label: `${worth} here` });
+    if (counted > limit) {
+      res.capHit = true;
+      res.statusBadges.push({ type: 'warning', label: 'Limit reached' });
+      res.warnings.push(`Full rate stops at ₹${fmt(limit)} of spend a ${per}. ${rate.over ? `After that it earns ${fmtPct(round2(rate.over * val))}.` : 'The rest is counted as ₹0.'}`);
+    }
+    if (pct > 0) res.reasons.push(`Worth ${worth} here${capText ? `, ${capText}` : ''}.`);
+    if (rate.warn) res.warnings.push(rate.warn);
+    if (abroad && c.fxWarn) res.warnings.push(c.fxWarn);
+    if (!abroad && !special) {
+      const better = (WHERE[cat] || []).filter(([w]) => w !== where && pick(w)).map(([w, l]) => `${fmtPct(round2((pick(w).hi || pick(w).pct) * val))} on ${l}`);
+      if (better.length) res.warnings.push(`Pays more elsewhere: ${better.join(', ')}.`);
+    }
+    if (cat === 'education') res.warnings.push('Paying through CRED or other apps can add 1% and earn nothing. Pay the school directly.');
+    if (c.warn && !abroad) res.warnings.push(c.warn);
+    return finalize(res, amt);
   }
 
   function evaluateUpiCard(card, tx, trackers, res) {
@@ -1883,7 +2122,7 @@ body[data-tata="yes"][data-category="utilities"] .ctx[data-ctx-for="tata"] { dis
     res.excluded = true;
     res.route = 'Can\'t pay by UPI';
     res.statusBadges.push({ type: 'danger', label: 'No UPI' });
-    res.warnings.push(`${card.network} cards can't pay by UPI. Only RuPay cards can.`);
+    res.warnings.push(card.network ? `${card.network} cards can't pay by UPI. Only RuPay cards can.` : `CardFlow has no UPI rate for ${card.shortName}.`);
     res.avoid = true;
     return finalize(res, amt);
   }
@@ -1897,6 +2136,19 @@ body[data-tata="yes"][data-category="utilities"] .ctx[data-ctx-for="tata"] { dis
     res.feeInr = round2(res.feeInr + fee);
     res.feeLabel = res.feeLabel ? `${res.feeLabel} + ${pct}% platform fee` : `${pct}% platform fee`;
     return finalize(res, amt);
+  }
+
+  function addHdfcFee(res, cat, amt) {
+    if (cat === 'utilities' && amt > 50000) {
+      res.feeInr += Math.min(4999, amt * 0.01);
+      res.feeLabel = '1% HDFC bill fee above ₹50,000/mo';
+    } else if (cat === 'fuel' && amt > 15000) {
+      res.feeInr += Math.min(4999, amt * 0.01);
+      res.feeLabel = '1% HDFC fee on fuel above ₹15,000';
+    } else if (cat === 'wallet' && amt > 10000) {
+      res.feeInr += (amt - 10000) * 0.01;
+      res.feeLabel = '1% HDFC wallet fee above ₹10,000/mo';
+    }
   }
 
   function evaluateCardBase(cardId, tx, trackers) {
@@ -1940,6 +2192,8 @@ body[data-tata="yes"][data-category="utilities"] .ctx[data-ctx-for="tata"] { dis
       return finalize(res, amt);
     }
 
+    if (RATE_CARDS[cardId]) return evaluateRateCard(card, tx, res);
+
     if (cardId === 'dcb') {
       const ptVal = 1.0;
       res.pointValueInr = ptVal;
@@ -1969,6 +2223,7 @@ body[data-tata="yes"][data-category="utilities"] .ctx[data-ctx-for="tata"] { dis
           res.warnings.push('Tax and government payments earn no points on DCB.');
         } else {
           res.warnings.push('Fuel earns 0 points on DCB.');
+          addHdfcFee(res, cat, amt);
         }
       } else if (cat === 'rent') {
         const bankFee = Math.min(4999, amt * 0.01) * 1.18;
@@ -2030,6 +2285,7 @@ body[data-tata="yes"][data-category="utilities"] .ctx[data-ctx-for="tata"] { dis
             res.warnings.push('SmartBuy Swiggy vouchers max out at ₹10,000 per order.');
           }
         } else if (cat === 'utilities' || cat === 'grocery') {
+          addHdfcFee(res, cat, amt);
           catCapPts = 2000;
           res.warnings.push('DCB gives at most 2,000 pts a month on bills and grocery (₹60,000 spend).');
         } else if (cat === 'insurance') {
@@ -2203,6 +2459,10 @@ body[data-tata="yes"][data-category="utilities"] .ctx[data-ctx-for="tata"] { dis
           res.warnings.push('Rent earns no points on EPM and ICICI adds 1% + GST.');
         } else {
           res.warnings.push(`${catObj.label} earns nothing on EPM.`);
+          if ((cat === 'wallet' && amt >= 5000) || (cat === 'fuel' && amt > 10000)) {
+            res.feeInr += amt * 0.0118;
+            res.feeLabel = cat === 'wallet' ? '1% + GST ICICI wallet fee from ₹5,000' : '1% + GST ICICI fee on fuel above ₹10,000';
+          }
         }
         return finalize(res, amt);
       }
@@ -2248,6 +2508,10 @@ body[data-tata="yes"][data-category="utilities"] .ctx[data-ctx-for="tata"] { dis
         res.reasons.push(`iShop vouchers earn up to 6X (about 18% before fee). Check ${brand.label} stock and fee.`);
       } else if (['grocery', 'utilities', 'education'].includes(cat)) {
         catCap = 1000;
+        if (cat === 'utilities' && amt > 50000) {
+          res.feeInr += amt * 0.0118;
+          res.feeLabel = '1% + GST ICICI fee on bills above ₹50,000';
+        }
         res.warnings.push('EPM gives at most 1,000 pts per statement on grocery, bills and education.');
       } else if (cat === 'insurance') {
         catCap = 5000;
@@ -2303,17 +2567,19 @@ body[data-tata="yes"][data-category="utilities"] .ctx[data-ctx-for="tata"] { dis
       }
 
       if (cat === 'fuel') {
-        const cb = Math.min(250, Math.round(amt * 0.015));
+        const cb = Math.min(250, Math.round(amt * 0.025));
         res.route = 'Tap to pay at the pump';
         res.points = cb;
         res.grossValueInr = cb;
         res.statusBadges.push({ type: 'info', label: 'Fuel ₹250/quarter' });
         res.reasons.push('Live+ gives up to ₹250 a quarter back on tap-to-pay fuel.');
+        res.warnings.push('You need ₹10,000 of tap-to-pay fuel in the quarter to get the ₹250.');
         return finalize(res, amt);
       }
 
       const tenPctCats = ['dining', 'food_delivery', 'grocery', 'utilities', 'shopping'];
-      if (!isForeign && !isDcc && tenPctCats.includes(cat)) {
+      const bigStore = cat === 'shopping' && ['amazon', 'flipkart', 'myntra'].includes(tx.where);
+      if (!isForeign && !isDcc && !bigStore && tenPctCats.includes(cat)) {
         const used = Math.max(0, Math.min(12000, trackers.livePlusCapUsed || 0));
         const left = Math.max(0, 12000 - used);
         const tenEligible = Math.min(amt, left);
@@ -2348,7 +2614,7 @@ body[data-tata="yes"][data-category="utilities"] .ctx[data-ctx-for="tata"] { dis
       res.points = cb;
       res.grossValueInr = cb;
       res.route = 'Pay by card (1.5% back)';
-      res.reasons.push('1.5% back on everything else.');
+      res.reasons.push(bigStore ? 'Amazon, Flipkart and Myntra earn 1.5% on Live+, not 10%.' : '1.5% back on everything else.');
       return finalize(res, amt);
     }
 
@@ -2362,6 +2628,9 @@ body[data-tata="yes"][data-category="utilities"] .ctx[data-ctx-for="tata"] { dis
       if (isForeign) {
         res.feeInr += amt * 0.0413;
         res.feeLabel = '3.5% + GST (4.13%) forex markup';
+      } else if (isDcc) {
+        res.feeInr += amt * 0.0413;
+        res.feeLabel = '3.5% + GST (4.13%) DCC fee';
       }
 
       const excludedCats = ['jewellery', 'rent', 'insurance', 'tax', 'utilities', 'fuel', 'vouchers', 'wallet'];
@@ -2414,12 +2683,8 @@ body[data-tata="yes"][data-category="utilities"] .ctx[data-ctx-for="tata"] { dis
       if (cat === 'rent') {
         res.feeInr += Math.min(4999, amt * 0.01) * 1.18;
         res.feeLabel = '1% + GST HDFC rent fee (up to ₹4,999)';
-      } else if (cat === 'wallet' && amt > 10000) {
-        res.feeInr += (amt - 10000) * 0.01;
-        res.feeLabel = '1% HDFC wallet fee above ₹10,000/mo';
-      } else if (cat === 'utilities' && amt > 50000) {
-        res.feeInr += Math.min(4999, amt * 0.01);
-        res.feeLabel = '1% HDFC bill fee above ₹50,000/mo';
+      } else {
+        addHdfcFee(res, cat, amt);
       }
 
       const excl = isNeu ? ['fuel', 'wallet', 'rent', 'tax', 'vouchers'] : ['fuel', 'wallet', 'rent', 'tax'];
@@ -2450,13 +2715,18 @@ body[data-tata="yes"][data-category="utilities"] .ctx[data-ctx-for="tata"] { dis
         let mult = 1, bonusCap = 15000;
         if (cat === 'flights' && !isForeign) { mult = 5; res.route = 'Book on SmartBuy (5X)'; }
         else if (cat === 'hotels' && !isForeign) { mult = 10; res.route = 'Book on SmartBuy (10X)'; }
-        else if (cat === 'vouchers') { mult = 3; bonusCap = 3000; res.route = 'SmartBuy voucher · pick Accelerated Rewards'; }
+        else if (cat === 'vouchers') {
+          mult = 3; bonusCap = 3000; res.route = 'SmartBuy voucher · pick Accelerated Rewards';
+          if (['flipkart', 'amazon'].includes(tx.voucherBrand)) {
+            res.feeInr += amt * 0.0295;
+            res.feeLabel = '2.95% SmartBuy voucher fee';
+          }
+        }
         const bonus = Math.min(base * (mult - 1), bonusCap);
         pts = base + bonus;
         if (mult > 1) {
           res.statusBadges.push({ type: 'success', label: `SmartBuy ${mult}X` });
           res.reasons.push(`SmartBuy ${mult}X. Bonus up to ${fmt(bonusCap)} pts a month.`);
-          if (cat !== 'vouchers') res.warnings.push('SmartBuy 5X flights / 10X hotels are from blogs, not an HDFC PDF.');
         } else {
           res.reasons.push('5 pts per ₹150 (3.33%), worth ₹1 each on SmartBuy or 1:1 to airlines.');
         }
@@ -2482,6 +2752,9 @@ body[data-tata="yes"][data-category="utilities"] .ctx[data-ctx-for="tata"] { dis
       if (isForeign) {
         res.feeInr += amt * 0.0236;
         res.feeLabel = '2% + GST (2.36%) forex markup';
+      } else if (isDcc) {
+        res.feeInr += amt * 0.0413;
+        res.feeLabel = '3.5% + GST (4.13%) DCC fee';
       }
       if (cat === 'rent') {
         res.feeInr += amt * 0.0118;
@@ -2500,10 +2773,9 @@ body[data-tata="yes"][data-category="utilities"] .ctx[data-ctx-for="tata"] { dis
       const travelCap = 50000;
       const travelAmt = isTravel ? Math.min(amt, travelCap) : 0;
       const restAmt = amt - travelAmt;
-      const baseAmt = Math.min(restAmt, 150000);
       const accelAmt = Math.max(0, restAmt - 150000);
-      const accelPts = Math.min(floorSlab(accelAmt, 200) * 24, 20000);
-      let pts = floorSlab(travelAmt, 200) * 60 + floorSlab(baseAmt, 200) * 12 + accelPts;
+      const accelPts = Math.min(floorSlab(accelAmt, 200) * 12, 20000);
+      let pts = floorSlab(travelAmt, 200) * 60 + floorSlab(restAmt, 200) * 12 + accelPts;
       if (cat === 'insurance') pts = Math.min(pts, 6000);
 
       res.points = pts;
@@ -2513,10 +2785,11 @@ body[data-tata="yes"][data-category="utilities"] .ctx[data-ctx-for="tata"] { dis
         ? `60 pts per ₹200 on Travel EDGE, first ₹50k a month.`
         : `12 pts per ₹200${accelAmt ? ', 24 above ₹1.5L' : ''} (₹0.20–₹0.88 a point).`);
       if (restAmt > 0 && !accelAmt) res.warnings.push('Spend above ₹1.5L in a month earns 24 per ₹200 from Jan 2027 (35 before). Assumes this is your first spend this month.');
+      if (accelAmt) res.warnings.push('The extra 12 per ₹200 stops at 20,000 points a month, or at spend of your credit limit + ₹1.5L if that comes first. After that you earn 12.');
       if (cat === 'insurance') res.warnings.push('Insurance is capped at 6,000 points per payment.');
       if (['fuel', 'rent', 'jewellery', 'education'].includes(cat)) res.warnings.push(`Not confirmed whether ${catObj.label.toLowerCase()} earns points on Magnus.`);
       res.statusBadges.push({ type: 'danger', label: 'Cut from Jan 2027' });
-      res.warnings.push('From 1 Jan 2027 (reported, not from an Axis PDF): 5X travel only on first ₹50k a month, 35 drops to 24, no pooling from Apr 2027.');
+      res.warnings.push('From 1 Jan 2027: 5X travel only on the first ₹50k a month, and 35 drops to 24. From Apr 2027 points can\'t be pooled with other Axis cards. From Jul 2027 the fee is ₹15,000 + GST.');
       return finalize(res, amt);
     }
 
@@ -2538,6 +2811,8 @@ body[data-tata="yes"][data-category="utilities"] .ctx[data-ctx-for="tata"] { dis
         if (cat === 'rent') {
           res.feeInr += Math.min(4999, amt * 0.01) * 1.18;
           res.feeLabel = '1% + GST HDFC rent fee (up to ₹4,999)';
+        } else {
+          addHdfcFee(res, cat, amt);
         }
         res.warnings.push(`${catObj.label} earns 0 points on Regalia Gold.`);
         return finalize(res, amt);
@@ -2546,14 +2821,22 @@ body[data-tata="yes"][data-category="utilities"] .ctx[data-ctx-for="tata"] { dis
       let mult = 1;
       let route = 'Pay by card';
       if (!isForeign && ['flights', 'hotels', 'vouchers'].includes(cat)) {
-        mult = 5;
-        route = 'Book on SmartBuy (5X)';
+        mult = cat === 'hotels' ? 10 : 5;
+        route = cat === 'vouchers' ? 'SmartBuy voucher (5X)' : `Book on SmartBuy (${mult}X)`;
         if (cat === 'vouchers' && ['flipkart', 'amazon'].includes(tx.voucherBrand)) {
           res.feeInr += amt * 0.0295;
           res.feeLabel = '2.95% SmartBuy voucher fee';
         }
       }
-      let pts = floorSlab(amt, 200) * 5 * mult;
+      addHdfcFee(res, cat, amt);
+      const base = floorSlab(amt, 200) * 5;
+      const bonusCap = cat === 'vouchers' ? 3000 : 4000;
+      if (base * (mult - 1) > bonusCap) {
+        res.capHit = true;
+        res.statusBadges.push({ type: 'warning', label: `${fmt(bonusCap)}/mo SmartBuy limit` });
+      }
+      if (mult > 1) res.warnings.push(`SmartBuy bonus is counted up to ${fmt(bonusCap)} pts a month. HDFC lists that limit for Regalia, not Regalia Gold by name.`);
+      let pts = base + Math.min(base * (mult - 1), bonusCap);
       if (cat === 'insurance' && pts > 2000) {
         pts = 2000;
         res.capHit = true;
@@ -2599,10 +2882,24 @@ body[data-tata="yes"][data-category="utilities"] .ctx[data-ctx-for="tata"] { dis
         return finalize(res, amt);
       }
 
-      const rate = (isForeign || cat === 'flights' || cat === 'hotels') ? 4 : 2;
+      if (cat === 'hotels' && !isForeign) {
+        res.points = Math.round(amt * 0.02 + Math.min(amt * 0.22, 18000));
+        res.grossValueInr = res.points * ptVal;
+        res.route = 'Book on Hopper (24 pts per ₹100)';
+        res.statusBadges.push({ type: 'success', label: 'Hopper 24 pts/₹100' });
+        if (amt * 0.22 > 18000) {
+          res.capHit = true;
+          res.statusBadges.push({ type: 'warning', label: '18k/mo Hopper limit' });
+        }
+        res.reasons.push('24 pts per ₹100 on Hopper hotels. Bonus up to 18,000 pts a month.');
+        res.warnings.push('Hotels paid directly earn only 2 pts per ₹100.');
+        return finalize(res, amt);
+      }
+
+      const rate = isForeign ? 4 : 2;
       res.points = Math.round(amt * (rate / 100));
       res.grossValueInr = res.points * ptVal;
-      res.route = isForeign ? 'Pay in local currency (4 pts per ₹100)' : (rate === 4 ? 'Pay the airline (4 pts per ₹100)' : 'Pay by card');
+      res.route = isForeign ? 'Pay in local currency (4 pts per ₹100)' : 'Pay by card';
       res.reasons.push(`${rate} pts per ₹100.`);
       return finalize(res, amt);
     }
@@ -2621,9 +2918,20 @@ body[data-tata="yes"][data-category="utilities"] .ctx[data-ctx-for="tata"] { dis
         res.avoid = true;
         return finalize(res, amt);
       }
+      if (isDcc) {
+        res.feeInr += amt * 0.0236;
+        res.feeLabel = '2% + GST (2.36%) DCC fee';
+      }
 
       if (['rent', 'utilities', 'insurance', 'education', 'tax', 'fuel', 'wallet'].includes(cat)) {
         res.excluded = true;
+        if (cat === 'utilities' && amt > 75000) {
+          res.feeInr += (amt - 75000) * 0.0118;
+          res.feeLabel = '1% + GST Kotak bill fee above ₹75,000';
+        } else if (cat === 'wallet' && amt > 10000) {
+          res.feeInr += (amt - 10000) * 0.0118;
+          res.feeLabel = '1% + GST Kotak wallet fee above ₹10,000';
+        }
         res.statusBadges.push({ type: 'danger', label: 'Excluded (0 miles)' });
         res.warnings.push(`${catObj.label} earns nothing on Kotak Air+.`);
         return finalize(res, amt);
@@ -2636,6 +2944,7 @@ body[data-tata="yes"][data-category="utilities"] .ctx[data-ctx-for="tata"] { dis
       res.grossValueInr = res.points * ptVal;
       res.route = isPortalTravel ? 'Book on Unbox (5X)' : 'Pay by card';
       res.reasons.push(`${isPortalTravel ? 5 : 2} miles per ₹100.`);
+      res.warnings.push('From 10 Jan 2027 each redemption reportedly costs ₹99 + GST.');
       return finalize(res, amt);
     }
 
@@ -2654,7 +2963,7 @@ body[data-tata="yes"][data-category="utilities"] .ctx[data-ctx-for="tata"] { dis
       regalia: ['Use points on SmartBuy at ₹0.50 each', 'Move points to an airline partner (about ₹0.75 each)'],
       kotak_airplus: ['Use miles at ₹1 each', 'Move miles 2:1 to Air India or Accor (about ₹1.1 each)']
     };
-    return map[cardId] || null;
+    return map[cardId] || RATE_CARDS[cardId]?.redeem || null;
   }
 
   function routeTransaction(selectedCardIds, tx, trackers) {
@@ -2670,6 +2979,7 @@ body[data-tata="yes"][data-category="utilities"] .ctx[data-ctx-for="tata"] { dis
         return lo;
       })
       .sort((a, b) => {
+        if (!a.unknown !== !b.unknown) return a.unknown ? 1 : -1;
         if (b.netHigh !== a.netHigh) return b.netHigh - a.netHigh;
         if (b.netValueInr !== a.netValueInr) return b.netValueInr - a.netValueInr;
         if (a.excluded !== b.excluded) return a.excluded ? 1 : -1;
@@ -2694,14 +3004,40 @@ body[data-tata="yes"][data-category="utilities"] .ctx[data-ctx-for="tata"] { dis
   const camel = s => s.replace(/-([a-z])/g, (_, c) => c.toUpperCase());
   const digits = v => Number(String(v).replace(/[^\d]/g, '')) || 0;
 
+  $('#wallet-card-grid').insertAdjacentHTML('beforeend', Object.entries(RATE_CARDS).map(([id, c]) => `
+    <label class="wcard press" data-card="${id}">
+      <input class="visually-hidden" type="checkbox" name="wallet" value="${id}">
+      <span class="cardart" aria-hidden="true">
+        <span class="cardart__accent"></span><span class="cardart__bank">${c.bank}</span><span class="cardart__chip"></span><span class="cardart__mark">${c.mark}</span>
+        <span class="wcard__check"><svg class="ico"><use href="#i-check"/></svg></span>
+      </span>
+      <span class="wcard__body"><span class="wcard__name">${c.name}</span><span class="wcard__meta">${c.bank} · ${c.meta}</span><span class="wcard__note">${c.tagline}</span></span>
+    </label>`).join(''));
+
   const owned = () => $$('input[name="wallet"]:checked').map(i => i.value);
   const ownedUpi = () => $$('input[name="wallet-upi"]:checked').map(i => i.value);
+
+  function syncWhere() {
+    const d = body.dataset;
+    const g = $('#where-group');
+    const opts = d.paymentMode === 'card' && d.currency === 'inr' ? whereOptions(owned(), d.category) : [];
+    const key = JSON.stringify([d.category, opts]);
+    if (g.dataset.key === key) return;
+    const sameCat = g.dataset.cat === d.category;
+    g.dataset.key = key;
+    g.dataset.cat = d.category;
+    d.whereOn = opts.length ? 'yes' : 'no';
+    g.innerHTML = opts.map(([w, l]) => `<button class="chip press" type="button" role="radio" data-value="${w}">${l}</button>`).join('');
+    const first = (WHERE[d.category] || [['online']])[0][0];
+    select('where', sameCat && opts.some(([w]) => w === d.where) ? d.where : first, true);
+  }
 
   function getState() {
     const trackers = {};
     $$('[data-tracker]').forEach(el => {
       trackers[el.dataset.tracker] = el.type === 'checkbox' ? el.checked : Number(el.value);
     });
+    syncWhere();
     body.dataset.tata = owned().includes('tataneu') ? 'yes' : 'no';
     return {
       view: body.dataset.view,
@@ -2711,6 +3047,7 @@ body[data-tata="yes"][data-category="utilities"] .ctx[data-ctx-for="tata"] { dis
         currency: body.dataset.currency,
         category: body.dataset.category || 'everyday',
         voucherBrand: body.dataset.voucherBrand || 'swiggy',
+        where: body.dataset.where,
         flightType: body.dataset.flightType || 'domestic',
         flightTrip: body.dataset.flightTrip || 'oneway',
         isWeekend: $('#opt-weekend').checked,
@@ -3148,13 +3485,13 @@ body[data-tata="yes"][data-category="utilities"] .ctx[data-ctx-for="tata"] { dis
     };
 
     if (tx.paymentMode === 'card' && tx.currency === 'dcc') {
-      pushAlert('danger', 'DCC Alert', 'A foreign site charging in rupees adds bank fees (HDFC 2.07%, EPM 2.36%) and a worse rate. Pay in the local currency.', '');
+      pushAlert('danger', 'DCC Alert', 'A foreign site charging in rupees adds bank fees (HDFC 2.07%, EPM 2.36%, Axis 4.13%) and a worse rate. Pay in the local currency.', '');
     }
 
     excludedOwned.forEach(r => {
       if (r.card.type === 'upi' && tx.paymentMode === 'card') return;
       const w = r.warnings[0] || `Excluded on this category—earns 0.`;
-      pushAlert('danger', r.card.shortName, w, 'Earns ₹0');
+      pushAlert(r.unknown ? 'warning' : 'danger', r.card.shortName, w, r.unknown ? 'Not ranked' : 'Earns ₹0');
     });
 
     results.forEach(r => {
@@ -3193,13 +3530,13 @@ body[data-tata="yes"][data-category="utilities"] .ctx[data-ctx-for="tata"] { dis
         row.querySelector('.minicard').dataset.card = r.cardId;
         row.querySelector('.crow__name').textContent = r.card.name;
         row.querySelector('.crow__route').textContent = r.route;
-        row.querySelector('.crow__ret').textContent = rangeOf(r.netReturnPct, r.returnHigh, fmtPct);
-        row.querySelector('.crow__net').textContent = rangeOf(r.netValueInr, r.netHigh, fmtSignedInr);
+        row.querySelector('.crow__ret').textContent = r.unknown ? 'Unknown' : rangeOf(r.netReturnPct, r.returnHigh, fmtPct);
+        row.querySelector('.crow__net').textContent = r.unknown ? '' : rangeOf(r.netValueInr, r.netHigh, fmtSignedInr);
         const badgesWrap = row.querySelector('.crow__badges');
         if (r.redeem && r.returnHigh > r.netReturnPct + 0.005) {
           const hint = $('#tpl-badge').content.cloneNode(true).querySelector('.badge');
           hint.dataset.tone = 'success';
-          hint.textContent = `${fmtPct(r.returnHigh)} if points are moved`;
+          hint.textContent = `${fmtPct(r.returnHigh)} ${RATE_CARDS[r.cardId]?.hiHint || 'if points are moved'}`;
           badgesWrap.appendChild(hint);
         }
         r.statusBadges.slice(0, 3).forEach(b => {
