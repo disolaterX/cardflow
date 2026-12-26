@@ -826,8 +826,7 @@ body[data-tata="yes"][data-category="utilities"] .ctx[data-ctx-for="tata"] { dis
   data-category="everyday"
   data-voucher-brand="swiggy"
   data-flight-type="domestic"
-  data-flight-trip="oneway"
-  data-atlas-era="post2027">
+  data-flight-trip="oneway">
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
@@ -1020,7 +1019,7 @@ body[data-tata="yes"][data-category="utilities"] .ctx[data-ctx-for="tata"] { dis
           </span>
         </label>
 
-        <label class="wcard press" data-card="atlas" data-sample="true">
+        <label class="wcard press" data-card="atlas">
           <input class="visually-hidden" type="checkbox" name="wallet" value="atlas">
           <span class="cardart" data-finish="metal" aria-hidden="true">
             <span class="cardart__accent"></span>
@@ -1399,14 +1398,10 @@ body[data-tata="yes"][data-category="utilities"] .ctx[data-ctx-for="tata"] { dis
             <div class="trk" id="trk-wrap-atlas" data-requires-card="atlas" data-card="atlas" data-status="cap">
               <div class="trk__head">
                 <span class="minicard minicard--xs" data-card="atlas" aria-hidden="true"></span>
-                <span class="trk__title"><span class="trk__name" id="lbl-atlas-era">Transfer rule era</span><span class="trk__card">Axis Atlas · Group A &amp; B ratios</span></span>
-                <span class="badge" data-tone="danger" id="trk-atlas-status">Jan 2027 Devalued</span>
+                <span class="trk__title"><span class="trk__name">Miles transfer limit</span><span class="trk__card">Axis Atlas · Air India, KrisFlyer, Accor at 2:1</span></span>
+                <span class="badge" data-tone="danger" id="trk-atlas-status">Cut from Jan 2027</span>
               </div>
               <div class="trk__opts">
-                <div class="seg seg--full" role="radiogroup" aria-labelledby="lbl-atlas-era" data-group="atlas-era">
-                  <button type="button" role="radio" aria-checked="false" data-value="pre2027">Dec 2026 (1:2)</button>
-                  <button type="button" role="radio" aria-checked="true" data-value="post2027">From 1 Jan 2027</button>
-                </div>
                 <label class="switch-row" for="trk-atlas-groupa-cap">
                   <span class="switch-row__text"><span class="switch-row__title">Group A 30,000 EM yearly cap used up</span><span class="switch-row__help">Air India, KrisFlyer and Accor share one 30,000 limit a year.</span></span>
                   <input class="switch" type="checkbox" role="switch" id="trk-atlas-groupa-cap" data-tracker="atlasGroupACapUsed" checked>
@@ -1529,7 +1524,7 @@ body[data-tata="yes"][data-category="utilities"] .ctx[data-ctx-for="tata"] { dis
             <div class="delta"><span class="delta__label">Group B transfers</span><span class="delta__vals"><span class="delta__from">1 : 2</span><svg class="ico"><use href="#i-arrow-right"/></svg><span class="delta__to">1 : 1</span></span></div>
             <div class="delta"><span class="delta__label">Annual fee (from Jul)</span><span class="delta__vals"><span class="delta__from">₹5,000</span><svg class="ico"><use href="#i-arrow-right"/></svg><span class="delta__to">₹10,000 + GST</span></span></div>
           </div>
-          <p class="tile__foot"><svg class="ico ico--sm"><use href="#i-info"/></svg>Use or move your EDGE Miles before 31 Dec 2026. From 1 Jan 2027, HSBC Premier beats Atlas.</p>
+          <p class="tile__foot"><svg class="ico ico--sm"><use href="#i-info"/></svg>Already have EDGE Miles? Move them by 31 Dec 2026 to get the old rate. For new spends, use HSBC Premier or DCB.</p>
         </article>
 
         <article class="card tile" data-rule="dcc">
@@ -1595,7 +1590,7 @@ body[data-tata="yes"][data-category="utilities"] .ctx[data-ctx-for="tata"] { dis
             <div><h2 class="h-card">Never do these</h2><p class="sub">Each one costs you points or adds a fee</p></div>
           </div>
           <ul class="never">
-            <li><svg class="ico"><use href="#i-ban"/></svg><span><strong>Default to Axis Atlas after 31 Dec 2026</strong>Air India, KrisFlyer and Accor transfers drop to 2:1 (about 2%). Use DCB or Premier.</span></li>
+            <li><svg class="ico"><use href="#i-ban"/></svg><span><strong>Use Axis Atlas as your main card</strong>From 1 Jan 2027, Air India, KrisFlyer and Accor transfers drop to 2:1 (about 2% back). Use HSBC Premier or DCB.</span></li>
             <li><svg class="ico"><use href="#i-ban"/></svg><span><strong>Spend on the HSBC Premier debit card</strong>No rewards and 3.5% + GST forex. Use the credit card.</span></li>
             <li><svg class="ico"><use href="#i-ban"/></svg><span><strong>Pay a foreign merchant in INR</strong>Adds up to 2.36% in fees plus a worse rate.</span></li>
             <li><svg class="ico"><use href="#i-ban"/></svg><span><strong>Load wallets on HDFC, ICICI or Axis</strong>No points, no bonus, and HDFC adds 1% above ₹10k a month.</span></li>
@@ -2358,15 +2353,10 @@ body[data-tata="yes"][data-category="utilities"] .ctx[data-ctx-for="tata"] { dis
     }
 
     if (cardId === 'atlas') {
-      const post2027 = trackers.atlasPost2027 !== false;
       const groupACapUsed = !!trackers.atlasGroupACapUsed;
       res.pointsUnit = 'EM';
 
-      let ptVal = 1.0;
-      if (isTransfer) {
-        if (post2027) ptVal = groupACapUsed ? 1.0 : 1.1;
-        else ptVal = groupACapUsed ? 1.0 : 4.4;
-      }
+      const ptVal = isTransfer && !groupACapUsed ? 1.1 : 1.0;
       res.pointValueInr = ptVal;
 
       if (isForeign) {
@@ -2397,22 +2387,14 @@ body[data-tata="yes"][data-category="utilities"] .ctx[data-ctx-for="tata"] { dis
       res.grossValueInr = miles * ptVal;
       res.route = isTravel ? 'Book on Travel EDGE (5X)' : 'Pay by card';
 
-      if (post2027) {
-        res.statusBadges.push({ type: 'danger', label: 'Cut to 2:1 from Jan 2027' });
-        res.warnings.push('From 1 Jan 2027, Air India, KrisFlyer and Accor transfers drop from 1:2 to 2:1. Fee goes to ₹10k + GST from Jul 2027.');
-        res.avoid = !isTravel;
-      } else if (groupACapUsed) {
-        res.statusBadges.push({ type: 'warning', label: '30k transfer limit used' });
-        res.warnings.push('Your 30,000-mile yearly transfer limit is used up, so miles are worth ₹1 each.');
-      } else {
-        res.statusBadges.push({ type: 'success', label: 'Old 1:2 rate' });
-        res.warnings.push('Move your EDGE Miles before 31 Dec 2026.');
-      }
+      res.statusBadges.push({ type: 'danger', label: 'Cut to 2:1 from Jan 2027' });
+      res.warnings.push('From 1 Jan 2027, Air India, KrisFlyer and Accor transfers drop from 1:2 to 2:1. Fee goes to ₹10k + GST from Jul 2027.');
+      res.avoid = !isTravel;
 
       if (isTravel) {
         res.warnings.push('Axis 1 Dec notice cites 5X via Travel EDGE; direct airline/hotel 5X status is uncertain.');
       }
-      res.reasons.push(`Earns ${ratePer100} EM per ₹100 (${post2027 ? 'worth ₹1–₹1.1/EM from Jan 2027' : groupACapUsed ? 'worth ₹1/EM (Group A cap hit)' : 'worth up to ₹4.4/EM before 31 Dec'}).`);
+      res.reasons.push(`Earns ${ratePer100} EM per ₹100 (worth ₹1–₹1.1/EM from Jan 2027).`);
       return finalize(res, amt);
     }
 
@@ -2494,7 +2476,6 @@ body[data-tata="yes"][data-category="utilities"] .ctx[data-ctx-for="tata"] { dis
     }
 
     if (cardId === 'magnus') {
-      const post2027 = trackers.atlasPost2027 !== false;
       const ptVal = isTransfer ? 0.88 : 0.2;
       res.pointValueInr = ptVal;
 
@@ -2516,13 +2497,12 @@ body[data-tata="yes"][data-category="utilities"] .ctx[data-ctx-for="tata"] { dis
       }
 
       const isTravel = ['flights', 'hotels'].includes(cat);
-      const travelCap = post2027 ? 50000 : 200000;
+      const travelCap = 50000;
       const travelAmt = isTravel ? Math.min(amt, travelCap) : 0;
       const restAmt = amt - travelAmt;
       const baseAmt = Math.min(restAmt, 150000);
       const accelAmt = Math.max(0, restAmt - 150000);
-      let accelPts = floorSlab(accelAmt, 200) * (post2027 ? 24 : 35);
-      if (post2027) accelPts = Math.min(accelPts, 20000);
+      const accelPts = Math.min(floorSlab(accelAmt, 200) * 24, 20000);
       let pts = floorSlab(travelAmt, 200) * 60 + floorSlab(baseAmt, 200) * 12 + accelPts;
       if (cat === 'insurance') pts = Math.min(pts, 6000);
 
@@ -2530,15 +2510,13 @@ body[data-tata="yes"][data-category="utilities"] .ctx[data-ctx-for="tata"] { dis
       res.grossValueInr = pts * ptVal;
       res.route = isTravel ? 'Book on Travel EDGE (5X)' : 'Pay by card';
       res.reasons.push(isTravel
-        ? `60 pts per ₹200 on Travel EDGE, first ₹${post2027 ? '50k' : '2L'} a month.`
-        : `12 pts per ₹200${accelAmt ? `, ${post2027 ? 24 : 35} above ₹1.5L` : ''} (₹0.20–₹0.88 a point).`);
-      if (restAmt > 0 && !accelAmt) res.warnings.push('Spend above ₹1.5L in a month earns 35 per ₹200 (24 from Jan 2027). Assumes this is your first spend this month.');
+        ? `60 pts per ₹200 on Travel EDGE, first ₹50k a month.`
+        : `12 pts per ₹200${accelAmt ? ', 24 above ₹1.5L' : ''} (₹0.20–₹0.88 a point).`);
+      if (restAmt > 0 && !accelAmt) res.warnings.push('Spend above ₹1.5L in a month earns 24 per ₹200 from Jan 2027 (35 before). Assumes this is your first spend this month.');
       if (cat === 'insurance') res.warnings.push('Insurance is capped at 6,000 points per payment.');
       if (['fuel', 'rent', 'jewellery', 'education'].includes(cat)) res.warnings.push(`Not confirmed whether ${catObj.label.toLowerCase()} earns points on Magnus.`);
-      if (post2027) {
-        res.statusBadges.push({ type: 'danger', label: 'Cut from Jan 2027' });
-        res.warnings.push('From 1 Jan 2027 (reported, not from an Axis PDF): 5X travel only on first ₹50k a month, 35 drops to 24, no pooling from Apr 2027.');
-      }
+      res.statusBadges.push({ type: 'danger', label: 'Cut from Jan 2027' });
+      res.warnings.push('From 1 Jan 2027 (reported, not from an Axis PDF): 5X travel only on first ₹50k a month, 35 drops to 24, no pooling from Apr 2027.');
       return finalize(res, amt);
     }
 
@@ -2665,12 +2643,11 @@ body[data-tata="yes"][data-category="utilities"] .ctx[data-ctx-for="tata"] { dis
   }
 
   function redeemPaths(cardId, trackers) {
-    const post2027 = trackers.atlasPost2027 !== false;
     const capUsed = !!trackers.atlasGroupACapUsed;
     const map = {
       premier: ['Use points on HSBC\'s travel site at ₹1 each', 'Move points 1:1 to Accor ALL hotels (about ₹2.2 each)'],
       travelone: ['Use points on HSBC\'s travel site at ₹1 each', 'Move points 1:1 to Accor ALL hotels (about ₹2.2 each)'],
-      atlas: ['Use EDGE Miles on Travel EDGE at ₹1 each', capUsed ? 'Transfer limit used, so ₹1 each' : post2027 ? 'Move miles 2:1 to Accor ALL (about ₹1.1 per mile)' : 'Move miles 1:2 to Accor ALL (about ₹4.4 per mile)'],
+      atlas: ['Use EDGE Miles on Travel EDGE at ₹1 each', capUsed ? 'Transfer limit used, so ₹1 each' : 'Move miles 2:1 to Accor ALL (about ₹1.1 per mile)'],
       infinia: ['Use points on SmartBuy flights or hotels at ₹1 each', 'Move points 1:1 to an airline partner (about ₹1 each)'],
       tataneu: ['Use NeuCoins on Tata Neu at ₹1 each', 'NeuCoins can\'t be moved, so ₹1 each'],
       magnus: ['Use EDGE points on Travel EDGE at ₹0.20 each', 'Move points 5:2 to Accor ALL (about ₹0.88 each)'],
@@ -2725,7 +2702,6 @@ body[data-tata="yes"][data-category="utilities"] .ctx[data-ctx-for="tata"] { dis
     $$('[data-tracker]').forEach(el => {
       trackers[el.dataset.tracker] = el.type === 'checkbox' ? el.checked : Number(el.value);
     });
-    trackers.atlasPost2027 = body.dataset.atlasEra === 'post2027';
     body.dataset.tata = owned().includes('tataneu') ? 'yes' : 'no';
     return {
       view: body.dataset.view,
@@ -2752,8 +2728,7 @@ body[data-tata="yes"][data-category="utilities"] .ctx[data-ctx-for="tata"] { dis
       const s = getState();
       localStorage.setItem(STORAGE_KEY, JSON.stringify({
         selectedCardIds: s.selectedCardIds,
-        trackers: s.trackers,
-        atlasEra: body.dataset.atlasEra
+        trackers: s.trackers
       }));
     } catch (_) {}
   }
@@ -2768,7 +2743,6 @@ body[data-tata="yes"][data-category="utilities"] .ctx[data-ctx-for="tata"] { dis
       $$('input[name="wallet"], input[name="wallet-upi"]').forEach(i => {
         i.checked = saved.selectedCardIds.includes(i.value);
       });
-      if (saved.atlasEra) select('atlas-era', saved.atlasEra, true);
       if (saved.trackers) {
         $$('[data-tracker]').forEach(el => {
           const k = el.dataset.tracker;
@@ -2843,7 +2817,7 @@ body[data-tata="yes"][data-category="utilities"] .ctx[data-ctx-for="tata"] { dis
     if (coreIds.includes('premier') && (['utilities', 'tax', 'rent', 'insurance', 'jewellery', 'education', 'wallet'].includes(cat) || tx.paymentMode === 'upi')) rel.add('premier');
     if (coreIds.includes('liveplus') && isCard && tx.currency === 'inr' && ['dining', 'food_delivery', 'grocery', 'utilities', 'shopping'].includes(cat)) rel.add('liveplus');
     if (coreIds.includes('epm') && isCard && !['rent', 'wallet', 'fuel', 'tax'].includes(cat) && (trackers.epmChasingMilestone || ['vouchers', 'bus', 'hotels', 'flights', 'jewellery'].includes(cat))) rel.add('epm');
-    if (coreIds.includes('atlas') && isCard && !['jewellery', 'rent', 'insurance', 'tax', 'utilities', 'fuel', 'vouchers', 'wallet'].includes(cat) && (!trackers.atlasPost2027 || ['flights', 'hotels'].includes(cat))) rel.add('atlas');
+    if (coreIds.includes('atlas') && isCard && ['flights', 'hotels'].includes(cat)) rel.add('atlas');
     return rel;
   }
 
@@ -2993,17 +2967,6 @@ body[data-tata="yes"][data-category="utilities"] .ctx[data-ctx-for="tata"] { dis
       $('#trk-epm-hint').innerHTML = `<span class="num">₹${fmt(epmRem)}</span> to ₹8L (~0.75% avg)`;
     }
 
-    const atlasWrap = $('#trk-wrap-atlas');
-    if (trackers.atlasPost2027) {
-      atlasWrap.dataset.status = 'cap';
-      setBadge($('#trk-atlas-status'), 'danger', 'Cut from Jan 2027', 'i-trend-down');
-    } else if (trackers.atlasGroupACapUsed) {
-      atlasWrap.dataset.status = 'near';
-      setBadge($('#trk-atlas-status'), 'warning', 'Transfer limit used', 'i-alert');
-    } else {
-      atlasWrap.dataset.status = 'ok';
-      setBadge($('#trk-atlas-status'), 'success', 'Old rate (1:2)', 'i-check');
-    }
   }
 
   function updateContextualNotes(tx) {
