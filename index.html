@@ -466,14 +466,14 @@ body[data-search="on"] #answer, body[data-search="on"] .dial { display: none; }
             <div class="pills" role="radiogroup" aria-label="Trip" data-group="flight-trip"><button class="pill" type="button" role="radio" data-value="oneway">One way</button><button class="pill" type="button" role="radio" data-value="return">Return</button></div></div>
           <div class="field" data-for="vouchers"><span class="field__label" id="l-brand">Which gift card?</span>
             <div class="pills" role="radiogroup" aria-labelledby="l-brand" data-group="voucher-brand"><button class="pill" type="button" role="radio" data-value="swiggy">Swiggy</button><button class="pill" type="button" role="radio" data-value="amazon">Amazon</button><button class="pill" type="button" role="radio" data-value="flipkart">Flipkart</button><button class="pill" type="button" role="radio" data-value="myntra">Myntra</button><button class="pill" type="button" role="radio" data-value="other">Other</button></div></div>
-          <label class="sw" data-for="dining"><span>It is the weekend<small>And the restaurant is not in a hotel or mall food court</small></span><input class="switch" type="checkbox" role="switch" id="opt-weekend"></label>
+          <label class="sw" data-for="dining"><span>Paying on a weekend<small><span id="day-name"></span>Turn off if the restaurant is in a hotel or mall food court</small></span><input class="switch" type="checkbox" role="switch" id="opt-weekend"></label>
           <label class="sw" id="f-tata"><span>It is a Tata brand<small>BigBasket, Croma, 1mg, Air India, Taj, Westside, Titan, Tanishq</small></span><input class="switch" type="checkbox" role="switch" id="opt-tata"></label>
           <div class="field"><label class="field__label" for="fee-input">Extra fee for paying by card</label>
             <div class="field__in"><input id="fee-input" type="text" inputmode="decimal" placeholder="0" aria-describedby="fee-help"><span aria-hidden="true">%</span></div><p class="field__help" id="fee-help">Shown on the payment page. Leave empty if there is none.</p></div>
-          <div class="field" data-card-for="dcb"><label class="field__label" for="t-dcb">Spent on HDFC DCB this quarter</label><div class="field__in"><span aria-hidden="true">₹</span><input id="t-dcb" type="text" inputmode="numeric" placeholder="0" data-tracker="dcbQuarterSpend" data-max="400000"></div>
+          <div class="field" data-card-for="dcb"><label class="field__label" for="t-dcb">Spent on HDFC DCB this quarter (clears each quarter)</label><div class="field__in"><span aria-hidden="true">₹</span><input id="t-dcb" type="text" inputmode="numeric" placeholder="0" data-tracker="dcbQuarterSpend" data-max="400000"></div>
             <label class="sw"><span>I will reach ₹4 lakh<small>Counts the 10,000 bonus points</small></span><input class="switch" type="checkbox" role="switch" data-tracker="dcbChasingMilestone"></label></div>
-          <div class="field" data-card-for="premier"><label class="field__label" for="t-prem">Rent, tax, bills and gold on HSBC Premier this month</label><div class="field__in"><span aria-hidden="true">₹</span><input id="t-prem" type="text" inputmode="numeric" placeholder="0" data-tracker="premierBucketUsed" data-max="100000"></div><p class="field__help">These share a ₹1 lakh monthly limit.</p></div>
-          <div class="field" data-card-for="liveplus"><label class="field__label" for="t-live">10% spends on HSBC Live+ this month</label><div class="field__in"><span aria-hidden="true">₹</span><input id="t-live" type="text" inputmode="numeric" placeholder="0" data-tracker="livePlusCapUsed" data-max="12000"></div><p class="field__help">10% stops at ₹12,000 a month.</p></div>
+          <div class="field" data-card-for="premier"><label class="field__label" for="t-prem">Rent, tax, bills and gold on HSBC Premier this month</label><div class="field__in"><span aria-hidden="true">₹</span><input id="t-prem" type="text" inputmode="numeric" placeholder="0" data-tracker="premierBucketUsed" data-max="100000"></div><p class="field__help">These share a ₹1 lakh monthly limit. Clears on the 1st.</p></div>
+          <div class="field" data-card-for="liveplus"><label class="field__label" for="t-live">10% spends on HSBC Live+ this month</label><div class="field__in"><span aria-hidden="true">₹</span><input id="t-live" type="text" inputmode="numeric" placeholder="0" data-tracker="livePlusCapUsed" data-max="12000"></div><p class="field__help">10% stops at ₹12,000 a month. Clears on the 1st.</p></div>
           <div class="field" data-card-for="epm"><label class="field__label" for="t-epm">Spent on ICICI Emeralde this year</label><div class="field__in"><span aria-hidden="true">₹</span><input id="t-epm" type="text" inputmode="numeric" placeholder="0" data-tracker="epmYearSpend" data-max="800000"></div>
             <label class="sw"><span>I will reach ₹8 lakh<small>Counts the ₹6,000 EaseMyTrip vouchers</small></span><input class="switch" type="checkbox" role="switch" data-tracker="epmChasingMilestone"></label></div>
           <label class="sw" data-card-for="atlas"><span>My Atlas transfer limit is used up<small>30,000 miles a year to Air India, KrisFlyer and Accor</small></span><input class="switch" type="checkbox" role="switch" data-tracker="atlasGroupACapUsed"></label>
@@ -558,6 +558,16 @@ body[data-search="on"] #answer, body[data-search="on"] .dial { display: none; }
 
   const AXIS_FEES = { rent: [1, 0], utilities: [1, 24999], wallet: [1, 9999], fuel: [1, 49999] };
   const listed = (shops, rate) => Object.fromEntries(shops.map(w => [w, cat => ['amazon', 'flipkart'].includes(w) && !['everyday', 'shopping', 'grocery'].includes(cat) ? undefined : rate]));
+  const dayInIndia = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+  let today = dayInIndia();
+  const weekday = () => new Date(`${today}T00:00:00Z`).getUTCDay();
+  const isWeekend = () => [0, 6].includes(weekday());
+  const byDate = (day, before, after) => today < day ? before : after;
+  const daysSince = day => Math.round((Date.parse(today) - Date.parse(day)) / 864e5);
+  function listedUntil(res, bank, day, label) {
+    if (today > day) res.warnings.unshift(`${bank} listed this rate only until ${label}. Check it is still on before you pay.`);
+    else res.reasons.push(`${bank} lists this rate until ${label}.`);
+  }
   const rateAt = (c, w, cat) => { const a = c.at?.[w]; return typeof a === 'function' ? a(cat) : a; };
   const RATE_CARDS = {
     sbi_cashback: {
@@ -650,7 +660,7 @@ body[data-search="on"] #answer, body[data-search="on"] .dial { display: none; }
       cat: { dining: { pct: 15, cap: 5000, over: 3 }, flights: { pct: 15, cap: 5000, over: 3, warn: 'A comparison site says airlines booked direct earn only 3 points. Travel agents earn 15.' }, hotels: { pct: 15, cap: 5000, over: 3, warn: 'A comparison site says hotels booked direct earn only 3 points. Travel agents earn 15.' } },
       zero: ['fuel', 'rent', 'wallet', 'tax', 'education', 'insurance', 'grocery', 'bus'], unknown: ['utilities', 'vouchers', 'jewellery'],
       fx: 2, fxRate: { pct: 15, cap: 5000, over: 3 }, dcc: 2, dccRate: { pct: 3 },
-      warn: 'From 5 Jan 2027 cashing in points reportedly costs ₹99 + GST and needs 2,000 points.'
+      warn: () => `${byDate('2027-01-05', 'From', 'Since')} 5 Jan 2027 cashing in points reportedly costs ₹99 + GST and needs 2,000 points.`
     },
     amex_mrcc: {
       name: 'Amex Membership Rewards', bank: 'American Express', mark: 'Rewards', meta: 'MR points', tagline: '1 pt per ₹50 · best value on Taj vouchers · closed to new applicants',
@@ -712,7 +722,7 @@ body[data-search="on"] #answer, body[data-search="on"] .dial { display: none; }
 
   const VOUCHER_BRANDS = [
     { id: 'swiggy', label: 'Swiggy', dcbMult: 3, dcbFeePct: 0, epmMult: 1, epmFeePct: 0, note: 'SmartBuy Swiggy shows up to 5X with ₹0 service charge (₹10,000 order limit). SmartBuy voucher bonus is capped at 3,000 pts/month across all brands since 1 Jul 2026. iShop Swiggy reportedly lost 6X in Jan 2026.' },
-    { id: 'myntra', label: 'Myntra', dcbMult: 3, dcbFeePct: 0, epmMult: 6, epmFeePct: 0, note: 'SmartBuy Myntra earns 5X with no fee. Live+ gives only 1.5% on Myntra.' },
+    { id: 'myntra', label: 'Myntra', dcbMult: 5, dcbFeePct: 0, epmMult: 6, epmFeePct: 0, note: 'SmartBuy Myntra earns 5X with no fee. Live+ gives only 1.5% on Myntra.' },
     { id: 'flipkart', label: 'Flipkart', dcbMult: 3, dcbFeePct: 2.95, epmMult: 6, epmFeePct: 4.13, note: 'SmartBuy fee 2.95%, iShop about 4.13%. Live+ gives only 1.5% on Flipkart.' },
     { id: 'amazon', label: 'Amazon Pay', dcbMult: 1, dcbFeePct: 0, epmMult: 1, epmFeePct: 4.13, note: 'Amazon Pay vouchers carry ~2.95% fee on SmartBuy and ~4.13% on iShop; iShop Amazon Pay reportedly lost 6X in Jan 2026. Cannot be spent over UPI.' },
     { id: 'other', label: 'Other brand', dcbMult: 3, dcbFeePct: 0, epmMult: 6, epmFeePct: 0, note: 'On SmartBuy pick "Accelerated Rewards", not "Insta Deal". Check the iShop fee.' }
@@ -847,7 +857,7 @@ body[data-search="on"] #answer, body[data-search="on"] .dial { display: none; }
       if (better.length) res.warnings.push(`Pays more elsewhere: ${better.join(', ')}.`);
     }
     if (cat === 'education') res.warnings.push('Paying through CRED or other apps can add 1% and earn nothing. Pay the school directly.');
-    if (c.warn && !abroad) res.warnings.push(c.warn);
+    if (c.warn && !abroad) res.warnings.push(typeof c.warn === 'function' ? c.warn() : c.warn);
     return finalize(res, amt);
   }
 
@@ -1098,9 +1108,11 @@ body[data-search="on"] #answer, body[data-search="on"] .dial { display: none; }
 
         if (!isForeign && !isDcc && cat === 'dining' && tx.isWeekend) {
           mult = 2;
-          route = 'Pay by card · weekend 2X';
+          route = 'Pay by card. Double points on weekends';
           res.statusBadges.push({ type: 'success', label: 'Weekend 2X (6.67%)' });
           res.reasons.push('Weekend restaurant spend earns 10 pts per ₹150.');
+        } else if (!isForeign && !isDcc && cat === 'dining') {
+          res.reasons.push('Restaurants earn double with this card on Saturday and Sunday.');
         } else if (cat === 'flights' && !isForeign && !tx.direct) {
           mult = 5;
           bonusCapPts = 10000;
@@ -1119,6 +1131,7 @@ body[data-search="on"] #answer, body[data-search="on"] .dial { display: none; }
           route = 'Book on SmartBuy (5X)';
           res.statusBadges.push({ type: 'success', label: 'SmartBuy 5X' });
           res.reasons.push('SmartBuy bus tickets earn 5X. Check the fare is the same as direct.');
+          listedUntil(res, 'HDFC', '2026-12-31', '31 Dec 2026');
         } else if (cat === 'vouchers' || (cat === 'food_delivery' && tx.foodUseVoucher)) {
           const brandId = cat === 'food_delivery' ? 'swiggy' : (tx.voucherBrand || 'swiggy');
           const brand = VOUCHER_BRANDS.find(b => b.id === brandId) || VOUCHER_BRANDS[0];
@@ -1259,6 +1272,7 @@ body[data-search="on"] #answer, body[data-search="on"] .dial { display: none; }
           res.statusBadges.push({ type: 'warning', label: '18k/mo Hopper limit' });
         }
         res.reasons.push(`Earns 18 pts/₹100 on Hopper flights${isTransfer ? ' (~₹2.2/pt via Accor 1:1)' : ' (₹1/pt on portal)'}. Check the fare matches the airline's.`);
+        listedUntil(res, 'HSBC', '2026-12-31', '31 Dec 2026');
         return finalize(res, amt);
       }
 
@@ -1278,6 +1292,7 @@ body[data-search="on"] #answer, body[data-search="on"] .dial { display: none; }
         }
         res.reasons.push('36 pts per ₹100 on Hopper hotels. Bonus up to 18,000 pts a month.');
         res.warnings.unshift('Only if Hopper matches the hotel price. People report Hopper costing 10–20% more.');
+        listedUntil(res, 'HSBC', '2026-12-31', '31 Dec 2026');
         return finalize(res, amt);
       }
 
@@ -1512,14 +1527,14 @@ body[data-search="on"] #answer, body[data-search="on"] .dial { display: none; }
       res.grossValueInr = miles * ptVal;
       res.route = isTravel ? 'Book on Travel EDGE (5X)' : 'Pay by card';
 
-      res.statusBadges.push({ type: 'danger', label: 'Cut to 2:1 from Jan 2027' });
-      res.warnings.push('From 1 Jan 2027, Air India, KrisFlyer and Accor transfers drop from 1:2 to 2:1. Fee goes to ₹10k + GST from Jul 2027.');
+      res.warnings.push(byDate('2027-01-01', 'From 1 Jan 2027, Air India, KrisFlyer and Accor transfers drop from 1:2 to 2:1. Miles are already valued at that lower rate here.', 'Since 1 Jan 2027, Air India, KrisFlyer and Accor transfers are 2:1.'));
+      res.warnings.push(byDate('2027-07-01', 'The yearly fee goes up to ₹10,000 + GST from 1 Jul 2027.', 'The yearly fee is ₹10,000 + GST since 1 Jul 2027.'));
       res.avoid = !isTravel;
 
       if (isTravel) {
         res.warnings.push('Axis 1 Dec notice cites 5X via Travel EDGE; direct airline/hotel 5X status is uncertain.');
       }
-      res.reasons.push(`Earns ${ratePer100} EM per ₹100 (worth ₹1–₹1.1/EM from Jan 2027).`);
+      res.reasons.push(`Earns ${ratePer100} EM per ₹100 (worth ₹1–₹1.1 each).`);
       return finalize(res, amt);
     }
 
@@ -1626,11 +1641,13 @@ body[data-search="on"] #answer, body[data-search="on"] .dial { display: none; }
       }
 
       const isTravel = ['flights', 'hotels'].includes(cat) && !tx.direct;
-      const travelCap = 50000;
+      const cut = byDate('2027-01-01', false, true);
+      const travelCap = cut ? 50000 : 200000;
+      const fast = cut ? 24 : 35;
       const travelAmt = isTravel ? Math.min(amt, travelCap) : 0;
       const restAmt = amt - travelAmt;
-      const accelAmt = Math.max(0, restAmt - 150000);
-      const accelPts = Math.min(floorSlab(accelAmt, 200) * 12, 20000);
+      const accelAmt = isTravel && !cut ? restAmt : Math.max(0, restAmt - 150000);
+      const accelPts = Math.min(floorSlab(accelAmt, 200) * (fast - 12), cut ? 20000 : Infinity);
       let pts = floorSlab(travelAmt, 200) * 60 + floorSlab(restAmt, 200) * 12 + accelPts;
       if (cat === 'insurance') pts = Math.min(pts, 6000);
 
@@ -1638,14 +1655,15 @@ body[data-search="on"] #answer, body[data-search="on"] .dial { display: none; }
       res.grossValueInr = pts * ptVal;
       res.route = isTravel ? 'Book on Travel EDGE (5X)' : 'Pay by card';
       res.reasons.push(isTravel
-        ? `60 pts per ₹200 on Travel EDGE, first ₹50k a month.`
-        : `12 pts per ₹200${accelAmt ? ', 24 above ₹1.5L' : ''} (₹0.20–₹0.88 a point).`);
-      if (restAmt > 0 && !accelAmt) res.warnings.push('Spend above ₹1.5L in a month earns 24 per ₹200 from Jan 2027 (35 before). Assumes this is your first spend this month.');
-      if (accelAmt) res.warnings.push('The extra 12 per ₹200 stops at 20,000 points a month, or at spend of your credit limit + ₹1.5L if that comes first. After that you earn 12.');
+        ? `60 pts per ₹200 on Travel EDGE, first ₹${cut ? '50,000' : '2 lakh'} a month.`
+        : `12 pts per ₹200${accelAmt ? `, ${fast} above ₹1.5L` : ''} (₹0.20–₹0.88 a point).`);
+      if (restAmt > 0 && !accelAmt) res.warnings.push(`Spend above ₹1.5L in a month earns ${fast} per ₹200. Assumes this is your first spend this month.`);
+      if (accelAmt && cut) res.warnings.push('The extra 12 per ₹200 stops at 20,000 points a month, or at spend of your credit limit + ₹1.5L if that comes first. After that you earn 12.');
       if (cat === 'insurance') res.warnings.push('Insurance is capped at 6,000 points per payment.');
       if (['fuel', 'rent', 'jewellery', 'education'].includes(cat)) res.warnings.push(`Not confirmed whether ${catObj.label.toLowerCase()} earns points on Magnus.`);
-      res.statusBadges.push({ type: 'danger', label: 'Cut from Jan 2027' });
-      res.warnings.push('From 1 Jan 2027: 5X travel only on the first ₹50k a month, and 35 drops to 24. From Apr 2027 points can\'t be pooled with other Axis cards. From Jul 2027 the fee is ₹15,000 + GST.');
+      if (!cut) res.warnings.push('From 1 Jan 2027: 5X travel only on the first ₹50,000 a month, and spend above ₹1.5L earns 24 per ₹200 instead of 35.');
+      res.warnings.push(byDate('2027-04-01', 'From 1 Apr 2027 points can\'t be pooled with other Axis cards.', 'Points can\'t be pooled with other Axis cards.'));
+      res.warnings.push(byDate('2027-07-01', 'The yearly fee goes up to ₹15,000 + GST from 1 Jul 2027.', 'The yearly fee is ₹15,000 + GST since 1 Jul 2027.'));
       return finalize(res, amt);
     }
 
@@ -1737,6 +1755,7 @@ body[data-search="on"] #answer, body[data-search="on"] .dial { display: none; }
         res.feeLabel = `₹${fmt(hopperFee)} Hopper fee`;
         res.statusBadges.push({ type: 'success', label: 'Hopper 16 pts/₹100' });
         res.reasons.push('16 pts per ₹100 on Hopper flights.');
+        listedUntil(res, 'HSBC', '2026-12-31', '31 Dec 2026');
         return finalize(res, amt);
       }
 
@@ -1751,6 +1770,7 @@ body[data-search="on"] #answer, body[data-search="on"] .dial { display: none; }
         }
         res.reasons.push('24 pts per ₹100 on Hopper hotels. Bonus up to 18,000 pts a month.');
         res.warnings.unshift('Only if Hopper matches the hotel price. People report Hopper costing 10–20% more.');
+        listedUntil(res, 'HSBC', '2026-12-31', '31 Dec 2026');
         res.warnings.push('Hotels paid directly earn only 2 pts per ₹100.');
         return finalize(res, amt);
       }
@@ -1803,7 +1823,7 @@ body[data-search="on"] #answer, body[data-search="on"] .dial { display: none; }
       res.grossValueInr = res.points * ptVal;
       res.route = isPortalTravel ? 'Book on Unbox (5X)' : 'Pay by card';
       res.reasons.push(`${isPortalTravel ? 5 : 2} miles per ₹100.`);
-      res.warnings.push('From 10 Jan 2027 each redemption reportedly costs ₹99 + GST.');
+      res.warnings.push(`${byDate('2027-01-10', 'From', 'Since')} 10 Jan 2027 each redemption reportedly costs ₹99 + GST.`);
       return finalize(res, amt);
     }
 
@@ -1990,11 +2010,11 @@ body[data-search="on"] #answer, body[data-search="on"] .dial { display: none; }
     'No bank promises rewards on vehicles in writing. We read what they exclude, and vehicle dealers are not on the list for the cards ranked here.'
   ];
 
-  const VOUCHER_DATE = '26 Dec 2026';
+  const VOUCHER_DAY = '2026-12-26', VOUCHER_DATE = '26 Dec 2026';
   const VOUCHERS = {
     'amazon': { name: 'Amazon Shopping', hdfc: [5, 10000, 4.13], ishop: 12000, open: { Woohoo: 3, GyFTR: 1.75, Maximize: 1.5 } },
     'flipkart': { name: 'Flipkart', hdfc: [5, 10000, 2.95], ishop: 12000, open: { Woohoo: 3, Maximize: 2.05 } },
-    'myntra': { name: 'Myntra', hdfc: [3.5, 10000], ishop: 10000, open: { GyFTR: 3 }, trap: 'Not for gold, silver or fine jewellery.' },
+    'myntra': { name: 'Myntra', hdfc: [3.5, 10000], dcb: 5, dcbUntil: ['2027-06-30', '30 Jun 2027'], ishop: 10000, open: { GyFTR: 3 }, trap: 'Not for gold, silver or fine jewellery.' },
     'swiggy': { name: 'Swiggy', hdfc: [2.5, 10000], open: { GyFTR: 4 }, trap: 'Bank offers do not work together with it.' },
     'zomato': { name: 'Zomato', hdfc: [2.5, 2000], open: { GyFTR: 4, Woohoo: 2.5, Maximize: 3.5 } },
     'blinkit': { name: 'Blinkit', hdfc: [1, 2000], ishop: 2000, open: { Woohoo: 2.75, GyFTR: 2.5 } },
@@ -2052,12 +2072,15 @@ body[data-search="on"] #answer, body[data-search="on"] .dial { display: none; }
       const [off, max, fee = 0] = v.hdfc;
       const feeOf = f => [round2(f * fee / 100), fee ? `${fee}% SmartBuy fee with GST` : null];
       ids.filter(id => HDFC_POINTS[id]).forEach(id => {
-        const [slab, mult, lo, hi] = HDFC_POINTS[id];
+        const [slab, usual, lo, hi] = HDFC_POINTS[id];
+        const special = id === 'dcb' && v.dcb;
+        const mult = special || usual;
         const points = paid => floorSlab(paid, slab) * 5;
         const instant = f => { const p = points(f * (1 - off / 100)); return [f * off / 100 + p * lo, f * off / 100 + p * hi, ...feeOf(f)]; };
         const extra = f => { const p = points(f) + Math.min(points(f) * (mult - 1), 3000); return [p * lo, p * hi, ...feeOf(f)]; };
         const a = make(id, 'HDFC SmartBuy', max, instant, [`Insta Deals gives ${off}% off now, plus normal points.`], null, 'Insta Deals');
         const b = make(id, 'HDFC SmartBuy', max, extra, [`Accelerated Rewards gives ${mult} times the points, up to 3,000 extra points a month across all vouchers.`], null, 'Accelerated Rewards');
+        if (special) listedUntil(b, 'HDFC', ...v.dcbUntil);
         ways.push(a.netHigh > b.netHigh ? a : b);
       });
       const plain = ids.find(id => HDFC_PLAIN.includes(id));
@@ -2078,8 +2101,8 @@ body[data-search="on"] #answer, body[data-search="on"] .dial { display: none; }
 
   const POP_ID = '2026-12-26';
   const NEWS = [
-    ['Axis Atlas gets cut on 1 Jan 2027', ['Miles to Air India, KrisFlyer and Accor go from 1:2 to 2:1. Other partners go to 1:1.', 'The yearly fee goes up to ₹10,000 + GST from 1 Jul 2027.', 'Axis did not name partners in its notice, and some may have changed already. Check the ratio in Travel EDGE before you move miles.', 'For new spends, HSBC Premier or HDFC DCB pay more.']],
-    ['Axis Magnus gets cut on 1 Jan 2027', ['Spend above ₹1.5 lakh a month earns 24 points per ₹200, down from 35. The extra points stop at 20,000 a month.', 'Travel EDGE pays 5X only on the first ₹50,000 a month.', 'From 1 Jul 2027 the yearly fee is ₹15,000 + GST.']],
+    [`Axis Atlas ${byDate('2027-01-01', 'gets', 'got')} cut on 1 Jan 2027`, ['Miles to Air India, KrisFlyer and Accor go from 1:2 to 2:1. Other partners go to 1:1.', 'The yearly fee goes up to ₹10,000 + GST from 1 Jul 2027.', 'Axis did not name partners in its notice, and some may have changed already. Check the ratio in Travel EDGE before you move miles.', 'For new spends, HSBC Premier or HDFC DCB pay more.']],
+    [`Axis Magnus ${byDate('2027-01-01', 'gets', 'got')} cut on 1 Jan 2027`, ['Spend above ₹1.5 lakh a month earns 24 points per ₹200, down from 35. The extra points stop at 20,000 a month.', 'Travel EDGE pays 5X only on the first ₹50,000 a month.', 'From 1 Jul 2027 the yearly fee is ₹15,000 + GST.']],
     ['Paying a foreign site in rupees costs extra', ['The bank adds a fee: Axis 3.5%, ICICI Emeralde 2% and HDFC 1.75%, all plus GST. HSBC adds nothing.', 'Pick the local currency when the site asks.']],
     ['HSBC Premier has one ₹1 lakh limit', ['Rent, tax, bills, insurance, jewellery, school fees and wallets share it every month. After that they earn nothing.', 'Add-on cards use the same limit. Split a big tax bill across two months.']],
     ['HSBC Live+ now gives 10% on more things', ['Restaurants, food delivery, groceries, shopping and bills earn 10%, up to ₹1,200 a month.', 'Amazon, Flipkart and Myntra earn 1.5%, not 10%.']],
@@ -2122,8 +2145,25 @@ body[data-search="on"] #answer, body[data-search="on"] .dial { display: none; }
   function saveState() {
     try {
       const s = getState();
-      localStorage.setItem(STORAGE_KEY, JSON.stringify({ selectedCardIds: s.selectedCardIds, trackers: s.trackers }));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ selectedCardIds: s.selectedCardIds, trackers: s.trackers, month: today.slice(0, 7) }));
     } catch (_) {}
+  }
+
+  const quarter = m => `${m.slice(0, 4)}-${Math.ceil(Number(m.slice(5, 7)) / 3)}`;
+  function clearOld(month) {
+    if (!month || month === today.slice(0, 7)) return;
+    ['premierBucketUsed', 'livePlusCapUsed', ...(quarter(month) !== quarter(today) ? ['dcbQuarterSpend'] : [])]
+      .forEach(k => { $(`[data-tracker="${k}"]`).value = ''; });
+  }
+
+  function newDay() {
+    const was = today;
+    today = dayInIndia();
+    if (today === was) return;
+    clearOld(was.slice(0, 7));
+    $('#opt-weekend').checked = isWeekend();
+    onStateChange();
+    if (body.dataset.view === 'wallet') drawPockets();
   }
 
   function loadSavedState() {
@@ -2137,6 +2177,8 @@ body[data-search="on"] #answer, body[data-search="on"] .dial { display: none; }
         if (el.type === 'checkbox') el.checked = Boolean(v);
         else el.value = Number(v) ? fmt(Number(v)) : '';
       });
+      clearOld(saved.month);
+      saveState();
     } catch (_) {}
   }
 
@@ -2177,7 +2219,7 @@ body[data-search="on"] #answer, body[data-search="on"] .dial { display: none; }
     setGroup('payment-mode', opts.upi ? 'upi' : 'card');
     setGroup('currency', place.cur || 'inr');
     $('#opt-tata').checked = !!place.tata;
-    $('#opt-weekend').checked = [0, 6].includes(new Date().getDay());
+    $('#opt-weekend').checked = isWeekend();
     $('#fee-input').value = isDealer(place) && !opts.upi ? '1.5' : '';
     $('#opts').open = false;
     if (opts.amount) { $('#amount-input').value = fmt(opts.amount); amountTouched = true; }
@@ -2217,7 +2259,7 @@ body[data-search="on"] #answer, body[data-search="on"] .dial { display: none; }
       <p class="best__num">${range ? '<small>up to</small>' : ''}${fmtSignedInr(r.netHigh)}</p>
       <p class="best__pct">${range ? (r.netValueInr < 0 ? `or a loss of ₹${fmt(-r.netValueInr)}, by how you use the points` : 'or at least ' + fmtSignedInr(r.netValueInr) + ' back') : fmtPct(r.netReturnPct) + ' back'}</p>
       ${r.voucher ? `<p class="best__use">Buy a voucher first</p>
-      <ol class="steps"><li><span>Open <b>${esc(r.voucher.app)}</b> and buy ${/^[AEIOU]/.test(r.voucher.brandName) ? 'an' : 'a'} ${esc(r.voucher.brandName)} voucher for ₹${fmt(r.voucher.face)}.${r.voucher.pick ? ` Choose <b>${r.voucher.pick}</b>.` : ''}</span></li><li><span>${r.card ? `Pay for it with <b>${esc(cardName(r))}</b>.` : 'Pay for it by UPI or any card.'}</span></li><li><span>Use the voucher ${esc(r.voucher.use)}.</span></li>${r.voucher.rest ? `<li><span>Pay the other ₹${fmt(r.voucher.rest)} ${r.voucher.restCard ? `with <b>${esc(r.voucher.restCard.name.replace(/ Credit Card$/, ''))}</b>` : 'by UPI'}.</span></li>` : ''}</ol><p class="checked">Voucher rate checked ${VOUCHER_DATE}. Look at the final price before you pay.</p>`
+      <ol class="steps"><li><span>Open <b>${esc(r.voucher.app)}</b> and buy ${/^[AEIOU]/.test(r.voucher.brandName) ? 'an' : 'a'} ${esc(r.voucher.brandName)} voucher for ₹${fmt(r.voucher.face)}.${r.voucher.pick ? ` Choose <b>${r.voucher.pick}</b>.` : ''}</span></li><li><span>${r.card ? `Pay for it with <b>${esc(cardName(r))}</b>.` : 'Pay for it by UPI or any card.'}</span></li><li><span>Use the voucher ${esc(r.voucher.use)}.</span></li>${r.voucher.rest ? `<li><span>Pay the other ₹${fmt(r.voucher.rest)} ${r.voucher.restCard ? `with <b>${esc(r.voucher.restCard.name.replace(/ Credit Card$/, ''))}</b>` : 'by UPI'}.</span></li>` : ''}</ol><p class="checked">Voucher rate checked ${VOUCHER_DATE}${daysSince(VOUCHER_DAY) > 30 ? `, ${daysSince(VOUCHER_DAY)} days ago, so it may have changed` : ''}. Look at the final price before you pay.</p>`
       : `<p class="best__use">Use ${esc(cardName(r))}</p><p class="best__how">${esc(r.route)}</p>`}
       ${alert ? `<p class="note">${esc(alert)}</p>` : ''}
       <details class="fold"><summary>${r.voucher ? 'Good to know' : 'Why this card?'}${icon('chevron')}</summary>${facts([...(range ? [`${fmtSignedInr(r.netHigh)}: ${r.redeem[1]}.`, `${fmtSignedInr(r.netValueInr)}: ${r.redeem[0]}.`] : []), ...all.filter(x => x !== alert)])}</details></div>`;
@@ -2246,6 +2288,7 @@ body[data-search="on"] #answer, body[data-search="on"] .dial { display: none; }
 
     $$('[data-for]').forEach(el => { el.hidden = el.dataset.for !== place.cat; });
     $$('[data-card-for]').forEach(el => { el.hidden = !mine.includes(el.dataset.cardFor); });
+    $('#day-name').textContent = `Today is ${new Intl.DateTimeFormat('en-IN', { weekday: 'long', timeZone: 'UTC' }).format(new Date(`${today}T00:00:00Z`))}. `;
     $('#f-currency').hidden = tx.paymentMode === 'upi';
     $('#f-tata').hidden = !ids.includes('tataneu');
     $('#pay-name').textContent = place.name;
@@ -2384,7 +2427,7 @@ body[data-search="on"] #answer, body[data-search="on"] .dial { display: none; }
     if (!mine.length) { box.innerHTML = ''; return; }
     const won = new Map(mine.map(id => [id, []]));
     PLACES.filter(p => (p.brand || !p.kind) && !['giftcards', 'wallet', 'shop', 'other'].includes(p.id)).forEach(p => {
-      const d = routeTransaction(mine, { paymentMode: 'card', currency: p.cur || 'inr', category: p.cat, mcc: p.mcc, shop: p.id, where: defaultWhere(p), voucherBrand: 'other', flightType: 'domestic', flightTrip: 'oneway', isWeekend: false, tataBrand: !!p.tata, amount: p.amt || 5000, platformFeePct: isDealer(p) ? 1.5 : 0, direct: body.dataset.way === 'simple' }, trackers);
+      const d = routeTransaction(mine, { paymentMode: 'card', currency: p.cur || 'inr', category: p.cat, mcc: p.mcc, shop: p.id, where: defaultWhere(p), voucherBrand: 'other', flightType: 'domestic', flightTrip: 'oneway', isWeekend: isWeekend(), tataBrand: !!p.tata, amount: p.amt || 5000, platformFeePct: isDealer(p) ? 1.5 : 0, direct: body.dataset.way === 'simple' }, trackers);
       if (!d.fallbackToBank) won.get(surest(d).cardId).push(p);
     });
     const rows = [...won].sort((a, b) => b[1].length - a[1].length);
@@ -2439,6 +2482,8 @@ body[data-search="on"] #answer, body[data-search="on"] .dial { display: none; }
   });
 
   window.addEventListener('popstate', e => show((e.state || { view: 'home' }).view, false));
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) newDay(); });
+  setInterval(newDay, 60000);
   wide.addEventListener('change', () => centerDial(false));
 
   $('#search').addEventListener('focus', () => setSearch(true));
