@@ -2050,7 +2050,7 @@ body:not([data-view="home"]) .hint, body[data-search="on"] .hint { display: none
     kiwi: '5511 5521 5531 5532 5533 7531 7535 7538 7523 7512 5451 4784', scapia: '7538 7372 7399',
     bob_eterna: '8062 8011 5411 5499 5331 7230 5814 4112 4131 4784', sbi_cashback: '5942 5943 5947 4112 4784', phonepe_sbi: '5947 4784'
   };
-  const VEHICLE_UNKNOWN = ['premier', 'travelone', 'liveplus', 'hsbc_rupay', 'kotak_airplus'];
+  const VEHICLE_UNKNOWN = ['liveplus', 'hsbc_rupay', 'kotak_airplus'];
   function shopRule(cardId, tx) {
     if (tx.mcc && MCC_ZERO[cardId]?.includes(tx.mcc)) return 'zero';
     if (tx.category === 'vehicle' && (VEHICLE_UNKNOWN.includes(cardId) || (cardId === 'kiwi' && tx.mcc === '5571'))) return 'unknown';
