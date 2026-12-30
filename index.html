@@ -100,6 +100,13 @@
 [data-card="phonepe_sbi"]   { --c1: #1D0F33; --c2: #4E2A86; --cfg: #F3EDFB; }
 [data-card="bob_eterna"]    { --c1: #1F1A17; --c2: #5E4A3C; --cfg: #F7F1EC; }
 [data-card="amex_mrcc"]     { --c1: #0B3A4A; --c2: #1F7891; --cfg: #E9F5F8; }
+[data-card="eternal_sbi"]   { --c1: #5E0F1C; --c2: #B3202F; --cfg: #FFF0F1; }
+[data-card="phonepe_ultimo"] { --c1: #24104A; --c2: #5B2DA0; --cfg: #F3EDFC; }
+[data-card="axis_cashback"] { --c1: #3E0F28; --c2: #8E2A57; --cfg: #FCEFF5; }
+[data-card="axis_ace"]      { --c1: #13202B; --c2: #35586F; --cfg: #EDF4F8; }
+[data-card="kotak_cashback"] { --c1: #101B3D; --c2: #A3232E; --cfg: #F3F1F6; }
+[data-card="cashin"]        { --c1: #3A1712; --c2: #8C3A24; --cfg: #FCF1ED; }
+[data-card="cashin_plus"]   { --c1: #1A1210; --c2: #5E2C20; --cfg: #F9EFEB; }
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
@@ -456,9 +463,9 @@ body:not([data-view="home"]) .hint, body[data-search="on"] .hint { display: none
   </div>
 </header>
 <dialog class="pop" id="pop" aria-labelledby="pop-title"><h2 id="pop-title" tabindex="-1" autofocus>New in CardFlow</h2>
-  <ul><li><svg aria-hidden="true"><use href="#i-gift"/></svg><span><b>Voucher or card?</b>See when buying a voucher first gets you more, and from which app.</span></li>
-  <li><svg aria-hidden="true"><use href="#i-search"/></svg><span><b>Search by MCC code</b>Type 5511, or just "car".</span></li>
-  <li><svg aria-hidden="true"><use href="#i-car"/></svg><span><b>Cars and scooters</b>See what is left after the dealer's card fee.</span></li></ul>
+  <ul><li><svg aria-hidden="true"><use href="#i-sparkles"/></svg><span><b>7 more cards</b>Eternal SBI, PhonePe Ultimo, Axis Cashback, Axis ACE, Kotak Cashback+ and two from IndusInd.</span></li>
+  <li><svg aria-hidden="true"><use href="#i-shield"/></svg><span><b>HSBC rates corrected</b>HSBC RuPay stops at ₹400 a month. Live+ pays nothing at hospitals.</span></li>
+  <li><svg aria-hidden="true"><use href="#i-landmark"/></svg><span><b>January changes</b>BOBCARD and Kotak add a ₹99 fee to use points.</span></li></ul>
   <button class="btn" type="button" id="pop-ok">Got it</button></dialog>
 
 <main class="page" id="main">
@@ -613,6 +620,7 @@ body:not([data-view="home"]) .hint, body[data-search="on"] .hint { display: none
   ];
 
   const AXIS_FEES = { rent: [1, 0], utilities: [1, 24999], wallet: [1, 9999], fuel: [1, 49999] };
+  const INDUS_FEES = { rent: [1, 0], utilities: [1, 25000], wallet: [1, 20000], fuel: [1, 50000] };
   const listed = (shops, rate) => Object.fromEntries(shops.map(w => [w, cat => ['amazon', 'flipkart'].includes(w) && !['everyday', 'shopping', 'grocery'].includes(cat) ? undefined : rate]));
   const dayInIndia = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
   let today = dayInIndia();
@@ -629,8 +637,8 @@ body:not([data-view="home"]) .hint, body[data-search="on"] .hint { display: none
     sbi_cashback: {
       name: 'SBI Cashback', bank: 'SBI Card', mark: 'Cashback', meta: 'Cashback', tagline: '5% online · 1% in shops · up to ₹2,000 each a cycle',
       base: { pct: 1, cap: 2000 }, online: { pct: 5, cap: 2000 },
-      zero: ['utilities', 'insurance', 'fuel', 'rent', 'wallet', 'education', 'jewellery', 'tax'], unknown: ['vouchers', 'bus'],
-      fees: { wallet: [1, 1000], fuel: [1, 50000] }
+      zero: ['utilities', 'insurance', 'fuel', 'rent', 'wallet', 'education', 'jewellery', 'tax', 'vouchers'],
+      fx: 3.5, fxWarn: 'The 3.5% fee comes from a card guide, not SBI. Not confirmed whether foreign spend earns, so it is shown as 0.', fees: { wallet: [1, 1000], fuel: [1, 50000] }
     },
     amazon_icici: {
       name: 'Amazon Pay ICICI', bank: 'ICICI Bank', mark: 'Amazon Pay', meta: 'Cashback · free card', tagline: '5% on Amazon with Prime, 3% without · 1% elsewhere',
@@ -653,20 +661,23 @@ body:not([data-view="home"]) .hint, body[data-search="on"] .hint { display: none
     swiggy_ornge: {
       name: 'Swiggy HDFC Ornge', bank: 'HDFC Bank', mark: 'Ornge', meta: 'Cashback', tagline: '5% on Swiggy and listed sites, up to ₹1,500 a cycle',
       base: { pct: 1, cap: 1000, min: 100 },
-      at: listed(['swiggy', 'amazon', 'flipkart', 'uber', 'cleartrip', 'travelsite'], { pct: 5, cap: 1500, min: 249 }),
-      zero: ['fuel', 'rent', 'wallet', 'vouchers', 'jewellery', 'tax', 'education']
+      at: listed(['swiggy', 'amazon', 'flipkart', 'uber', 'movies', 'cleartrip', 'travelsite'], { pct: 5, cap: 1500, min: 249 }),
+      zero: ['fuel', 'rent', 'wallet', 'vouchers', 'jewellery', 'tax', 'education'],
+      dcc: 1.75, fxWarn: 'Not confirmed whether this earns, so it is shown as 0.'
     },
     swiggy_blck: {
       name: 'Swiggy HDFC BLCK', bank: 'HDFC Bank', mark: 'BLCK', meta: 'Cashback', tagline: '10% on Swiggy · 5% on listed sites · up to ₹1,500 each',
       base: { pct: 1, cap: 1000, min: 100 },
-      at: { swiggy: { pct: 10, cap: 1500, min: 249 }, ...listed(['amazon', 'flipkart', 'uber', 'cleartrip', 'travelsite'], { pct: 5, cap: 1500, min: 100 }) },
-      zero: ['fuel', 'rent', 'wallet', 'vouchers', 'jewellery', 'tax', 'education']
+      at: { swiggy: { pct: 10, cap: 1500, min: 249 }, ...listed(['amazon', 'flipkart', 'uber', 'movies', 'cleartrip', 'travelsite'], { pct: 5, cap: 1500, min: 100 }) },
+      zero: ['fuel', 'rent', 'wallet', 'vouchers', 'jewellery', 'tax', 'education'],
+      dcc: 1.75, fxWarn: 'Not confirmed whether this earns, so it is shown as 0.'
     },
     millennia: {
       name: 'HDFC Millennia', bank: 'HDFC Bank', mark: 'Millennia', meta: 'CashPoints', tagline: '5% on Amazon, Flipkart, Myntra, Swiggy, Zomato, Uber · 1% elsewhere',
       unit: 'pts', base: { pct: 1, cap: 1000 },
-      at: listed(['amazon', 'flipkart', 'myntra', 'swiggy', 'zomato', 'uber'], { pct: 5, cap: 1000 }),
+      at: listed(['amazon', 'flipkart', 'myntra', 'swiggy', 'zomato', 'uber', 'movies'], { pct: 5, cap: 1000 }),
       zero: ['rent', 'tax', 'wallet', 'fuel'], unknown: ['vouchers'],
+      dcc: 1.75, fxWarn: 'Not confirmed whether this earns, so it is shown as 0.',
       fees: { rent: [1, 0, 3000], utilities: [1, 50000, 3000], fuel: [1, 15000, 3000] },
       warn: 'CashPoints are worth ₹1 on your statement (₹50 fee each time) but only ₹0.30 on SmartBuy.'
     },
@@ -685,7 +696,7 @@ body:not([data-view="home"]) .hint, body[data-search="on"] .hint { display: none
       name: 'IDFC FIRST Wealth', bank: 'IDFC FIRST', mark: 'Wealth', meta: 'Points · free card', tagline: '0% forex · 1.25% on dining and travel · about 0.4% elsewhere',
       unit: 'pts', val: 0.25, slab: 200, base: { pct: 1.5 },
       cat: { dining: { pct: 5 }, food_delivery: { pct: 5 }, flights: { pct: 5 }, hotels: { pct: 5 }, insurance: { pct: 0.5 }, utilities: { pct: 0.5 } },
-      zero: ['fuel'], unknown: ['rent', 'wallet'],
+      codes: { 4112: { pct: 0.5 } }, zero: ['fuel'], fees: { rent: [1, 0, Infinity, 249] },
       fx: 0, fxWarn: 'No points on foreign spend since 26 Oct 2026, but no forex fee either.'
     },
     times_black: {
@@ -708,15 +719,16 @@ body:not([data-view="home"]) .hint, body[data-search="on"] .hint { display: none
       name: 'PhonePe SBI SELECT BLACK', bank: 'SBI Card', mark: 'PhonePe', meta: 'Reward points', tagline: '10% in the PhonePe app · 5% online · 1% in shops, all capped',
       unit: 'pts', base: { pct: 1, cap: 2000 }, online: { pct: 5, cap: 1000 },
       at: { phonepe: cat => ['utilities', 'insurance', 'flights', 'hotels', 'bus'].includes(cat) ? { pct: 10, cap: cat === 'insurance' ? 500 : 1500 } : null },
-      zero: ['utilities', 'insurance', 'jewellery', 'fuel', 'rent', 'wallet', 'tax', 'vouchers', 'education']
+      zero: ['utilities', 'insurance', 'jewellery', 'fuel', 'rent', 'wallet', 'tax', 'vouchers', 'education'],
+      fees: { fuel: [1, 50000] }
     },
     bob_eterna: {
       name: 'BOBCARD Eterna', bank: 'BOBCARD', mark: 'Eterna', meta: 'Reward points', tagline: '3.75% on dining, travel, online and abroad · 0.75% elsewhere',
       unit: 'pts', val: 0.25, slab: 100, base: { pct: 3 }, online: { pct: 15, cap: 5000, over: 3 },
       cat: { dining: { pct: 15, cap: 5000, over: 3 }, flights: { pct: 15, cap: 5000, over: 3, warn: 'A comparison site says airlines booked direct earn only 3 points. Travel agents earn 15.' }, hotels: { pct: 15, cap: 5000, over: 3, warn: 'A comparison site says hotels booked direct earn only 3 points. Travel agents earn 15.' } },
       zero: ['fuel', 'rent', 'wallet', 'tax', 'education', 'insurance', 'grocery', 'bus'], unknown: ['utilities', 'vouchers', 'jewellery'],
-      fx: 2, fxRate: { pct: 15, cap: 5000, over: 3 }, dcc: 2, dccRate: { pct: 3 },
-      warn: () => `${byDate('2027-01-05', 'From', 'Since')} 5 Jan 2027 cashing in points reportedly costs ₹99 + GST and needs 2,000 points.`
+      fx: 2, fxRate: { pct: 15, cap: 5000, over: 3 }, get dcc() { return byDate('2027-01-05', 0, 2); }, dccRate: { pct: 3 },
+      warn: () => `${byDate('2027-01-05', 'From', 'Since')} 5 Jan 2027 turning points into cashback costs ₹99 + GST each time and needs 2,000 points.`
     },
     amex_mrcc: {
       name: 'Amex Membership Rewards', bank: 'American Express', mark: 'Rewards', meta: 'MR points', tagline: '1 pt per ₹50 · best value on Taj vouchers · closed to new applicants',
@@ -724,12 +736,76 @@ body:not([data-view="home"]) .hint, body[data-search="on"] .hint { display: none
       zero: ['fuel', 'insurance', 'utilities'], unknown: ['vouchers', 'rent', 'tax', 'education', 'wallet', 'jewellery'],
       hiHint: 'on Taj vouchers', redeem: ['Swap 24,000 points for other vouchers (about ₹0.33 each)', 'Swap 24,000 points for ₹14,000 of Taj vouchers (₹0.58 each)'],
       warn: 'The monthly bonus of up to 2,000 points is not counted.'
+    },
+    eternal_sbi: {
+      name: 'Eternal SBI', bank: 'SBI Card', mark: 'Eternal', meta: 'Cashback', tagline: '10% on Zomato and District · 5% on Blinkit and Uber · 1% elsewhere',
+      slab: 100, base: { pct: 1, cap: 500, min: 100 },
+      at: {
+        zomato: { pct: 10, cap: 2000, warn: 'Taken off your bill at checkout. Zomato, District and Blinkit share the ₹2,000 limit.' },
+        blinkit: { pct: 5, cap: 2000, warn: 'Beauty and electronics on Blinkit get 10%. Baby food and tobacco get nothing. Zomato, District and Blinkit share the ₹2,000 limit.' },
+        uber: { pct: 5, cap: 1000, min: 100 },
+        travelsite: cat => ['flights', 'hotels'].includes(cat) ? { pct: 5, cap: 1000, min: 100, warn: 'Only on ixigo: 4% off with code IXIGOSBI, then 1% back. EaseMyTrip and Yatra earn 1%.' } : undefined
+      },
+      zero: ['fuel', 'rent', 'insurance', 'jewellery', 'education', 'utilities', 'tax', 'wallet', 'vouchers'],
+      fx: 3.5, fxWarn: 'Not confirmed whether foreign spend earns, so it is shown as 0.', fees: { fuel: [1, 50000] },
+      warn: 'Also pays 10% on District, and 5% on Apollo 24|7 and Urban Company.'
+    },
+    phonepe_ultimo: {
+      name: 'PhonePe HDFC Ultimo', bank: 'HDFC Bank', mark: 'Ultimo', meta: 'Reward points', tagline: '10% in the PhonePe app · 5% on listed sites · 1% by UPI scan',
+      unit: 'pts', base: { pct: 0, warn: 'HDFC lists no points for an ordinary card payment. Scan the shop\'s QR and pay by UPI to earn 1%.' },
+      at: {
+        phonepe: cat => ['utilities', 'flights', 'hotels', 'bus'].includes(cat) ? { pct: 10, cap: 1000 } : undefined,
+        ...Object.fromEntries(['amazon', 'flipkart', 'myntra'].map(w => [w, cat => ['everyday', 'shopping'].includes(cat) ? { pct: 5, cap: 500 } : undefined])),
+        swiggy: cat => ['dining', 'food_delivery'].includes(cat) ? { pct: 5, cap: 500 } : undefined, zomato: { pct: 5, cap: 500 }, uber: { pct: 5, cap: 500 }
+      },
+      upi: { pct: 1, cap: 500, warn: 'Only when you scan a QR code. Any UPI app works.' },
+      zero: ['fuel', 'wallet', 'vouchers', 'tax', 'rent', 'education', 'insurance', 'jewellery'],
+      fx: 3.5, dcc: 1.75, fees: { rent: [1, 0, 4999], utilities: [1, 50000, 4999], wallet: [1, 10000, 4999], fuel: [1, 15000, 4999] },
+      warn: 'Points are worth ₹1 on your statement, but only ₹0.30 on SmartBuy.'
+    },
+    axis_cashback: {
+      name: 'Axis Bank Cashback', bank: 'Axis Bank', mark: 'Cashback', meta: 'Cashback', tagline: '2% to 7% online, more as you spend more · 0.75% in shops and on travel',
+      base: { pct: 0.75 },
+      online: { cap: 4000, tiers: [[0, 5000, 2], [5000, 40000, 5], [40000, 70714.3, 7]], warn: 'Each month the first ₹5,000 online earns 2%, the next ₹35,000 earns 5%, and after that 7%. This counts it as your first online payment of the month.' },
+      at: { uber: { unknown: true } }, unsure: ['4111', '4121'],
+      cat: { flights: { pct: 0.75 }, hotels: { pct: 0.75 }, utilities: { pct: 0.5, cap: 100, warn: 'Phone bills paid online count as online spend and can earn 2% to 7%.' } },
+      codes: { 4112: { pct: 0.75 }, 4814: { pct: 0.75, warn: 'Phone bills paid online count as online spend and can earn 2% to 7%.' } },
+      zero: ['insurance', 'education', 'jewellery', 'tax', 'wallet', 'rent', 'fuel'], unknown: ['vouchers', 'bus'],
+      fx: 3.5, dcc: 3.5, fxWarn: 'Not confirmed whether foreign spend earns, so it is shown as 0.', fees: AXIS_FEES
+    },
+    axis_ace: {
+      name: 'Axis Bank ACE', bank: 'Axis Bank', mark: 'ACE', meta: 'Cashback', tagline: '5% on bills in Google Pay · 4% on Swiggy, Zomato and Ola · 1.5% elsewhere',
+      base: { pct: 1.5 },
+      at: { gpay: { pct: 5, cap: 500, warn: 'Works only in Google Pay on Android. Bills, Swiggy, Zomato and Ola share the ₹500 limit.' }, swiggy: { pct: 4, cap: 500 }, zomato: { pct: 4, cap: 500 } },
+      zero: ['utilities', 'fuel', 'rent', 'wallet', 'jewellery', 'insurance', 'education', 'tax'],
+      fx: 3.5, dcc: 3.5, fxWarn: 'Not confirmed whether foreign spend earns, so it is shown as 0.', fees: AXIS_FEES
+    },
+    kotak_cashback: {
+      name: 'Kotak Cashback+', bank: 'Kotak Bank', mark: 'Cashback+', meta: 'Cashback', tagline: '5% on online food, groceries and movies · 3% on fuel · 0.5% elsewhere and by UPI',
+      base: { pct: 0.5 },
+      at: { ...Object.fromEntries(['online', 'swiggy', 'blinkit'].map(w => [w, cat => ['food_delivery', 'grocery'].includes(cat) ? { pct: 5, cap: 750 } : undefined])), zomato: { pct: 5, cap: 750 }, movies: { pct: 5, cap: 750 } },
+      cat: { fuel: { pct: 3, cap: 750 } }, codes: { 5542: { pct: 0.5 } }, upi: { pct: 0.5, warn: 'Only on the RuPay version of this card.' },
+      zero: ['rent', 'utilities', 'insurance', 'education', 'tax', 'wallet'], unknown: ['vouchers'],
+      fx: 3.5, dcc: 3.5, fxWarn: 'Not confirmed whether foreign spend earns, so it is shown as 0.', fees: { rent: [1, 0], utilities: [1, 35000], wallet: [1, 10000], fuel: [1, 25000] },
+      warn: () => `The 5% and 3% rates share one ₹750 limit. ${byDate('2027-01-10', 'From', 'Since')} 10 Jan 2027 each cash-out costs ₹99 + GST. You need 500 points.`
+    },
+    cashin: {
+      name: 'IndusInd Cashin', bank: 'IndusInd Bank', mark: 'Cashin', meta: 'Cashback', tagline: '5% online · 2% by UPI · 1% in shops · up to ₹500 a cycle in all',
+      base: { pct: 1, cap: 500 }, online: { pct: 5, cap: 500 }, upi: { pct: 2, cap: 500, warn: 'Only when you scan a shop\'s QR code.' },
+      zero: ['utilities', 'rent', 'fuel', 'insurance', 'education', 'tax', 'wallet'], unknown: ['vouchers'],
+      fx: 3.5, fxWarn: 'The 3.5% fee comes from a card guide. Not confirmed whether foreign spend earns, so it is shown as 0.', fees: INDUS_FEES
+    },
+    cashin_plus: {
+      name: 'IndusInd Cashin Plus', bank: 'IndusInd Bank', mark: 'Cashin Plus', meta: 'Cashback', tagline: '5% online · 2% by UPI · 1% in shops · 0% forex · up to ₹1,000 a cycle in all',
+      base: { pct: 1, cap: 1000 }, online: { pct: 5, cap: 1000 }, upi: { pct: 2, cap: 1000, warn: 'Only when you scan a shop\'s QR code.' },
+      zero: ['utilities', 'rent', 'fuel', 'insurance', 'education', 'tax', 'wallet'], unknown: ['vouchers'],
+      fx: 0, fxWarn: 'No forex fee. Not confirmed whether foreign spend earns, so it is shown as 0.', fees: INDUS_FEES
     }
   };
-  Object.entries(RATE_CARDS).forEach(([id, c]) => CARD_CATALOG.push({ id, name: c.name, shortName: c.name, bank: c.bank, network: '', type: 'core', supportsUpi: false }));
+  Object.entries(RATE_CARDS).forEach(([id, c]) => CARD_CATALOG.push({ id, name: c.name, shortName: c.name, bank: c.bank, network: '', type: 'core', supportsUpi: !!c.upi }));
 
   const WHERE = {
-    everyday: [['shop', 'In a shop'], ['online', 'Online'], ['amazon', 'Amazon'], ['flipkart', 'Flipkart'], ['uber', 'Uber / BookMyShow'], ['phonepe', 'PhonePe app']],
+    everyday: [['shop', 'In a shop'], ['online', 'Online'], ['amazon', 'Amazon'], ['flipkart', 'Flipkart'], ['uber', 'Uber'], ['movies', 'BookMyShow'], ['phonepe', 'PhonePe app']],
     shopping: [['shop', 'In a shop'], ['online', 'Online'], ['amazon', 'Amazon'], ['flipkart', 'Flipkart'], ['myntra', 'Myntra']],
     dining: [['shop', 'At the restaurant'], ['swiggy', 'Swiggy Dineout']],
     food_delivery: [['swiggy', 'Swiggy'], ['zomato', 'Zomato'], ['online', 'Other app']],
@@ -737,7 +813,7 @@ body:not([data-view="home"]) .hint, body[data-search="on"] .hint { display: none
     flights: [['online', 'Airline or other site'], ['cleartrip', 'Cleartrip'], ['travelsite', 'EaseMyTrip / Yatra / Ixigo'], ['amazon', 'Amazon'], ['phonepe', 'PhonePe app'], ['scapia', 'Scapia app']],
     hotels: [['online', 'Hotel or other site'], ['cleartrip', 'Cleartrip'], ['travelsite', 'EaseMyTrip / Yatra / Ixigo'], ['amazon', 'Amazon'], ['phonepe', 'PhonePe app'], ['scapia', 'Scapia app']],
     bus: [['online', 'Bus site'], ['travelsite', 'EaseMyTrip / Yatra / Ixigo'], ['amazon', 'Amazon'], ['phonepe', 'PhonePe app']],
-    utilities: [['online', 'Biller\'s site'], ['amazon', 'Amazon'], ['phonepe', 'PhonePe app'], ['airtel', 'Airtel bill in Airtel Thanks'], ['airtelother', 'Other bill in Airtel Thanks']],
+    utilities: [['online', 'Biller\'s site'], ['amazon', 'Amazon'], ['phonepe', 'PhonePe app'], ['gpay', 'Google Pay app'], ['airtel', 'Airtel bill in Airtel Thanks'], ['airtelother', 'Other bill in Airtel Thanks']],
     insurance: [['online', 'Insurer\'s site'], ['phonepe', 'PhonePe app']]
   };
 
@@ -851,7 +927,7 @@ body:not([data-view="home"]) .hint, body[data-search="on"] .hint { display: none
     const special = abroad ? null : pick(where);
     const fxPct = isForeign ? c.fx : c.dcc;
     const isZero = c.zero.includes(cat) && !special;
-    const notKnown = (c.unknown || []).includes(cat) ? `Not confirmed what ${label} earns on ${card.shortName}, so it is not ranked.`
+    const notKnown = (c.unknown || []).includes(cat) || (!abroad && (special?.unknown || c.unsure?.includes(tx.mcc))) ? `Not confirmed what ${label} earns on ${card.shortName}, so it is not ranked.`
       : abroad && fxPct == null ? `Not confirmed what ${isForeign ? 'foreign spend' : 'rupee billing abroad'} costs on ${card.shortName}, so it is not ranked.` : null;
     if (notKnown) {
       res.unknown = res.excluded = res.avoid = true;
@@ -864,7 +940,7 @@ body:not([data-view="home"]) .hint, body[data-search="on"] .hint { display: none
     const fees = [];
     const fee = c.fees?.[cat];
     if (fee && amt > fee[1]) {
-      res.feeInr += Math.min(fee[2] || Infinity, amt * fee[0] / 100) * 1.18;
+      res.feeInr += Math.min(fee[2] || Infinity, Math.max(fee[3] || 0, amt * fee[0] / 100)) * 1.18;
       fees.push(`${fee[0]}% + GST ${card.bank} fee on ${label.toLowerCase()}`);
     }
     if (abroad && fxPct > 0) {
@@ -881,16 +957,17 @@ body:not([data-view="home"]) .hint, body[data-search="on"] .hint { display: none
     }
 
     let rate = abroad ? (isForeign ? c.fxRate : c.dccRate) || { pct: 0 }
-      : special || c.cat?.[cat] || (where !== 'shop' && c.online) || c.base;
+      : special || c.codes?.[tx.mcc] || c.cat?.[cat] || (where !== 'shop' && c.online) || c.base;
     if (special && amt < (rate.min || 0)) {
       res.warnings.push(`Needs at least ₹${rate.min} for ${rate.pct}%.`);
       rate = c.base;
     }
-    const pct = (isHigh && rate.hi) || rate.pct;
+    const tierEarn = paid => rate.tiers.reduce((sum, [from, to, p]) => sum + Math.max(0, Math.min(paid, to) - from) * p / 100, 0);
+    const pct = rate.tiers ? round2(tierEarn(amt) / amt * 100) : (isHigh && rate.hi) || rate.pct;
     const slabbed = c.slab ? floorSlab(amt, c.slab) * c.slab : amt;
     const counted = amt < (rate.min || 0) ? 0 : slabbed;
-    const limit = rate.cap ? rate.cap / pct * 100 : Infinity;
-    res.points = round2((Math.min(counted, limit) * pct + Math.max(0, counted - limit) * (rate.over || 0)) / 100);
+    const limit = rate.tiers ? rate.tiers.at(-1)[1] : rate.cap ? rate.cap / pct * 100 : Infinity;
+    res.points = rate.tiers ? round2(tierEarn(amt)) : round2((Math.min(counted, limit) * pct + Math.max(0, counted - limit) * (rate.over || 0)) / 100);
     res.grossValueInr = res.points * val;
 
     const worth = fmtPct(round2(pct * val));
@@ -909,7 +986,7 @@ body:not([data-view="home"]) .hint, body[data-search="on"] .hint { display: none
     if (rate.warn) res.warnings.push(rate.warn);
     if (abroad && c.fxWarn) res.warnings.push(c.fxWarn);
     if (!abroad && !special) {
-      const better = (WHERE[cat] || []).filter(([w]) => w !== where && pick(w)).map(([w, l]) => `${fmtPct(round2((pick(w).hi || pick(w).pct) * val))} on ${l}`);
+      const better = (WHERE[cat] || []).filter(([w]) => w !== where && pick(w) && !pick(w).unknown).map(([w, l]) => `${fmtPct(round2((pick(w).hi || pick(w).pct) * val))} on ${l}`);
       if (better.length) res.warnings.push(`Pays more elsewhere: ${better.join(', ')}.`);
     }
     if (cat === 'education') res.warnings.push('Paying through CRED or other apps can add 1% and earn nothing. Pay the school directly.');
@@ -921,30 +998,45 @@ body:not([data-view="home"]) .hint, body[data-search="on"] .hint { display: none
     const amt = Math.max(1, Number(tx.amount) || 0);
     const cat = tx.category;
     const isTransfer = tx.valuation === 'transfer';
+    const label = (CATEGORIES.find(x => x.id === cat) || CATEGORIES[0]).label;
+    const c = RATE_CARDS[card.id];
+
+    if (c?.upi) {
+      const { pct, cap = Infinity, warn } = c.upi;
+      res.pointsUnit = c.unit || '₹ CB';
+      res.pointValueInr = 1;
+      if (c.zero.includes(cat) || c.unknown?.includes(cat)) {
+        res.excluded = res.avoid = true;
+        res.unknown = !c.zero.includes(cat);
+        res.route = res.unknown ? 'Check with the bank' : 'Scan & pay by UPI';
+        res.warnings.push(res.unknown ? `Not confirmed what ${label} earns on ${card.shortName}, so it is not ranked.` : `${label} earns nothing on ${card.shortName}.`);
+        return finalize(res, amt);
+      }
+      res.points = res.grossValueInr = round2(Math.min(cap, amt * pct / 100));
+      res.route = `Scan & pay by UPI (${fmtPct(pct)})`;
+      res.reasons.push(`${fmtPct(pct)} back on UPI shop payments${c.upi.cap ? `, up to ₹${fmt(cap)} a month` : ''}.`);
+      if (amt * pct / 100 > cap) { res.capHit = true; res.warnings.push(`UPI cashback stops at ₹${fmt(cap)} a month (₹${fmt(cap / pct * 100)} of spend).`); }
+      res.warnings.push(warn, ...(c.warn ? [typeof c.warn === 'function' ? c.warn() : c.warn] : []));
+      return finalize(res, amt);
+    }
 
     if (card.id === 'hsbc_rupay') {
       res.pointsUnit = '₹ CB';
       res.pointValueInr = 1;
-      const bonusCat = ['dining', 'food_delivery', 'grocery'].includes(cat);
-      if (bonusCat) {
-        const eligible = Math.min(amt, 4000);
-        const rest = Math.max(0, amt - eligible);
-        const cb = round2(eligible * 0.10 + rest * 0.01);
-        res.points = cb;
-        res.grossValueInr = cb;
-        res.route = 'Scan & pay by UPI (10%)';
-        res.statusBadges.push({ type: 'success', label: 'UPI 10% (up to ₹400/mo)' });
-        res.reasons.push('10% cashback on UPI dining, food delivery & grocery up to ₹400/month (₹4,000 spend), then 1%.');
-        if (amt > 4000) {
-          res.capHit = true;
-          res.warnings.push('HSBC RuPay 10% cap is ₹400/month (₹4,000 spend); the remainder earns 1%.');
-        }
-      } else {
-        const cb = round2(amt * 0.01);
-        res.points = cb;
-        res.grossValueInr = cb;
-        res.route = 'Scan & pay by UPI (1%)';
-        res.reasons.push('1% back on UPI shop payments.');
+      if (['rent', 'tax', 'insurance', 'education', 'jewellery', 'wallet', 'fuel'].includes(cat)) {
+        res.excluded = res.avoid = true;
+        res.route = 'Scan & pay by UPI';
+        res.warnings.push(`${label} earns nothing on ${card.shortName}.`);
+        return finalize(res, amt);
+      }
+      const pct = ['dining', 'food_delivery', 'grocery'].includes(cat) ? 10 : 1;
+      res.points = res.grossValueInr = round2(Math.min(400, amt * pct / 100));
+      res.route = `Scan & pay by UPI (${pct}%)`;
+      res.statusBadges.push({ type: 'success', label: `UPI ${pct}% (up to ₹400/mo)` });
+      res.reasons.push(`${pct === 10 ? '10% back on UPI dining, food delivery and groceries' : '1% back on UPI shop payments'}. All cashback on this card stops at ₹400 a month.`);
+      if (amt * pct / 100 > 400) {
+        res.capHit = true;
+        res.warnings.push(`You reach the ₹400 monthly limit at ₹${fmt(40000 / pct)} of spend. After that this card earns nothing.`);
       }
       return finalize(res, amt);
     }
@@ -1091,7 +1183,7 @@ body:not([data-view="home"]) .hint, body[data-search="on"] .hint { display: none
     };
 
     const rule = tx.currency === 'foreign' ? null : shopRule(cardId, tx);
-    if (rule && (tx.paymentMode === 'upi') === (card.type === 'upi')) {
+    if (rule && (tx.paymentMode === 'upi' ? card.supportsUpi : card.type !== 'upi')) {
       res.excluded = res.avoid = true;
       res.unknown = rule === 'unknown';
       res.route = 'Check with the bank';
@@ -1506,7 +1598,8 @@ body:not([data-view="home"]) .hint, body[data-search="on"] .hint { display: none
 
       const tenPctCats = ['dining', 'food_delivery', 'grocery', 'utilities', 'shopping'];
       const bigStore = cat === 'shopping' && ['amazon', 'flipkart', 'myntra'].includes(tx.where);
-      if (!isForeign && !isDcc && !bigStore && tenPctCats.includes(cat)) {
+      const tenPct = LIVE_TEN.includes(tx.mcc) ? tx.where === 'shop' : tenPctCats.includes(cat) && !LIVE_BASE.includes(tx.mcc);
+      if (!isForeign && !isDcc && !bigStore && tenPct) {
         const used = Math.max(0, Math.min(12000, trackers.livePlusCapUsed || 0));
         const left = Math.max(0, 12000 - used);
         const tenEligible = Math.min(amt, left);
@@ -1542,6 +1635,7 @@ body:not([data-view="home"]) .hint, body[data-search="on"] .hint { display: none
       res.grossValueInr = cb;
       res.route = 'Pay by card (1.5% back)';
       res.reasons.push(bigStore ? 'Amazon, Flipkart and Myntra earn 1.5% on Live+, not 10%.' : '1.5% back on everything else.');
+      if (tx.mcc === '5999' && tx.where === 'shop' && !isForeign && !isDcc) res.warnings.push('If the shop\'s code really is 5999, Live+ pays 10%. Check with a small payment first.');
       return finalize(res, amt);
     }
 
@@ -1879,7 +1973,7 @@ body:not([data-view="home"]) .hint, body[data-search="on"] .hint { display: none
       res.grossValueInr = res.points * ptVal;
       res.route = isPortalTravel ? 'Book on Unbox (5X)' : 'Pay by card';
       res.reasons.push(`${isPortalTravel ? 5 : 2} miles per ₹100.`);
-      res.warnings.push(`${byDate('2027-01-10', 'From', 'Since')} 10 Jan 2027 each redemption reportedly costs ₹99 + GST.`);
+      res.warnings.push(`${byDate('2027-01-10', 'From', 'Since')} 10 Jan 2027 each redemption costs ₹99 + GST.`);
       return finalize(res, amt);
     }
 
@@ -1947,7 +2041,7 @@ body:not([data-view="home"]) .hint, body[data-search="on"] .hint { display: none
     dcb: '3.3% on most things, more on SmartBuy', premier: '3 points per ₹100, even on rent and tax', epm: '3% on most things, more on iShop',
     liveplus: '10% on food, groceries, shopping and bills', atlas: '2% on most things, 5% on travel', magnus: '12 points per ₹200',
     infinia: '3.3% on most things, more on SmartBuy', tataneu: '1.5% on most things, 5% on Tata brands', regalia: '5 points per ₹200, more on SmartBuy',
-    travelone: '2 points per ₹100, more on Hopper', kotak_airplus: '2 miles per ₹100, 5 on Unbox', hsbc_rupay: '10% on food and groceries by UPI',
+    travelone: '2 points per ₹100, more on Hopper', kotak_airplus: '2 miles per ₹100, 5 on Unbox', hsbc_rupay: '10% on food and groceries by UPI, up to ₹400 a month in all',
     kiwi: '2% to 5% by UPI', supermoney: '3% by UPI, up to a limit', tataneu_upi: 'Up to 1.5% by UPI'
   };
 
@@ -1995,7 +2089,7 @@ body:not([data-view="home"]) .hint, body[data-search="on"] .hint { display: none
     { id: 'bigbasket', name: 'BigBasket', cat: 'grocery', where: 'online', bg: '#4C7A1D', tata: true, words: 'bbnow big basket groceries tata' },
     { id: 'instamart', name: 'Instamart', cat: 'grocery', where: 'swiggy', bg: '#A83B75', words: 'swiggy groceries' },
     { id: 'zepto', name: 'Zepto', cat: 'grocery', where: 'online', bg: '#55208A', words: 'groceries quick' },
-    { id: 'bookmyshow', name: 'BookMyShow', cat: 'everyday', where: 'uber', bg: '#B8273C', words: 'movie cinema tickets' },
+    { id: 'bookmyshow', name: 'BookMyShow', cat: 'everyday', where: 'movies', bg: '#B8273C', words: 'movie cinema tickets' },
     { id: 'pvr', name: 'PVR INOX', cat: 'everyday', where: 'online', bg: '#6B4A12', words: 'movie cinema tickets' },
     { id: 'airindia', name: 'Air India', cat: 'flights', where: 'online', bg: '#A3182C', tata: true, words: 'flight airline tata' },
     { id: 'cleartrip', name: 'Cleartrip', cat: 'flights', where: 'cleartrip', bg: '#C4511A', words: 'flight' },
@@ -2046,11 +2140,14 @@ body:not([data-view="home"]) .hint, body[data-search="on"] .hint { display: none
     return MCC[code]?.[1] || 'shop';
   };
 
+  const LIVE_TEN = ['5331', '5399', '5941', '5945', '5977'], LIVE_BASE = ['4899', '5722', '5734', '5946'];
   const MCC_ZERO = {
+    liveplus: '8062 5300 4784 4111 5045 7372 7399', hsbc_rupay: '5300 4784 5045 7372 7399', eternal_sbi: '5816 5942 5943 5947 7399', axis_cashback: '4784',
+    phonepe_ultimo: '5947', cashin: '5816', cashin_plus: '5816', kotak_cashback: '5816 7399',
     kiwi: '5511 5521 5531 5532 5533 7531 7535 7538 7523 7512 5451 4784', scapia: '7538 7372 7399',
-    bob_eterna: '8062 8011 5411 5499 5331 7230 5814 4112 4131 4784', sbi_cashback: '5942 5943 5947 4112 4784', phonepe_sbi: '5947 4784'
+    bob_eterna: '8062 8011 5411 5499 5331 7230 5814 4112 4131 4784', sbi_cashback: '5942 5943 5947 4112 4784 5816', phonepe_sbi: '5947 4784'
   };
-  const VEHICLE_UNKNOWN = ['liveplus', 'hsbc_rupay', 'kotak_airplus'];
+  const VEHICLE_UNKNOWN = ['kotak_airplus'];
   function shopRule(cardId, tx) {
     if (tx.mcc && MCC_ZERO[cardId]?.includes(tx.mcc)) return 'zero';
     if (tx.category === 'vehicle' && (VEHICLE_UNKNOWN.includes(cardId) || (cardId === 'kiwi' && tx.mcc === '5571'))) return 'unknown';
@@ -2155,8 +2252,12 @@ body:not([data-view="home"]) .hint, body[data-search="on"] .hint { display: none
     return ways.filter(w => w.netHigh > 0).sort((a, b) => b.netHigh - a.netHigh || b.netValueInr - a.netValueInr);
   }
 
-  const POP_ID = '2026-12-26';
+  const POP_ID = '2026-12-30';
   const NEWS = [
+    ['Seven more cards to compare', ['Eternal SBI (Zomato and Blinkit), PhonePe HDFC Ultimo, Axis Bank Cashback, Axis ACE, Kotak Cashback+, and IndusInd Cashin and Cashin Plus.', 'The two Cashin cards came out in December 2026.']],
+    ['HSBC RuPay stops at ₹400 a month', ['The ₹400 limit covers all cashback, the 1% as well as the 10%.', 'Rent, tax, insurance, school fees, jewellery, wallets and fuel earn nothing.']],
+    [`BOBCARD ${byDate('2027-01-05', 'changes', 'changed')} on 5 Jan 2027`, ['Turning points into cashback costs ₹99 + GST each time and needs 2,000 points, up from 1,000.', 'Paying a foreign site in rupees costs 2% + GST on Eterna.', 'The 20,000 bonus points on Eterna need ₹8 lakh a year, up from ₹5 lakh.', 'If you turn a payment into an EMI, you lose its points.']],
+    [`Kotak ${byDate('2027-01-10', 'changes', 'changed')} on 10 Jan 2027`, ['Using points costs ₹99 each time on most Kotak cards, Air+ and Cashback+ included.', 'Train and toll spend above ₹25,000 a cycle costs 1%.', 'Bills, wallets, school fees, trains and tolls stop counting toward the yearly fee waiver.']],
     [`Axis Atlas ${byDate('2027-01-01', 'gets', 'got')} cut on 1 Jan 2027`, ['Miles to Air India, KrisFlyer and Accor go from 1:2 to 2:1. Other partners go to 1:1.', 'The yearly fee goes up to ₹10,000 + GST from 1 Jul 2027.', 'Axis did not name partners in its notice, and some may have changed already. Check the ratio in Travel EDGE before you move miles.', 'For new spends, HSBC Premier or HDFC DCB pay more.']],
     [`Axis Magnus ${byDate('2027-01-01', 'gets', 'got')} cut on 1 Jan 2027`, ['Spend above ₹1.5 lakh a month earns 24 points per ₹200, down from 35. The extra points stop at 20,000 a month.', 'Travel EDGE pays 5X only on the first ₹50,000 a month.', 'From 1 Jul 2027 the yearly fee is ₹15,000 + GST.']],
     ['Paying a foreign site in rupees costs extra', ['The bank adds a fee: Axis 3.5%, ICICI Emeralde 2% and HDFC 1.75%, all plus GST. HSBC adds nothing.', 'Pick the local currency when the site asks.']],
