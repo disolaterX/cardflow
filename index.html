@@ -353,6 +353,40 @@ body[data-search="on"] #answer, body[data-search="on"] .dial { display: none; }
 .way__seg b { font-size: 13px; font-weight: 500; }
 .way__seg span { font-size: 17px; font-weight: 600; letter-spacing: -.01em; }
 .way__seg [aria-checked="true"] { background: var(--ink); color: var(--bg); }
+.hello { display: grid; gap: 28px; padding-top: 10px; }
+.hello .h1 { font-size: 36px; line-height: 1.08; }
+.hello .lede { font-size: 17px; margin-top: 12px; }
+.hello__go { display: grid; gap: 4px; }
+.hello__go .textbtn { text-align: center; }
+.deck { min-height: 246px; }
+.deck .card { aspect-ratio: auto; height: 104px; border-radius: 18px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .3), 0 -6px 16px -8px rgba(8, 14, 18, .4); }
+.deck .card + .card { margin-top: -33px; }
+.deck .card::before, .deck .card::after { display: none; }
+.deck__row { position: absolute; z-index: 1; inset: 0 18px auto; height: 71px; display: flex; align-items: center; gap: 12px; }
+.deck__row .mark { width: 40px; height: 40px; font-size: 16px; box-shadow: 0 0 0 2px rgba(255, 255, 255, .85); }
+.deck__row span:nth-child(2) { flex: 1; min-width: 0; font-size: 14px; line-height: 1.3; }
+.deck__row b { display: block; font-size: 16px; line-height: 1.15; font-weight: 600; letter-spacing: -.015em; }
+.deck__row strong { font-size: 24px; font-weight: 600; letter-spacing: -.03em; white-space: nowrap; }
+.deck__row small { margin-left: 4px; font-size: 14px; font-weight: 500; letter-spacing: 0; }
+@media (max-width: 859px) and (max-height: 620px) {
+  .hello { gap: 20px; padding-top: 0; }
+  .hello .h1 { font-size: 30px; }
+  .hello .lede { font-size: 16px; }
+  .deck { min-height: 175px; }
+  .deck .card:nth-child(3) { display: none; }
+}
+body[data-view="welcome"] [data-panel="home"], body[data-view="welcome"] #cards-btn { display: none; }
+body[data-first] #pockets, body:not([data-first]) [data-first-only], body[data-first] [data-later-only] { display: none; }
+.hint { position: fixed; z-index: 2; left: 50%; translate: -50% 0; bottom: calc(124px + env(safe-area-inset-bottom)); padding: 10px 18px; border-radius: 999px; background: var(--ink); color: var(--bg); font-size: 15px; font-weight: 500; white-space: nowrap; pointer-events: none; }
+body:not([data-view="home"]) .hint, body[data-search="on"] .hint { display: none; }
+@media (min-width: 860px) {
+  .hint { display: none; }
+  .hello { grid-template-columns: minmax(0, 1fr) 420px; gap: 32px 72px; padding-top: 48px; }
+  .hello .h1 { font-size: 56px; }
+  .hello .lede { font-size: 19px; max-width: 30em; }
+  .hello .deck { grid-column: 2; grid-row: 1 / 3; align-self: center; }
+  .hello__go { justify-items: start; align-content: start; }
+}
 .way__why { margin: 8px 6px 0; font-size: 14px; line-height: 1.4; color: var(--ink-2); text-align: center; text-wrap: balance; }
 </style>
 </head>
@@ -428,6 +462,23 @@ body[data-search="on"] #answer, body[data-search="on"] .dial { display: none; }
   <button class="btn" type="button" id="pop-ok">Got it</button></dialog>
 
 <main class="page" id="main">
+  <section class="hello" data-panel="welcome" aria-labelledby="hello-title" hidden>
+    <div><h1 class="h1" id="hello-title" tabindex="-1">Which credit card should you use?</h1>
+      <p class="lede">Tick the cards you have, then pick a shop. See which card gives the most back. No sign-up, no card numbers.</p></div>
+    <div class="deck" id="deck"></div>
+    <div class="hello__go"><button class="btn" type="button" data-go="wallet">Pick my cards</button><button class="textbtn" type="button" data-go="home">Look around first</button></div>
+  </section>
+  <script>
+    (() => {
+      let known = false;
+      try { known = !!localStorage.getItem('cardflow_seen') || !!JSON.parse(localStorage.getItem('cardflow_v1'))?.selectedCardIds?.length; } catch (_) {}
+      if (known) return;
+      document.body.dataset.first = '';
+      if (location.hash.length > 1) return;
+      document.body.dataset.view = 'welcome';
+      document.querySelector('[data-panel="welcome"]').hidden = false;
+    })();
+  </script>
   <div class="split" data-panel="home">
     <section id="picker" aria-labelledby="pick-title">
       <h1 class="h1" id="pick-title" tabindex="-1">What are you paying for?</h1>
@@ -441,6 +492,7 @@ body[data-search="on"] #answer, body[data-search="on"] .dial { display: none; }
         <p class="none" id="none" hidden></p>
         <div class="hits" id="hits"></div>
       </div>
+      <p class="hint" id="hint" hidden>Swipe the shops to change</p>
       <nav class="dial" id="dial" aria-label="Shops"></nav>
     </section>
 
@@ -486,13 +538,13 @@ body[data-search="on"] #answer, body[data-search="on"] .dial { display: none; }
   </div>
 
   <section class="narrow" data-panel="wallet" aria-labelledby="wallet-title" hidden>
-    <h1 class="h1" id="wallet-title" tabindex="-1">My cards</h1>
+    <h1 class="h1" id="wallet-title" tabindex="-1"><span data-later-only>My cards</span><span data-first-only>Which cards do you have?</span></h1>
     <div class="pockets" id="pockets"></div>
-    <h2 class="h2" id="wallet-sub">Tick the cards you have. Saved only on this device.</h2>
+    <h2 class="h2" id="wallet-sub"><span data-later-only>Tick the cards you have.</span><span data-first-only>Tick them below.</span> Saved only on this device.</h2>
     <div class="search"><svg aria-hidden="true"><use href="#i-search"/></svg><input id="wallet-search" type="search" placeholder="Bank or card name" aria-label="Search cards" autocomplete="off"></div>
     <div id="wallet-list"></div>
     <p class="none" id="wallet-none" hidden>CardFlow does not have that card yet.</p>
-    <div class="dock"><button class="btn" type="button" id="wallet-done" data-go="home" disabled>Tick your cards</button></div>
+    <div class="dock"><button class="btn" type="button" id="wallet-done" data-go="home"></button></div>
   </section>
 
   <section class="narrow" data-panel="rules" aria-labelledby="rules-title" hidden>
@@ -2187,6 +2239,11 @@ body[data-search="on"] #answer, body[data-search="on"] .dial { display: none; }
   }
 
   function show(view, push = true) {
+    if (view === 'home' && 'first' in body.dataset) {
+      delete body.dataset.first;
+      $('#hint').hidden = false;
+      try { localStorage.setItem('cardflow_seen', POP_ID); } catch (_) {}
+    }
     body.dataset.view = view;
     $$('[data-panel]').forEach(p => { p.hidden = p.dataset.panel !== view; });
     if (push) history.pushState({ view }, '', view === 'home' ? location.pathname : `#${view}`);
@@ -2194,7 +2251,7 @@ body[data-search="on"] #answer, body[data-search="on"] .dial { display: none; }
     if (view === 'wallet') drawPockets();
     render();
     if (view === 'home') centerDial(false);
-    if (push) $({ home: '#pick-title', wallet: '#wallet-title', rules: '#rules-title' }[view]).focus({ preventScroll: true });
+    if (push) $({ welcome: '#hello-title', home: '#pick-title', wallet: '#wallet-title', rules: '#rules-title' }[view]).focus({ preventScroll: true });
   }
 
   const surest = d => (d.best?.netValueInr < 0 && d.results.find(r => !r.excluded && r.netValueInr > 0)) || d.best;
@@ -2215,6 +2272,7 @@ body[data-search="on"] #answer, body[data-search="on"] .dial { display: none; }
   function openPlace(id, opts = {}) {
     const next = PLACES.find(p => p.id === id);
     if (!next) return;
+    $('#hint').hidden = true;
     place = opts.name ? { ...next, name: opts.name, kind: next.kind || (opts.name === next.name ? '' : next.name) } : next;
     placeMcc = opts.mcc || place.mcc || '';
     body.dataset.picked = id;
@@ -2275,8 +2333,8 @@ body[data-search="on"] #answer, body[data-search="on"] .dial { display: none; }
     const ids = n ? mine : CARD_CATALOG.map(c => c.id);
     $('#wallet-count').textContent = n || '';
     $('#cards-btn').setAttribute('aria-label', n ? `My cards, ${n} picked` : 'My cards');
-    $('#wallet-done').disabled = n === 0;
-    $('#wallet-done').textContent = n ? `Done, ${n} card${n === 1 ? '' : 's'}` : 'Tick your cards';
+    $('#wallet-done').classList.toggle('btn--quiet', n === 0);
+    $('#wallet-done').textContent = n ? `Done, ${n} card${n === 1 ? '' : 's'}` : `Skip, compare all ${CARD_CATALOG.length} cards`;
     $$('.dial__item[data-place]').forEach(b => b.setAttribute('aria-current', String(b.dataset.place === body.dataset.picked)));
     if (!place) return;
 
@@ -2453,6 +2511,18 @@ body[data-search="on"] #answer, body[data-search="on"] .dial { display: none; }
     $('#wallet-list').innerHTML = [...groups].map(([g, cards]) => `<fieldset class="group"><legend class="visually-hidden">${g}</legend><h2 class="h2" aria-hidden="true">${g}</h2><div class="list">${cards.map(c => `
       <label class="row" data-find="${esc(`${c.name} ${c.bank} ${g}`.toLowerCase())}"><input class="visually-hidden" type="checkbox" name="wallet" value="${c.id}"><span class="mini" data-card="${c.id}" aria-hidden="true"></span>
       <span class="row__text"><span class="row__name">${c.name.replace(/ Credit Card$/, '')}</span><span class="row__sub">${TAGLINES[c.id] || RATE_CARDS[c.id].tagline}</span></span><span class="tick" aria-hidden="true">${icon('check')}</span></label>`).join('')}</div></fieldset>`).join('');
+  }
+
+  function drawDeck() {
+    const used = new Set(), rows = [];
+    DIAL.map(id => PLACES.find(p => p.id === id)).filter(p => p?.brand).forEach(p => {
+      const d = routeTransaction(CARD_CATALOG.map(c => c.id), { paymentMode: 'card', currency: p.cur || 'inr', category: p.cat, mcc: p.mcc, shop: p.id, where: defaultWhere(p), voucherBrand: 'other', flightType: 'domestic', flightTrip: 'oneway', isWeekend: isWeekend(), tataBrand: !!p.tata, amount: p.amt || 5000, platformFeePct: 0, direct: true }, {});
+      const r = d.results.find(r => !r.excluded && !r.unknown && !used.has(r.cardId) && r.netReturnPct === d.best.netReturnPct && r.netHigh <= r.netValueInr + 0.5);
+      if (d.fallbackToBank || !r || rows.length === 3) return;
+      used.add(r.cardId);
+      rows.push(`<div class="card" data-card="${r.cardId}"><div class="deck__row">${mark(p)}<span>${esc(p.name)}<b>${esc(cardName(r))}</b></span><strong>${fmtPct(r.netReturnPct)}<small>back</small></strong></div></div>`);
+    });
+    $('#deck').innerHTML = rows.join('');
   }
 
   $('#news').innerHTML = NEWS.map(([t, list]) => `<details class="fold"><summary>${t}${icon('chevron')}</summary>${facts(list)}</details>`).join('');
@@ -2680,12 +2750,14 @@ body[data-search="on"] #answer, body[data-search="on"] .dial { display: none; }
   openPlace('swiggy', { quiet: true });
   try { body.dataset.way = localStorage.getItem('cardflow_way') === 'simple' ? 'simple' : 'most'; } catch (_) {}
   setGroup('theme', document.documentElement.dataset.theme || 'system');
-  const start = location.hash.slice(1);
+  const start = location.hash.slice(1), first = 'first' in body.dataset;
   if (PLACES.some(p => p.id === start)) openPlace(start, { quiet: true });
-  show(['wallet', 'rules'].includes(start) ? start : 'home', false);
+  if (first) drawDeck();
+  if (body.dataset.view === 'welcome') history.replaceState({ view: 'welcome' }, '');
+  show(['wallet', 'rules'].includes(start) ? start : body.dataset.view, false);
 
   try {
-    if (!start && localStorage.getItem('cardflow_seen') !== POP_ID) {
+    if (!start && !first && localStorage.getItem('cardflow_seen') !== POP_ID) {
       localStorage.setItem('cardflow_seen', POP_ID);
       $('#pop').showModal();
     }
